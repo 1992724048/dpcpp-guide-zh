@@ -1,0 +1,1842 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Intel oneAPI DPC++/C++ Compiler Developer Guide and Reference 2025.2 中文翻译">
+      
+      
+      
+        <link rel="canonical" href="https://1992724048.github.io/dpcpp-guide-zh/09_macros/">
+      
+      
+        <link rel="prev" href="../08_libraries/">
+      
+      
+        <link rel="next" href="../10_pragmas/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>9. 宏 - Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#macros" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href=".." title="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" class="md-header__button md-logo" aria-label="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              9. 宏
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到暗色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到暗色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到亮色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到亮色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" class="md-nav__button md-logo" aria-label="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 简介
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_compiler_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. 编译器设置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_calling_conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. 调用约定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_compiler_options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. 编译器选项
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_floating_point/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. 浮点运算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_attributes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. 属性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07_intrinsics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 内建函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08_libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 宏
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 宏
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#iso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ISO 标准预定义宏
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附加预定义宏
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#intel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用预定义宏指定 Intel® 编译器
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="使用预定义宏指定 Intel® 编译器">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用于指定编译器和版本的预定义宏
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-dpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intel® DPC++ 编译器的预定义宏
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10_pragmas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. 编译指令
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11_errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. 错误与诊断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12_compilation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. 编译
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13_openmp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. OpenMP* 支持
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14_sycl_support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. SYCL* 支持
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15_sanitizers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 消毒器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16_level_zero/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Level Zero
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17_vectorization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. 向量化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../18_pgo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. 配置文件引导优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../19_high_level_opt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. 高级优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20_ipo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. 过程间优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../21_code_size/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. 代码大小
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../22_opt_reports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. 优化报告
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../23_math_library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. 数学库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../24_sycl_device_library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. SYCL* 设备库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../25_compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. 兼容性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../26_notices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. 声明与免责条款
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../26_index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#iso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ISO 标准预定义宏
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附加预定义宏
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#intel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用预定义宏指定 Intel® 编译器
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="使用预定义宏指定 Intel® 编译器">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用于指定编译器和版本的预定义宏
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-dpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intel® DPC++ 编译器的预定义宏
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<div class="page-marker">—— 第 586 页 ——</div>
+
+<p>宏（Macros）</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">__IML_hex_string_to_uint</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nptr</span><span class="p">,</span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="n">endptr</span><span class="p">);</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">__IML_hex_string_to_int64</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nptr</span><span class="p">,</span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="n">endptr</span><span class="p">);</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">__IML_hex_string_to_uint64</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nptr</span><span class="p">,</span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="n">endptr</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>__IML_str_to_i、__IML_str_to_u、__IML_str_to_ll、__IML_str_to_ull</strong></p>
+<p>说明：这些函数将 <code>nptr</code> 指向的前 n 个十进制数字（包括可选的 + 或 - 符号）转换为整数值。当 <code>endptr</code> 不是空指针时，它指向存储 <code>nptr</code> 末尾部分的对象。这些函数将任何前导空白视为无效。</p>
+<p>调用接口：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">__IML_str_to_i</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nptr</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="n">endptr</span><span class="p">);</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">__IML_str_to_u</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nptr</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="n">endptr</span><span class="p">);</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">__IML_str_to_ll</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nptr</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="n">endptr</span><span class="p">);</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">__IML_str_to_ull</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nptr</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="n">endptr</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>__IML_oct_str_to_i、__IML_oct_str_to_u、__IML_oct_str_to_ll、__IML_oct_str_to_ull</strong></p>
+<p>说明：这些函数将 <code>nptr</code> 指向的前 n 个八进制数字（包括可选的 + 或 - 符号）转换为整数值。当 <code>endptr</code> 不是空指针时，它指向存储 <code>nptr</code> 末尾部分的对象。这些函数将任何前导空白视为无效。</p>
+<p>调用接口：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">__IML_oct_str_to_i</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nptr</span><span class="p">,</span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="n">endptr</span><span class="p">);</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">__IML_oct_str_to_u</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nptr</span><span class="p">,</span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="n">endptr</span><span class="p">);</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">__IML_oct_str_to_ll</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nptr</span><span class="p">,</span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="n">endptr</span><span class="p">);</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">__IML_oct_str_to_ull</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nptr</span><span class="p">,</span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="n">endptr</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>__IML_hex_str_to_i、__IML_hex_str_to_u、__IML_hex_str_to_ll、__IML_hex_str_to_ull</strong></p>
+<p>说明：这些函数将 <code>nptr</code> 指向的前 n 个十六进制数字（包括可选的 + 或 - 符号）转换为整数值。当 <code>endptr</code> 不是空指针时，它指向存储 <code>nptr</code> 末尾部分的对象。这些函数将任何前导空白视为无效。</p>
+<p>调用接口：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">__IML_hex_str_to_i</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nptr</span><span class="p">,</span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="n">endptr</span><span class="p">);</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">__IML_hex_str_to_u</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nptr</span><span class="p">,</span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="n">endptr</span><span class="p">);</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">__IML_hex_str_to_ll</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nptr</span><span class="p">,</span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="n">endptr</span><span class="p">);</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">__IML_hex_str_to_ull</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nptr</span><span class="p">,</span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="n">endptr</span><span class="p">);</span>
+</code></pre></div>
+<h1 id="macros">宏（Macros）<a class="headerlink" href="#macros" title="Permanent link">&para;</a></h1>
+<p>Intel® oneAPI DPC++/C++ 编译器支持 ISO 标准预定义宏以及额外的预定义宏。</p>
+<p>注意：不支持单个大写字母的宏。</p>
+<div class="page-marker">—— 第 587 页 ——</div>
+
+<h2 id="iso">ISO 标准预定义宏<a class="headerlink" href="#iso" title="Permanent link">&para;</a></h2>
+<p>C 语言的 ISO/ANSI 标准要求符合标准的编译器提供某些预定义宏。</p>
+<p>编译器包含标准要求之外的预定义宏。默认预定义宏在 Windows<em>、Linux</em> 操作系统之间有所不同。由于 -std 编译器选项，Linux 上也存在差异。</p>
+<p>下表列出了 Intel® oneAPI DPC++/C++ 编译器依据该标准提供的宏：</p>
+<table>
+<thead>
+<tr>
+<th>宏</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>__DATE__</code></td>
+<td>编译日期，为 <code>mm dd yyyy</code> 形式的 11 字符字符串字面量。如果日小于 10，则在日值前添加一个空格。</td>
+</tr>
+<tr>
+<td><code>__FILE__</code></td>
+<td>表示正在编译的文件名称的字符串字面量。</td>
+</tr>
+<tr>
+<td><code>__LINE__</code></td>
+<td>当前行号，为十进制常量。</td>
+</tr>
+<tr>
+<td><code>__STDC_HOSTED__</code></td>
+<td>仅当使用 <code>/Qstd=c99</code> 编译 C 翻译单元时才定义，值为 1。</td>
+</tr>
+<tr>
+<td><code>__STDC_VERSION__</code></td>
+<td>仅当使用 <code>/Qstd=c99</code> 编译 C 翻译单元时才定义，值为 199901L。</td>
+</tr>
+<tr>
+<td><code>__TIME__</code></td>
+<td>编译时间，为 <code>hh:mm:ss</code> 形式的字符串字面量。</td>
+</tr>
+</tbody>
+</table>
+<p>另请参阅</p>
+<ul>
+<li>附加预定义宏</li>
+</ul>
+<h2 id="_1">附加预定义宏<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>编译器包含 ISO/ANSI 标准规定的预定义宏，并且还支持下表中列出的预定义宏。</p>
+<table>
+<thead>
+<tr>
+<th>宏</th>
+<th>操作系统支持</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>__AVX__</code></td>
+<td>Linux<br>Windows</td>
+<td><strong>Linux：</strong> 当指定 <code>-march=corei7-avx</code>、<code>-xAVX</code> 或更高的处理器定位选项时，定义为 1。<br><strong>Windows：</strong> 当指定 <code>/QxAVX</code> 或更高的处理器定位选项时，定义为 1。</td>
+</tr>
+<tr>
+<td><code>__AVX2__</code></td>
+<td>Linux<br>Windows</td>
+<td><strong>Linux：</strong> 当指定 <code>-march=core-avx2</code>、<code>-xCORE-AVX2</code> 或更高的处理器定位选项时，定义为 1。<br><strong>Windows：</strong> 当指定 <code>/QxCORE-AVX2</code> 或更高的处理器定位选项时，定义为 1。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 588 页 ——</div>
+
+<p>注意：指定上述任一选项时，这些选项也会定义宏 AVX。</p>
+<table>
+<thead>
+<tr>
+<th>宏</th>
+<th>操作系统支持</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>__AVX512BW__</code></td>
+<td>Linux<br>Windows</td>
+<td>对于支持 Intel® Advanced Vector Extensions 512（Intel® AVX-512）字节和字指令（BWI）的处理器，定义为 1。</td>
+</tr>
+<tr>
+<td><code>__AVX512CD__</code></td>
+<td>Linux<br>Windows</td>
+<td>对于支持 Intel® Advanced Vector Extensions 512（Intel® AVX-512）冲突检测指令（CDI）的处理器，定义为 1。</td>
+</tr>
+<tr>
+<td><code>__AVX512DQ__</code></td>
+<td>Linux<br>Windows</td>
+<td>对于支持 Intel® Advanced Vector Extensions 512（Intel® AVX-512）双字和四字指令（DQI）的处理器，定义为 1。</td>
+</tr>
+<tr>
+<td><code>__AVX512ER__</code></td>
+<td>Linux<br>Windows</td>
+<td>对于支持 Intel® Advanced Vector Extensions 512（Intel® AVX-512）指数和倒数指令的处理器，定义为 1。</td>
+</tr>
+<tr>
+<td><code>__AVX512F__</code></td>
+<td>Linux<br>Windows</td>
+<td>对于支持 Intel® Advanced Vector Extensions 512（Intel® AVX-512）基础指令的处理器，定义为 1。</td>
+</tr>
+<tr>
+<td><code>__AVX512PF__</code></td>
+<td>Linux<br>Windows</td>
+<td>对于支持 Intel® Advanced Vector Extensions 512（Intel® AVX-512）预取指令（PFI）的处理器，定义为 1。</td>
+</tr>
+<tr>
+<td><code>__AVX512VL__</code></td>
+<td>Linux<br>Windows</td>
+<td>对于支持 Intel® Advanced Vector Extensions 512（Intel® AVX-512）向量长度扩展（VLE）的处理器，定义为 1。</td>
+</tr>
+<tr>
+<td><code>__BASE_FILE__</code></td>
+<td>Linux<br>Windows</td>
+<td>源文件的名称。</td>
+</tr>
+<tr>
+<td><code>__COUNTER__</code></td>
+<td>Linux<br>Windows</td>
+<td>定义为 0。</td>
+</tr>
+<tr>
+<td><code>__cplusplus</code></td>
+<td>Linux</td>
+<td>编译 C++ 时定义。其值取决于当前生效的 <code>-std=c++nn</code> 选项。默认值为 201703L。</td>
+</tr>
+<tr>
+<td><code>__ELF__</code></td>
+<td>Linux</td>
+<td>编译开始时定义为 1。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 589 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>宏</th>
+<th>操作系统支持</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>__EXCEPTIONS</code></td>
+<td>Linux</td>
+<td>启用 C++ 异常（C++ 的默认设置）时定义为 1。在 C 中或指定 <code>-fno-exceptions</code> 选项时未定义。</td>
+</tr>
+<tr>
+<td><code>__gnu_linux__</code></td>
+<td>Linux</td>
+<td>编译开始时定义为 1。</td>
+</tr>
+<tr>
+<td><code>__GNUC__</code></td>
+<td>Linux</td>
+<td>定义为 4。</td>
+</tr>
+<tr>
+<td><code>__GNUC_MINOR__</code></td>
+<td>Linux</td>
+<td>定义为 2。</td>
+</tr>
+<tr>
+<td><code>__GNUC_PATCHLEVEL__</code></td>
+<td>Linux</td>
+<td>定义为 1。</td>
+</tr>
+<tr>
+<td><code>__GNUG__</code></td>
+<td>Linux</td>
+<td>编译 C++ 时定义为 4。</td>
+</tr>
+<tr>
+<td><code>_INTEGRAL_MAX_BITS</code></td>
+<td>Windows</td>
+<td>定义为 64。</td>
+</tr>
+<tr>
+<td><code>__INTEL_LLVM_COMPILER</code></td>
+<td>Linux<br>Windows</td>
+<td>编译器的版本，格式为 VVVVMMUU，其中 VVVV 为主发布版本号，MM 为次发布版本号，UU 为更新号。例如，2023.1 的基础版本表示为 20230100。此符号也能被 CMake 识别。<br>注意：要识别 Intel® oneAPI DPC++/C++ 编译器，必须同时检查 <code>__INTEL_LLVM_COMPILER</code> 和 <code>SYCL_LANGUAGE_VERSION</code> 是否存在，其中 <code>SYCL_LANGUAGE_VERSION</code> 是 SYCL 规范的一部分。</td>
+</tr>
+<tr>
+<td><code>__INTEL_PREVIEW_BREAKING_CHANGES</code></td>
+<td>Linux<br>Windows</td>
+<td>允许用户告知编译器他们愿意放弃向后兼容性保证，并允许编译器启用将在下一个主版本中出现的新的向后不兼容变更。当指定编译器选项 <code>-fpreview-breaking-changes</code> 时自动设置。所指定的破坏性变更将成为下一个主编译器版本中的默认行为。因此，如果您愿意，该选项可以让您为该版本做好准备。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 590 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>宏</th>
+<th>操作系统支持</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>__LIBSYCL_MAJOR_VERSION</code></td>
+<td>Linux<br>Windows</td>
+<td>设置为 SYCL 运行时库的主版本号。</td>
+</tr>
+<tr>
+<td><code>__LIBSYCL_MINOR_VERSION</code></td>
+<td>Linux<br>Windows</td>
+<td>设置为 SYCL 运行时库的次版本号。</td>
+</tr>
+<tr>
+<td><code>__LIBSYCL_PATCH_VERSION</code></td>
+<td>Linux<br>Windows</td>
+<td>设置为 SYCL 运行时库的补丁版本号。</td>
+</tr>
+<tr>
+<td><code>__linux__</code>、<code>__linux</code>、<code>linux</code></td>
+<td>Linux</td>
+<td>编译开始时定义为 1。</td>
+</tr>
+<tr>
+<td><code>__LONG_DOUBLE_SIZE__</code></td>
+<td>Linux<br>Windows</td>
+<td>Linux：定义为 80。Windows：定义为 64。但是，如果指定了 <code>Qlong-double</code> 选项，则定义为 80。</td>
+</tr>
+<tr>
+<td><code>__LONG_MAX__</code></td>
+<td>Linux<br>Windows</td>
+<td>Linux：定义为 9223372036854775807L。Windows：定义为 2147483647L。</td>
+</tr>
+<tr>
+<td><code>__LP64__</code></td>
+<td>Linux</td>
+<td>定义为 1。</td>
+</tr>
+<tr>
+<td><code>_M_X64</code></td>
+<td>Windows</td>
+<td>定义为 100。</td>
+</tr>
+<tr>
+<td><code>MKL_ILP64</code></td>
+<td>Linux<br>Windows</td>
+<td>当在命令行中指定 <code>-qmkl-ilp64</code> 或 <code>/Qmkl-ilp64</code> 时，或与 <code>-fsycl -qmkl</code> 一起使用时，定义为 1。</td>
+</tr>
+<tr>
+<td><code>__MMX__</code></td>
+<td>Linux</td>
+<td>定义为 1。</td>
+</tr>
+<tr>
+<td><code>_MSC_EXTENSIONS</code></td>
+<td>Windows</td>
+<td>当启用 Microsoft 扩展时定义。</td>
+</tr>
+<tr>
+<td><code>_MSC_FULL_VER</code></td>
+<td>Windows</td>
+<td>正在使用的 Visual C++ 版本。</td>
+</tr>
+<tr>
+<td><code>_MSC_VER</code></td>
+<td>Windows</td>
+<td>正在使用的 Visual C++ 版本。</td>
+</tr>
+<tr>
+<td><code>_MT</code></td>
+<td>Windows</td>
+<td>当使用多线程动态链接库（DLL）时（即指定了 <code>/MD[d]</code> 或 <code>/MT[d]</code> 选项时），定义为 1。</td>
+</tr>
+<tr>
+<td><code>__NO_MATH_INLINES</code></td>
+<td>Linux<br>Windows</td>
+<td>定义为 1。</td>
+</tr>
+<tr>
+<td><code>_OPENMP</code></td>
+<td>Linux<br>Windows</td>
+<td>当您指定 <code>[q 或 Q]openmp</code> 选项时，默认值为 202011。</td>
+</tr>
+<tr>
+<td><code>__OPTIMIZE__</code></td>
+<td>Linux</td>
+<td>使用优化时定义为 1。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 591 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>宏</th>
+<th>操作系统支持</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>__OPTIMIZE__</code></td>
+<td>Windows</td>
+<td>如果指定或生效了 <code>-O0</code> 选项，则不定义。</td>
+</tr>
+<tr>
+<td><code>__pentium4</code>、<code>__pentium4__</code></td>
+<td>Linux</td>
+<td>定义为 1。</td>
+</tr>
+<tr>
+<td><code>__PIC__</code>、<code>__pic__</code></td>
+<td>Linux<br>Windows</td>
+<td>Linux：当指定 <code>-fpic</code> 选项时定义为 1。Windows：定义为 2。</td>
+</tr>
+<tr>
+<td><code>__PTRDIFF_TYPE__</code></td>
+<td>Linux<br>Windows</td>
+<td>Linux：定义为 long int。Windows：定义为 long long int。</td>
+</tr>
+<tr>
+<td><code>__REGISTER_PREFIX__</code></td>
+<td>Linux</td>
+<td>设置在汇编语言中应用于 CPU 寄存器名称的前缀。</td>
+</tr>
+<tr>
+<td><code>RESTRICT_WRITE_ACCESS_TO_CONSTANT_PTR</code></td>
+<td>Linux<br>Windows</td>
+<td>由于实现限制，默认情况下不会诊断对从 constant_ptr 获取的原始指针进行写入的行为。您可以通过设置 <code>RESTRICT_WRITE_ACCESS_TO_CONSTANT_PTR</code> 宏来启用诊断，该宏允许 constant_ptr 使用常量指针（constant pointer）作为底层指针类型。启用该宏后，从 constant_ptr 到原始指针的转换返回常量指针，且前端（front end）会对写入 const 指针的行为进行诊断。此行为不符合 SYCL 规范，因为 constant_ptr 到底层指针类型的转换将返回不带任何附加限定符的指针。此宏默认禁用。</td>
+</tr>
+<tr>
+<td><code>__SIZE_TYPE__</code></td>
+<td>Linux<br>Windows</td>
+<td>Linux：定义为 unsigned long int。Windows：定义为 unsigned long long int。</td>
+</tr>
+<tr>
+<td><code>__SSE__</code></td>
+<td>Linux<br>Windows</td>
+<td>对于支持 SSE 指令的处理器，定义为 1。</td>
+</tr>
+<tr>
+<td><code>__SSE2__</code></td>
+<td>Linux<br>Windows</td>
+<td>对于支持 Intel® SSE2 指令的处理器，定义为 1。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 592 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>宏</th>
+<th>操作系统支持</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>__SSE3__</code></td>
+<td>Linux<br>Windows</td>
+<td>对于支持 Intel® SSE3 指令的处理器，定义为 1。</td>
+</tr>
+<tr>
+<td><code>__SSE4_1__</code></td>
+<td>Linux<br>Windows</td>
+<td>对于支持 Intel® SSE4 指令的处理器，定义为 1。</td>
+</tr>
+<tr>
+<td><code>__SSE4_2__</code></td>
+<td>Linux<br>Windows</td>
+<td>对于支持 SSSE4 指令的处理器，定义为 1。</td>
+</tr>
+<tr>
+<td><code>__SSSE3__</code></td>
+<td>Linux<br>Windows</td>
+<td>对于支持 SSSE3 指令的处理器，定义为 1。</td>
+</tr>
+<tr>
+<td><code>__SYCL_COMPILER_VERSION</code></td>
+<td>Linux<br>Windows</td>
+<td>SYCL 库的构建日期，格式为 YYYYMMDD。<br>注意：仅在源代码中包含 SYCL 库头文件之后才可用。</td>
+</tr>
+<tr>
+<td><code>SYCL2020_CONFORMANT_APIS</code>（已弃用）</td>
+<td>Linux<br>Windows</td>
+<td>启用对 SYCL 2020 规范的一致性支持。它的用处在于，当前某些实现可能被广泛使用但并不符合该规范。定义此宏时，它目前对 API 没有影响。</td>
+</tr>
+<tr>
+<td><code>SYCL2020_DISABLE_DEPRECATION_WARNINGS</code></td>
+<td>Linux<br>Windows</td>
+<td>禁用由使用 SYCL 1.2.1 API（这些 API 在 SYCL 2020 中已弃用）而产生的警告。</td>
+</tr>
+<tr>
+<td><code>SYCL_DISABLE_DEPRECATION_WARNINGS</code></td>
+<td>Linux<br>Windows</td>
+<td>禁用 SYCL 运行时头文件中的所有弃用警告，包括 SYCL 1.2.1 弃用警告。</td>
+</tr>
+<tr>
+<td><code>SYCL_DISABLE_IMAGE_ASPECT_WARNING</code></td>
+<td>Linux<br>Windows</td>
+<td>禁用调用 <code>device::has(aspect::image)</code> 和 <code>platform::has(aspect::image)</code> 时发出的警告诊断信息。</td>
+</tr>
+<tr>
+<td><code>SYCL_FALLBACK_ASSERT</code></td>
+<td>Linux<br>Windows</td>
+<td>定义为非零值时，即使在没有原生支持的设备上也会启用回退断言（fallback assert）功能。此过程会增加与提交调用 <code>assert()</code> 的内核（kernel）相关的开销。当此宏定义为 '0' 或未定义时，检测内核中断言失败的逻辑被禁用，因此断言失败不会导致打印消息，也不会导致程序中止。某些设备对断言具有原生支持。无论是否定义此宏，这些设备上始终启用检测断言失败的逻辑，因为该逻辑不会增加任何额外开销。您可以通过 <code>aspect::ext_oneapi_native_assert</code> 检查设备是否对 <code>assert()</code> 具有原生支持。此宏默认未定义。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 593 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>宏</th>
+<th>操作系统支持</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SYCL_LANGUAGE_VERSION</code></td>
+<td>Linux<br>Windows</td>
+<td>反映实现所支持的 SYCL 语言版本号和修订版的整数。启用对 SYCL 2020 规范的一致性支持。</td>
+</tr>
+<tr>
+<td><code>SYCL_USE_NATIVE_FP_ATOMICS</code></td>
+<td>Linux<br>Windows</td>
+<td>使函数能够在目标设备上生成内建浮点原子操作。如果目标设备不支持浮点原子操作，则改用模拟原子操作。默认启用。</td>
+</tr>
+<tr>
+<td><code>unix</code>、<code>__unix</code>、<code>__unix__</code></td>
+<td>Linux</td>
+<td>定义为 1。</td>
+</tr>
+<tr>
+<td><code>__USER_LABEL_PREFIX__</code></td>
+<td>Linux</td>
+<td>在汇编语言中应用于用户标签的前缀。</td>
+</tr>
+<tr>
+<td><code>__VERSION__</code></td>
+<td>Linux</td>
+<td>编译器版本字符串。</td>
+</tr>
+<tr>
+<td><code>__WCHAR_T</code></td>
+<td>Linux</td>
+<td>定义为 1。</td>
+</tr>
+<tr>
+<td><code>_WCHAR_T_DEFINED</code></td>
+<td>Windows</td>
+<td>当指定 <code>/Zc:wchar_t</code> 选项或头文件中定义了 wctype_t 时定义。</td>
+</tr>
+<tr>
+<td><code>__WCHAR_TYPE__</code></td>
+<td>Linux<br>Windows</td>
+<td>Linux：定义为 int。Windows：定义为 unsigned short int。</td>
+</tr>
+<tr>
+<td><code>_WCTYPE_T_DEFINED</code></td>
+<td>Windows</td>
+<td>当头文件中定义了 wctype_t 时定义。</td>
+</tr>
+<tr>
+<td><code>_WIN64</code></td>
+<td>Windows</td>
+<td>定义为 1。</td>
+</tr>
+<tr>
+<td><code>__WINT_TYPE__</code></td>
+<td>Linux</td>
+<td>Linux：定义为 unsigned int。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 594 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>宏</th>
+<th>操作系统支持</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>__WINT_TYPE__</code></td>
+<td>Windows</td>
+<td>Windows：定义为 unsigned short int。</td>
+</tr>
+<tr>
+<td><code>__x86_64</code>、<code>__x86_64__</code></td>
+<td>Linux</td>
+<td>定义为 1。</td>
+</tr>
+</tbody>
+</table>
+<p>另请参阅</p>
+<ul>
+<li><code>arch</code> 编译器选项</li>
+<li><code>march</code> 编译器选项</li>
+<li><code>m</code> 编译器选项</li>
+<li><code>D</code> 编译器选项</li>
+<li><code>U</code> 编译器选项</li>
+<li><code>qopenmp, Qopenmp</code> 编译器选项</li>
+<li><code>x, Qx</code> 编译器选项</li>
+<li>ISO 标准预定义宏</li>
+</ul>
+<h2 id="intel">使用预定义宏指定 Intel® 编译器<a class="headerlink" href="#intel" title="Permanent link">&para;</a></h2>
+<p>本主题说明如何使用预定义宏来指定 Intel® 编译器或 Intel 编译器的版本。</p>
+<h3 id="_2">用于指定编译器和版本的预定义宏<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>您可以使用以下预定义宏来调用特定的编译器或编译器的某个版本：</p>
+<table>
+<thead>
+<tr>
+<th>编译器</th>
+<th>用于与其他编译器区分的预定义宏</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intel® DPC++ Compiler</td>
+<td><code>SYCL_LANGUAGE_VERSION</code><br><code>__INTEL_LLVM_COMPILER</code><br><code>__VERSION</code></td>
+<td><code>SYCL_LANGUAGE_VERSION</code> 在 SYCL 规范中定义，所有 SYCL 编译器都应定义它。<code>__INTEL_LLVM_COMPILER</code> 用于选择编译器。<code>__VERSION</code> 用于选择编译器版本。</td>
+</tr>
+<tr>
+<td>Intel® C++ Compiler</td>
+<td><code>__INTEL_LLVM_COMPILER</code><br><code>__VERSION</code></td>
+<td><code>__INTEL_LLVM_COMPILER</code> 用于选择编译器。<code>__VERSION</code> 用于选择编译器版本。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="intel-dpc">Intel® DPC++ 编译器的预定义宏<a class="headerlink" href="#intel-dpc" title="Permanent link">&para;</a></h3>
+<p>以下示例使用 <code>#if defined(SYCL_LANGUAGE_VERSION) &amp;&amp; defined (__INTEL_LLVM_COMPILER)</code> 定义一个专用于 Intel® DPC++ 编译器的代码块：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="cp">#if defined(SYCL_LANGUAGE_VERSION) &amp;&amp; defined (__INTEL_LLVM_COMPILER)</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">   </span><span class="c1">// code specific for Intel DPC++ Compiler below</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">   </span><span class="c1">// ... ...</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">   </span><span class="c1">// example only</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">   </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;SYCL_LANGUAGE_VERSION: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">SYCL_LANGUAGE_VERSION</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "navigation.sections", "navigation.expand", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

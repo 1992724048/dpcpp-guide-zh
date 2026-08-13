@@ -1,0 +1,2642 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Intel oneAPI DPC++/C++ Compiler Developer Guide and Reference 2025.2 中文翻译">
+      
+      
+      
+        <link rel="canonical" href="https://1992724048.github.io/dpcpp-guide-zh/16_level_zero/">
+      
+      
+        <link rel="prev" href="../15_sanitizers/">
+      
+      
+        <link rel="next" href="../17_vectorization/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>16. Level Zero - Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sanitizer" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href=".." title="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" class="md-header__button md-logo" aria-label="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              16. Level Zero
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到暗色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到暗色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到亮色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到亮色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" class="md-nav__button md-logo" aria-label="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 简介
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_compiler_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. 编译器设置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_calling_conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. 调用约定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_compiler_options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. 编译器选项
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_floating_point/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. 浮点运算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_attributes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. 属性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07_intrinsics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 内建函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08_libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09_macros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 宏
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10_pragmas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. 编译指令
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11_errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. 错误与诊断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12_compilation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. 编译
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13_openmp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. OpenMP* 支持
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14_sycl_support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. SYCL* 支持
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15_sanitizers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 消毒器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Level Zero
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Level Zero
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sanitizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        主机端编译器 Sanitizer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clang-sanitizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clang Sanitizer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#intel-oneapi-level-zero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intel® oneAPI Level Zero
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Intel® oneAPI Level Zero">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#intel-oneapi-level-zero_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intel® oneAPI Level Zero 切换
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Intel® oneAPI Level Zero 切换">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        需要安装的软件包
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#level-zero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Level Zero 加载器
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#level-zero-gpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Level Zero GPU 驱动程序
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DPC++ 后端
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#oneapi_device_selector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ONEAPI_DEVICE_SELECTOR
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-oneapi-level-zero_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intel® oneAPI Level Zero 后端规范
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Intel® oneAPI Level Zero 后端规范">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        先决条件
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#level-zero_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用户可见的 Level Zero 后端选择与默认后端
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="用户可见的 Level Zero 后端选择与默认后端">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        通过环境变量
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        通过编程 API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#level-zero-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        与 Level Zero API 的互操作性
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="与 Level Zero API 的互操作性">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sycl-level-zero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYCL 对象到 Level Zero 句柄的映射
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sycl-level-zero_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        从 SYCL 对象获取原生 Level Zero 句柄
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#level-zero-sycl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        从 Level Zero 句柄构造 SYCL 对象
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#level-zero_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Level Zero 句柄所有权与线程安全
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        互操作缓冲区同步规则
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#level-zero_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Level Zero 附加功能
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Level Zero 附加功能">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        设备信息描述符
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-oneapi-level-zero_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用 Intel® oneAPI Level Zero 后端进行编程
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="使用 Intel® oneAPI Level Zero 后端进行编程">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        设备发现
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="设备发现">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        扩展
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        根设备
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        子设备
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        上下文
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        内存
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="内存">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#usm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        统一共享内存（USM）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        缓冲区
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        队列
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17_vectorization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. 向量化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../18_pgo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. 配置文件引导优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../19_high_level_opt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. 高级优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20_ipo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. 过程间优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../21_code_size/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. 代码大小
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../22_opt_reports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. 优化报告
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../23_math_library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. 数学库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../24_sycl_device_library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. SYCL* 设备库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../25_compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. 兼容性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../26_notices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. 声明与免责条款
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../26_index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sanitizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        主机端编译器 Sanitizer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clang-sanitizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clang Sanitizer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#intel-oneapi-level-zero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intel® oneAPI Level Zero
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Intel® oneAPI Level Zero">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#intel-oneapi-level-zero_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intel® oneAPI Level Zero 切换
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Intel® oneAPI Level Zero 切换">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        需要安装的软件包
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#level-zero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Level Zero 加载器
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#level-zero-gpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Level Zero GPU 驱动程序
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DPC++ 后端
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#oneapi_device_selector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ONEAPI_DEVICE_SELECTOR
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-oneapi-level-zero_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intel® oneAPI Level Zero 后端规范
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Intel® oneAPI Level Zero 后端规范">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        先决条件
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#level-zero_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用户可见的 Level Zero 后端选择与默认后端
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="用户可见的 Level Zero 后端选择与默认后端">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        通过环境变量
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        通过编程 API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#level-zero-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        与 Level Zero API 的互操作性
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="与 Level Zero API 的互操作性">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sycl-level-zero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYCL 对象到 Level Zero 句柄的映射
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sycl-level-zero_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        从 SYCL 对象获取原生 Level Zero 句柄
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#level-zero-sycl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        从 Level Zero 句柄构造 SYCL 对象
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#level-zero_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Level Zero 句柄所有权与线程安全
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        互操作缓冲区同步规则
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#level-zero_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Level Zero 附加功能
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Level Zero 附加功能">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        设备信息描述符
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-oneapi-level-zero_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用 Intel® oneAPI Level Zero 后端进行编程
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="使用 Intel® oneAPI Level Zero 后端进行编程">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        设备发现
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="设备发现">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        扩展
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        根设备
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        子设备
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        上下文
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        内存
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="内存">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#usm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        统一共享内存（USM）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        缓冲区
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        队列
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<div class="page-marker">—— 第 744 页 ——</div>
+
+<p>Level Zero</p>
+<h2 id="sanitizer">主机端编译器 Sanitizer<a class="headerlink" href="#sanitizer" title="Permanent link">&para;</a></h2>
+<p>当经过 sanitizer 检测的应用程序加载其他共享库时，主机端 sanitizer 不支持 RTLD_DEEPBIND 标志。使用 RTLD_DEEPBIND 加载共享库时，必须忽略此标志。为解决此问题，我们引入了以下环境变量来清除该标志：</p>
+<table>
+<thead>
+<tr>
+<th>环境变量</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>export ASAN_OPTIONS=clear_deepbind_flag=1</code></td>
+<td>用于 AddressSanitizer（ASan）</td>
+</tr>
+<tr>
+<td><code>export MSAN_OPTIONS=clear_deepbind_flag=1</code></td>
+<td>用于 MemorySanitizer（MSan）</td>
+</tr>
+<tr>
+<td><code>export TSAN_OPTIONS=clear_deepbind_flag=1</code></td>
+<td>用于 ThreadSanitizer（TSan）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>注意：</strong> 如果您的应用程序严重依赖 RTLD_DEEPBIND 标志，为主机端 sanitizer 启用此标志时可能会出现一些问题。</p>
+</blockquote>
+<p>对于主机端 MSan，可能会出现误报漏报（false negative），因为经 MSan 插桩的应用程序可能依赖所有库的插桩版本（包括 GPU 驱动程序，如 Intel® Graphics Compiler 库、SYCL* 运行时库等）来传播正确的内存信息。由于这些库中有许多是用 C++ 编写的，因此还需要使用经 MSan 插桩的 libc++。但是，我们不提供这些库的 MSan 插桩版本。</p>
+<h2 id="clang-sanitizer">Clang Sanitizer<a class="headerlink" href="#clang-sanitizer" title="Permanent link">&para;</a></h2>
+<p>编译器随附以下 Clang sanitizer，仅用于主机代码：</p>
+<table>
+<thead>
+<tr>
+<th>Sanitizer</th>
+<th>操作系统支持</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AddressSanitizer</td>
+<td>Linux、Windows</td>
+</tr>
+<tr>
+<td>LeakSanitizer</td>
+<td>Linux</td>
+</tr>
+<tr>
+<td>MemorySanitizer</td>
+<td>Linux</td>
+</tr>
+<tr>
+<td>ThreadSanitizer</td>
+<td>Linux</td>
+</tr>
+<tr>
+<td>UndefinedBehaviorSanitizer</td>
+<td>Linux、Windows</td>
+</tr>
+</tbody>
+</table>
+<p>有关每种 sanitizer 的详细信息，请参阅 Clang 文档「Clang documentation」。</p>
+<h1 id="intel-oneapi-level-zero">Intel® oneAPI Level Zero<a class="headerlink" href="#intel-oneapi-level-zero" title="Permanent link">&para;</a></h1>
+<p>Intel® oneAPI Level Zero（Level Zero）应用程序编程接口（API）的目标是为加速器设备卸载（offload）提供直连硬件（direct-to-metal）接口。其编程接口可针对任何设备需求进行定制，并可加以调整以支持更广泛的语言特性，如函数指针、虚函数、统一内存和 I/O 能力。</p>
+<p>大多数应用程序不应需要 Level Zero API 所提供的额外控制。Level Zero API 旨在提供更高级运行时 API 和库所需的显式控制。</p>
+<p>尽管 Level Zero API 最初受到 OpenCL™ API 和 Vulkan* 等其他底层 API 的影响，但其设计目标是独立演进。尽管 Level Zero API 最初受 GPU 架构影响，但其设计目标是可跨不同的计算设备架构得到支持。</p>
+<div class="page-marker">—— 第 745 页 ——</div>
+
+<h2 id="intel-oneapi-level-zero_1">Intel® oneAPI Level Zero 切换<a class="headerlink" href="#intel-oneapi-level-zero_1" title="Permanent link">&para;</a></h2>
+<p>数据并行 C++（DPC++）只是 oneAPI 项目的众多组件之一。Intel® oneAPI Level Zero（Level Zero）API 提供针对 oneAPI 项目中的设备量身定制的低级直连硬件接口。尽管深受 OpenCL™ API 等其他底层 API 的影响，Level Zero 的设计目标是独立演进。</p>
+<p>有关 Level Zero 的更多信息，请参阅 oneAPI 规范（oneAPI Specification）。</p>
+<h3 id="_1">需要安装的软件包<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<p>您必须安装的软件包是 intel-level-zero-gpu 和 level-zero。</p>
+<h3 id="level-zero">Level Zero 加载器<a class="headerlink" href="#level-zero" title="Permanent link">&para;</a></h3>
+<p>Level Zero 可跨不同的 oneAPI 计算设备架构得到支持。Level Zero 加载器（loader）可发现系统中的所有 Level Zero 驱动程序。此外，Level Zero 加载器也是 Level Zero 软件开发套件（SDK）：它包含用于构建 Level Zero 程序的 Level Zero 头文件和库。</p>
+<h3 id="level-zero-gpu">Level Zero GPU 驱动程序<a class="headerlink" href="#level-zero-gpu" title="Permanent link">&para;</a></h3>
+<p>该驱动程序是开源的，并定期发布公开版本。它不随 DPC++ 一起提供，必须单独安装。Level Zero 驱动程序和 OpenCL™ 驱动程序包含在同一个软件包中。有关 Level Zero 驱动程序的更多信息，请访问 GitHub。</p>
+<h3 id="dpc">DPC++ 后端<a class="headerlink" href="#dpc" title="Permanent link">&para;</a></h3>
+<p>SYCL 面向多种设备：CPU 和 GPU。不同的设备可通过不同的低级驱动程序进行操作。统一运行时（Unified Runtime，UR）定义了以统一方式处理不同设备的 API。UR 适配器（adapter）实现了将 UR API 具体转换到低级运行时。创建 Level Zero UR 适配器是为了启用通过 Level Zero 系统支持的设备。</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>信息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SYCL 设备选择</td>
+<td>UR 通过所有可用的 UR 适配器对所有可用设备执行设备发现。如果多个适配器支持同一物理硬件设备（例如 OpenCL™ Gen90 和 Level Zero Gen90），则该设备可被看作多个不同的 SYCL 设备。SYCL 运行时基于设备选择器（device selector）从可用设备中执行设备选择。设备选择器可以是用户定义的，也可以是内置的（例如 gpu_selector）。</td>
+</tr>
+<tr>
+<td>多个 UR 适配器的发现</td>
+<td>支持发现多个适配器的含义是，同一块 GPU 显卡可被看作在不同 UR 适配器下可用的多个不同 GPU 设备。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 746 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>信息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>注意</td>
+<td>必须正确且独立地安装相应的运行时（OpenCL™ 和/或 Level Zero），UR 才能看到它们的设备。SYCL 规范未定义当有多个设备符合条件（例如 is_gpu()）时将使用哪个设备。</td>
+</tr>
+<tr>
+<td>默认优先选择 Level Zero GPU</td>
+<td>默认情况下，如果未采取任何特殊操作且 Level Zero 运行时报告支持已安装的 GPU，则 SYCL 运行时使用已安装的 GPU。对于未采取任何操作来改变默认行为的标准内置设备选择器和自定义设备选择器，情况也是如此。不受 Level Zero 运行时支持的设备（CPU）将继续使用 OpenCL™ 运行。</td>
+</tr>
+<tr>
+<td>如何查看代码在何处运行</td>
+<td>使用 SYCL_PI_TRACE=1 环境变量可查看代码在何处运行。如果使用了内置设备选择器，它会报告这些选择器所作出的选择。使用 SYCL_PI_TRACE=-1 可启用 UR 的详细跟踪（verbose tracing），并显示 UR 发现过程检测到的所有设备。</td>
+</tr>
+<tr>
+<td>如何查找系统中发现的所有 DPC++ 后端和受支持的设备</td>
+<td>使用 sycl-ls 实用工具可查找系统中的所有后端。sycl-ls 查询通过后端可用的所有平台和设备，并打印有关 SYCL 设备及其 ID 号的有用信息。当您希望指定特定设备来运行 SYCL 程序时，这些信息很有用。每行都会打印 ONEAPI_DEVICE_SELECTOR 字符串，以显示三条信息：<br>• 后端的名称<br>• device_type（设备类型）<br>• device_id（设备 ID）<br>使用 <code>$ sycl-ls --verbose</code> 可获得详细输出，它给出与标准内置设备选择器和其他自定义设备选择器所作出的相同选择。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="oneapi_device_selector">ONEAPI_DEVICE_SELECTOR<a class="headerlink" href="#oneapi_device_selector" title="Permanent link">&para;</a></h3>
+<p>如果未设置其他环境变量，则机器上当前存在的所有平台和设备均可用。默认选择将是这些设备之一，如果可用，通常优先选择 Level Zero GPU 设备。ONEAPI_DEVICE_SELECTOR 可用于限制该设备选择，并将 GPU 子设备（sub-device）或子子设备（sub-sub-device）作为独立设备公开。</p>
+<div class="page-marker">—— 第 747 页 ——</div>
+
+<p>此环境变量的语法遵循以下 BNF 文法：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ONEAPI_DEVICE_SELECTOR = &lt;selector-string&gt;
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>&lt;selector-string&gt; ::= { &lt;accept-filters&gt; | &lt;discard-filters&gt; | &lt;accept-filters&gt;;&lt;discard-filters&gt; }
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>&lt;accept-filters&gt; ::= &lt;accept-filter&gt;[;&lt;accept-filter&gt;...]
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>&lt;discard-filters&gt; ::= &lt;discard-filter&gt;[;&lt;discard-filter&gt;...]
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>&lt;accept-filter&gt; ::= &lt;term&gt;
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>&lt;discard-filter&gt; ::= !&lt;term&gt;
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>&lt;term&gt; ::= &lt;backend&gt;:&lt;devices&gt;
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>&lt;backend&gt; ::= { * | level_zero | opencl | cuda | hip | esimd_emulator }  // case insensitive
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>&lt;devices&gt; ::= &lt;device&gt;[,&lt;device&gt;...]
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>&lt;device&gt; ::= { * | cpu | gpu | &lt;num&gt; | &lt;num&gt;.&lt;num&gt; | &lt;num&gt;.* | *.* | &lt;num&gt;.&lt;num&gt;.&lt;num&gt; | &lt;num&gt;.&lt;num&gt;.* | &lt;num&gt;.*.* | *.*.*  }  // case insensitive
+</code></pre></div>
+<p>文法中的每个项（term）从特定后端选择一组设备。设备名称 cpu 和 gpu 选择该后端中具有相应类型的所有设备。后端的设备也可以通过其数字索引（从零开始）选择，或使用 <code>*</code> 选择后端中的所有设备。</p>
+<p>点号语法（例如 <code>&lt;num&gt;.&lt;num&gt;</code>）可使一个或多个 GPU 子设备作为 SYCL 根设备（root device）公开给应用程序。例如，<code>1.0</code> 将第二个设备的第一个子设备公开为 SYCL 根设备。语法 <code>&lt;num&gt;.*</code> 将指定设备的所有子设备公开为 SYCL 根设备。语法 <code>*.*</code> 将所有 GPU 设备的所有子设备公开为 SYCL 根设备。</p>
+<p>一般而言，带有一个或多个星号（<code>*</code>）的项匹配具有给定模式的所有后端、设备或子设备。但是，如果该项不匹配任何内容，则会生成警告。例如，<code>*:gpu</code> 匹配所有后端中的所有 GPU 设备（忽略没有 GPU 设备的后端），但如果在任何后端中都没有 GPU 设备，则会生成警告。同样，<code>level_zero:*.*</code> 匹配 Level Zero 后端中所有可分区 GPU 的所有子设备，但如果没有可分区为子设备的 Level Zero GPU 设备，则会生成警告。</p>
+<p>设备索引从零开始，并且仅在单个后端内唯一。因此，<code>level_zero:0</code> 是与 <code>cuda:0</code> 不同的设备。要查看所有可用设备的索引，请运行 sycl-ls 工具。请注意，不同的后端有时会将同一硬件公开为不同的设备。例如，<code>level_zero</code> 和 <code>opencl</code> 后端都公开 Intel GPU 设备。</p>
+<p>此外，如果选择了子设备（通过数字索引或通配符），则可以指定额外一层的分区。换句话说，可以选择子子设备。与子设备一样，这是通过句点（<code>.</code>）和子子设备说明符（通配符符号（<code>*</code>）或数字索引）完成的。例如，<code>ONEAPI_DEVICE_SELECTOR=level_zero:0.*.*</code> 会将设备 0 划分为子设备，然后将每个子设备再划分为子子设备。孙级子子设备的范围将是最终可供应用程序使用的设备，设备 0 及其子分区都不会出现在该列表中。</p>
+<p>最后，文法中的过滤器（filter）可以看作一个项（term）与针对该项所选出的所有设备所执行的动作的结合。该动作可以是接受（accept）动作或丢弃（discard）动作。基于动作类型，过滤器可以是接受过滤器或丢弃过滤器。字符串 <code>&lt;term&gt;</code> 表示接受过滤器，字符串 <code>!&lt;term&gt;</code> 表示丢弃过滤器。底层项相同，但它们在匹配的设备列表上执行不同的动作。例如，<code>!opencl:*</code> 从可用设备列表中丢弃 OpenCL™ 后端的所有设备。丢弃过滤器（如果有）必须全部出现在选择器字符串的末尾。当一个或多个过滤器接受某设备，而一个或多个过滤器丢弃该设备时，后者具有优先权，该设备最终不会提供给用户。这允许用户提供诸如 <code>*:gpu;!cuda:*</code> 之类的选择器字符串，该字符串接受除具有 CUDA 后端的设备之外的所有 GPU 设备。</p>
+<p>此外，如果此环境变量的值只包含丢弃过滤器，则会隐式地在环境变量中包含一个匹配所有设备（但不匹配子设备和子子设备）的接受过滤器，以允许用户只指定不得提供的设备列表。因此，<code>!*:cpu</code> 将接受除 CPU 类型设备之外的所有设备，<code>opencl:*;!*:cpu</code> 将接受 OpenCL™ 后端中除属于 OpenCL™ 后端且为 CPU 类型的</p>
+<div class="page-marker">—— 第 748 页 ——</div>
+
+<p>设备之外的所有设备。即使拒绝过滤器指定的设备已被选择器字符串中先前的过滤器省略，使用该拒绝过滤器也是合法的。这样做没有效果；被拒绝的设备仍被省略。</p>
+<p>以下示例进一步说明此环境变量的用法：</p>
+<table>
+<thead>
+<tr>
+<th>示例</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ONEAPI_DEVICE_SELECTOR=opencl:*</code></td>
+<td>只有 OpenCL™ 设备可用。</td>
+</tr>
+<tr>
+<td><code>ONEAPI_DEVICE_SELECTOR=level_zero:gpu</code></td>
+<td>只有 Level Zero 平台上的 GPU 设备可用。</td>
+</tr>
+<tr>
+<td><code>ONEAPI_DEVICE_SELECTOR="opencl:gpu;level_zero:gpu"</code></td>
+<td>Level Zero 和 OpenCL™ 的 GPU 设备均可用。使用分号分隔条目时，很可能需要进行转义（如引号）。</td>
+</tr>
+<tr>
+<td><code>ONEAPI_DEVICE_SELECTOR=opencl:gpu,cpu</code></td>
+<td>只有 OpenCL™ 平台上的 CPU 和 GPU 设备可用。</td>
+</tr>
+<tr>
+<td><code>ONEAPI_DEVICE_SELECTOR=opencl:0</code></td>
+<td>只有 OpenCL™ 后端上索引为 0 的设备可用。</td>
+</tr>
+<tr>
+<td><code>ONEAPI_DEVICE_SELECTOR=hip:0,2</code></td>
+<td>只有 HIP 后端中索引为 0 和 2 的设备可用。</td>
+</tr>
+<tr>
+<td><code>ONEAPI_DEVICE_SELECTOR=opencl:0.*</code></td>
+<td>OpenCL™ 后端中索引为 0 的设备的所有子设备都公开为 SYCL 根设备。没有其他设备可用。</td>
+</tr>
+<tr>
+<td><code>ONEAPI_DEVICE_SELECTOR=opencl:0.2</code></td>
+<td>索引为 0 的 OpenCL™ 设备的第三个子设备（按从零开始计数为 2）将是唯一可用的设备。</td>
+</tr>
+<tr>
+<td><code>ONEAPI_DEVICE_SELECTOR=level_zero:*,*.*</code></td>
+<td>以两种不同方式向应用程序公开 Level Zero 设备。每个设备（称为显卡，card）都公开为 SYCL 根设备，每个子设备也公开为 SYCL 根设备。</td>
+</tr>
+<tr>
+<td><code>ONEAPI_DEVICE_SELECTOR="opencl:*;!opencl:0"</code></td>
+<td>除索引为 0 的设备外，所有 OpenCL™ 设备均可用。</td>
+</tr>
+<tr>
+<td><code>ONEAPI_DEVICE_SELECTOR="!*:cpu"</code></td>
+<td>除 CPU 设备外，所有设备均可用。</td>
+</tr>
+</tbody>
+</table>
+<p>注释：</p>
+<ul>
+<li>backend 参数始终是必需的。如果缺少该参数，将抛出错误。</li>
+<li>此外，backend 之后必须跟冒号（<code>:</code>）和至少一种设备说明符，否则将抛出错误。</li>
+<li>子设备和子子设备语法尝试按照 <code>info::partition_property::partition_by_affinity_domain</code> 和 <code>info::partition_affinity_domain::next_partitionable</code> 定义的规则对根设备进行分区。根设备由底层后端确定。</li>
+<li>使用 Level Zero 后端时，另请参阅 <code>ZE_FLAT_DEVICE_HIERARCHY</code> 环境变量的文档，因为它会影响此后端向 SYCL 公开根设备的方式。对于 Intel GPU，可以使用子设备和子子设备语法将片（tile）或计算子系统（CCS）作为 SYCL 根设备公开给 SYCL 应用程序，但具体映射由 <code>ZE_FLAT_DEVICE_HIERARCHY</code> 环境变量决定。</li>
+</ul>
+<div class="page-marker">—— 第 749 页 ——</div>
+
+<ul>
+<li>许多 shell 会特殊处理分号（<code>;</code>）和感叹号（<code>!</code>），因此如果选择字符串包含这些字符，您可能需要将字符串括在引号中。</li>
+</ul>
+<h2 id="intel-oneapi-level-zero_2">Intel® oneAPI Level Zero 后端规范<a class="headerlink" href="#intel-oneapi-level-zero_2" title="Permanent link">&para;</a></h2>
+<p>Intel® oneAPI Level Zero（Level Zero）扩展为 SYCL 引入了 Level Zero 后端。它构建在通过 oneAPI Level Zero 规范启用的 Level Zero 运行时之上。Level Zero 后端旨在在各种受支持的目标上为 SYCL 应用程序提供尽可能最佳的性能。当前支持的目标是从 Gen9 开始的所有 Intel GPU。</p>
+<p>此扩展提供一个特性测试宏（feature-test macro），如 SYCL 规范中「特性测试宏」一节所述。任何支持此扩展的实现都必须将宏 <code>SYCL_EXT_ONEAPI_BACKEND_LEVEL_ZERO</code> 预定义为下表所列的值之一。应用程序可以测试此宏是否存在，以确定实现是否支持此特性，也可以测试宏的值，以了解实现支持的扩展 API：</p>
+<table>
+<thead>
+<tr>
+<th>值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>初始扩展版本。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>添加了对 <code>make_buffer()</code> API 的支持。</td>
+</tr>
+<tr>
+<td>3</td>
+<td>在 <code>backend_input_t&lt;backend::ext_oneapi_level_zero, queue&gt;</code> 中添加了 <code>device</code> 成员。</td>
+</tr>
+<tr>
+<td>4</td>
+<td>更改了 <code>queue</code> 对象的 <code>backend_input_t</code> 和 <code>backend_return_t</code> 的定义，这会更改 <code>make_queue</code> 和 <code>get_native</code>（应用于 <code>queue</code> 时）的 API。</td>
+</tr>
+<tr>
+<td>5</td>
+<td>添加了对 <code>make_image()</code> API 的支持。</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>注意：</strong> 此扩展遵循 SYCL 2020 后端规范。先前用于与 Level Zero 互操作的 API 已标记为弃用，并将在下一个版本中移除。</p>
+</blockquote>
+<h3 id="_2">先决条件<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>您的系统必须安装 Level Zero 加载器和驱动程序，SYCL 运行时才能识别并启用 Level Zero 后端。请访问 Intel® oneAPI DPC++/C++ 编译器系统要求，获取具体说明。</p>
+<h3 id="level-zero_1">用户可见的 Level Zero 后端选择与默认后端<a class="headerlink" href="#level-zero_1" title="Permanent link">&para;</a></h3>
+<p>Level Zero 后端通过以下方式添加到 <code>sycl::backend</code> 枚举中：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>enum class backend {
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  // ...
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  ext_oneapi_level_zero,
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>  // ...
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>};
+</code></pre></div>
+<p>以下各节说明选择 Level Zero 后端的不同方式。</p>
+<h4 id="_3">通过环境变量<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h4>
+<p><code>ONEAPI_DEVICE_SELECTOR</code> 环境变量将 SYCL 运行时限制为仅使用系统设备中的一部分。在 <code>ONEAPI_DEVICE_SELECTOR</code> 中为 backend 使用 <code>level_zero</code>，即可选择将 Level Zero 用作 SYCL 后端。有关更多信息，请参阅「环境变量」。</p>
+<h4 id="api">通过编程 API<a class="headerlink" href="#api" title="Permanent link">&para;</a></h4>
+<p>过滤器选择器（Filter Selector）扩展在 SYCL 提案（SYCL Proposals）的「过滤器选择器」中描述。与 <code>ONEAPI_DEVICE_SELECTOR</code> 对整个进程应用过滤的方式类似，此设备选择器可用于选择 Level Zero 后端。</p>
+<p>当既不使用环境变量也不使用过滤设备选择器时，实现会为已安装的 Level Zero 运行时支持的 GPU 设备选择 Level Zero 后端。可以使用 <code>sycl::platform</code> 的 <code>get_backend()</code> 成员函数查询 SYCL 平台的运行后端。</p>
+<div class="page-marker">—— 第 750 页 ——</div>
+
+<h3 id="level-zero-api">与 Level Zero API 的互操作性<a class="headerlink" href="#level-zero-api" title="Permanent link">&para;</a></h3>
+<p>以下各节描述 SYCL 与 Level Zero 之间可能的各种互操作。要使用本节所述的任何互操作 API，应用程序必须包含以下头文件。必须按所示顺序包含这些头文件：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>#include &quot;level_zero/ze_api.h&quot;
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>#include &quot;sycl/ext/oneapi/backend/level_zero.hpp&quot;
+</code></pre></div>
+<h4 id="sycl-level-zero">SYCL 对象到 Level Zero 句柄的映射<a class="headerlink" href="#sycl-level-zero" title="Permanent link">&para;</a></h4>
+<p>以下 SYCL 对象封装了相应的 Level Zero 句柄：</p>
+<table>
+<thead>
+<tr>
+<th>SYCL 类型</th>
+<th><code>backend_return_t&lt;backend::ext_oneapi_level_zero, SyclType&gt;</code></th>
+<th><code>backend_input_t&lt;backend::ext_oneapi_level_zero, SyclType&gt;</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>platform</td>
+<td><code>ze_driver_handle_t</code></td>
+<td><code>ze_driver_handle_t</code></td>
+</tr>
+<tr>
+<td>device</td>
+<td><code>ze_device_handle_t</code></td>
+<td><code>ze_device_handle_t</code></td>
+</tr>
+<tr>
+<td>context</td>
+<td><code>ze_context_handle_t</code></td>
+<td><code>struct {</code><br><code>&amp;nbsp;&amp;nbsp;`ze_context_handle_t NativeHandle;`&lt;br&gt;</code>&nbsp;&nbsp;<code>std::vector&lt;device&gt; DeviceList;</code><br><code>&amp;nbsp;&amp;nbsp;`ext::oneapi::level_zero::ownership Ownership{`&lt;br&gt;</code>&nbsp;&nbsp;&nbsp;&nbsp;<code>ext::oneapi::level_zero::ownership::transfer};</code><br><code>}</code></td>
+</tr>
+<tr>
+<td>queue</td>
+<td><code>ze_command_queue_handle_t</code></td>
+<td><code>struct {</code><br><code>&amp;nbsp;&amp;nbsp;`ze_command_queue_handle_t NativeHandle;`&lt;br&gt;</code>&nbsp;&nbsp;<code>ext::oneapi::level_zero::ownership Ownership{</code><br><code>`&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;</code>ext::oneapi::level_zero::ownership::transfer};<code>&lt;br&gt;</code>}`<br>已在 Level Zero 后端规范版本 3 中弃用。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 751 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>SYCL 类型</th>
+<th><code>backend_return_t&lt;backend::ext_oneapi_level_zero, SyclType&gt;</code></th>
+<th><code>backend_input_t&lt;backend::ext_oneapi_level_zero, SyclType&gt;</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>queue</td>
+<td><code>ze_command_queue_handle_t</code></td>
+<td><code>struct {</code><br><code>&amp;nbsp;&amp;nbsp;`ze_command_queue_handle_t NativeHandle;`&lt;br&gt;</code>&nbsp;&nbsp;<code>device Device;</code><br><code>&amp;nbsp;&amp;nbsp;`ext::oneapi::level_zero::ownership Ownership{`&lt;br&gt;</code>&nbsp;&nbsp;&nbsp;&nbsp;<code>ext::oneapi::level_zero::ownership::transfer};</code><br><code>}</code><br>自 Level Zero 后端规范版本 3 起支持。</td>
+</tr>
+<tr>
+<td>event</td>
+<td><code>ze_event_handle_t</code></td>
+<td><code>struct {</code><br><code>&amp;nbsp;&amp;nbsp;`ze_event_handle_t NativeHandle;`&lt;br&gt;</code>&nbsp;&nbsp;<code>ext::oneapi::level_zero::ownership Ownership{</code><br><code>`&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;</code>ext::oneapi::level_zero::ownership::transfer};<code>&lt;br&gt;</code>}`</td>
+</tr>
+<tr>
+<td>kernel_bundle</td>
+<td><code>std::vector&lt;ze_module_handle_t&gt;</code></td>
+<td><code>struct {</code><br><code>&amp;nbsp;&amp;nbsp;`ze_module_handle_t NativeHandle;`&lt;br&gt;</code>&nbsp;&nbsp;<code>ext::oneapi::level_zero::ownership Ownership{</code><br><code>`&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;</code>ext::oneapi::level_zero::ownership::transfer};<code>&lt;br&gt;</code>}`</td>
+</tr>
+<tr>
+<td>kernel</td>
+<td><code>ze_kernel_handle_t</code></td>
+<td><code>struct {</code><br><code>&amp;nbsp;&amp;nbsp;`kernel_bundle&lt;bundle_state::executable&gt; KernelBundle;`&lt;br&gt;</code>&nbsp;&nbsp;<code>ze_kernel_handle_t NativeHandle;</code><br><code>&amp;nbsp;&amp;nbsp;`ext::oneapi::level_zero::ownership Ownership{`&lt;br&gt;</code>&nbsp;&nbsp;&nbsp;&nbsp;<code>ext::oneapi::level_zero::ownership::transfer};</code><br><code>}</code></td>
+</tr>
+<tr>
+<td>buffer</td>
+<td><code>void *</code></td>
+<td><code>struct {</code><br><code>&amp;nbsp;&amp;nbsp;`void *NativeHandle;`&lt;br&gt;</code>&nbsp;&nbsp;<code>ext::oneapi::level_zero::ownership Ownership{</code><br><code>`&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;</code>ext::oneapi::level_zero::ownership::transfer};<code>&lt;br&gt;</code>}`</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 752 页 ——</div>
+
+<h4 id="sycl-level-zero_1">从 SYCL 对象获取原生 Level Zero 句柄<a class="headerlink" href="#sycl-level-zero_1" title="Permanent link">&para;</a></h4>
+<p><code>sycl::get_native&lt;backend::ext_oneapi_level_zero&gt;</code> 自由函数（free-function）可用于通过原始的原生 Level Zero 句柄获取特定的 SYCL 对象。该函数支持 SYCL platform、device、context、queue、event、kernel_bundle 和 kernel 类。您可以使用在 <code>sycl::</code> 命名空间中定义的自由函数来代替成员函数：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>template &lt;backend BackendName, class SyclObjectT&gt;
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>auto get_native(const SyclObjectT &amp;Obj)
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    -&gt; backend_return_t&lt;BackendName, SyclObjectT&gt;
+</code></pre></div>
+<p>该函数支持 SYCL platform、device、context、queue、event、kernel_bundle 和 kernel 类。</p>
+<p><code>get_native(queue)</code> 函数根据输入参数 queue 的创建方式返回 <code>ze_command_queue_handle_t</code> 或 <code>ze_command_list_handle_t</code>。使用 SYCL 队列构造函数创建的队列，对使用命令队列（command queue）还是命令列表（command list）有默认设置。该默认设置及其更改方式记录在环境变量 <code>SYCL_PI_LEVEL_ZERO_USE_IMMEDIATE_COMMANDLISTS</code> 的描述中。使用 <code>make_queue()</code> 创建的队列根据 <code>make_queue</code> 的输入参数使用命令列表或命令队列，不受 SYCL 队列默认设置或环境变量的影响。</p>
+<p><code>sycl::get_native&lt;backend::ext_oneapi_level_zero&gt;</code> 自由函数不支持 SYCL buffer 类。可以使用 <code>interop_handle</code> 类获取与缓冲区关联的原生后端对象，如 SYCL 规范中「interop_handle 类」一节所述。指针由 <code>interop_handle</code> 类的 <code>get_native_mem&lt;backend::ext_oneapi_level_zero&gt;</code> 方法返回，该指针是调用 <code>zeMemAllocShared()</code>、<code>zeMemAllocDevice()</code> 或 <code>zeMemAllocHost()</code> 返回的值，无法直接从主机访问。您可能需要将数据复制到主机才能访问这些数据。您可以使用 <code>zeMemGetAllocProperties</code> 返回的 <code>ze_memory_allocation_properties_t</code> 结构体的 <code>type</code> 数据成员来获取分配类型的信息。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Queue.submit([&amp;](handler &amp;CGH) {
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    auto BufferAcc = Buffer.get_access&lt;access::mode::write&gt;(CGH);
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    CGH.host_task([=](const interop_handle &amp;IH) {
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>        void *DevicePtr =
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>            IH.get_native_mem&lt;backend::ext_oneapi_level_zero&gt;(BufferAcc);
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        ze_memory_allocation_properties_t MemAllocProperties{};
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        ze_result_t Res = zeMemGetAllocProperties(
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>            ZeContext, DevicePtr, &amp;MemAllocProperties, nullptr);
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>        ze_memory_type_t ZeMemType = MemAllocProperties.type;
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    });
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a> }).wait();
+</code></pre></div>
+<h4 id="level-zero-sycl">从 Level Zero 句柄构造 SYCL 对象<a class="headerlink" href="#level-zero-sycl" title="Permanent link">&para;</a></h4>
+<p>以下在 <code>sycl</code> 命名空间中定义的自由函数针对 Level Zero 后端进行了特化，允许应用程序创建封装相应 Level Zero 对象的 SYCL 对象，具体函数见下表。</p>
+<table>
+<thead>
+<tr>
+<th>Level Zero 互操作函数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>make_platform&lt;backend::ext_oneapi_level_zero&gt;(const backend_input_t&lt;backend::ext_oneapi_level_zero, platform&gt; &amp;)</code></td>
+<td>从 Level Zero <code>ze_driver_handle_t</code> 构造 SYCL platform 实例。SYCL 执行环境包含固定数量的平台，可通过 <code>sycl::platform::get_platforms()</code> 计数。调用此函数不会创建新平台，而只是创建一个 <code>sycl::platform</code> 对象，该对象是该枚举中某个平台的副本。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 753 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>Level Zero 互操作函数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>make_device&lt;backend::ext_oneapi_level_zero&gt;(const backend_input_t&lt;backend::ext_oneapi_level_zero, device&gt; &amp;)</code></td>
+<td>从 Level Zero <code>ze_device_handle_t</code> 构造 SYCL device 实例。Level Zero 后端的 SYCL 执行环境包含固定数量的设备（可通过 <code>sycl::device::get_devices()</code> 计数）和固定数量的子设备（可通过 <code>sycl::device::create_sub_devices(...)</code> 计数）。调用此函数不会创建新设备，而只是创建一个 <code>sycl::device</code> 对象，该对象是那些枚举中某个设备的副本。</td>
+</tr>
+<tr>
+<td><code>make_context&lt;backend::ext_oneapi_level_zero&gt;(const backend_input_t&lt;backend::ext_oneapi_level_zero, context&gt; &amp;)</code></td>
+<td>从 Level Zero <code>ze_context_handle_t</code> 构造 SYCL context 实例。该上下文是针对 <code>DeviceList</code> 结构体成员中传入的设备创建的。必须至少提供一个设备，且所有设备必须来自同一 SYCL 平台和同一 Level Zero 驱动程序。输入结构体成员 <code>Ownership</code> 指定 SYCL 运行时是否应取得传入原生句柄的所有权。默认行为是将所有权转移给 SYCL 运行时。有关详细信息，请参阅「Level Zero 句柄所有权与线程安全」一节。</td>
+</tr>
+<tr>
+<td><code>make_queue&lt;backend::ext_oneapi_level_zero&gt;(const backend_input_t&lt;backend::ext_oneapi_level_zero, queue&gt; &amp;, const context &amp;Context)</code></td>
+<td>从 Level Zero <code>ze_command_queue_handle_t</code> 构造 SYCL queue 实例。<code>Context</code> 参数必须是封装 Level Zero 上下文的有效 SYCL 上下文。输入结构体成员 <code>Device</code> 指定要在其上创建队列的设备，且必须位于 <code>Context</code> 中。输入结构体成员 <code>Ownership</code> 指定 SYCL 运行时是否应取得传入原生句柄的所有权。默认行为是将所有权转移给 SYCL 运行时。有关详细信息，请参阅「Level Zero 句柄所有权与线程安全」。<br>如果将已弃用的 <code>backend_input_t&lt;backend::ext_oneapi_level_zero, queue&gt;</code> 变体传给 <code>make_queue</code>，则队列将附加到 <code>Context</code> 中的第一个设备。<br>从本规范版本 4 开始，可以通过传入 Level Zero <code>ze_command_queue_handle_t</code> 或 Level Zero <code>ze_command_list_handle_t</code> 来调用 <code>make_queue()</code>。由 Level Zero 立即命令列表（immediate command list，<code>ze_command_list_handle_t</code>）创建的队列通常比由标准 Level Zero <code>ze_command_queue_handle_t</code> 创建的队列性能更好。有关这些原生句柄的更多详细信息，请参阅 Level Zero 文档。同样从版本 4 开始，<code>make_queue()</code> 函数接受 <code>Properties</code> 成员变量。它可以包含 SYCL 队列构造函数接受的任何 SYCL 属性，但 <code>compute_index</code> 属性除外，该属性内置于命令队列或命令列表中。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 754 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>Level Zero 互操作函数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>make_event&lt;backend::ext_oneapi_level_zero&gt;(const backend_input_t&lt;backend::ext_oneapi_level_zero, event&gt; &amp;, const context &amp;Context)</code></td>
+<td>从 Level Zero <code>ze_event_handle_t</code> 构造 SYCL event 实例。<code>Context</code> 参数必须是封装 Level Zero 上下文的有效 SYCL 上下文。Level Zero 事件应从同一上下文中创建的事件池（event pool）分配。输入结构体成员 <code>Ownership</code> 指定 SYCL 运行时是否应取得传入原生句柄的所有权。默认行为是将所有权转移给 SYCL 运行时。有关详细信息，请参阅「Level Zero 句柄所有权与线程安全」。</td>
+</tr>
+<tr>
+<td><code>make_kernel_bundle&lt;backend::ext_oneapi_level_zero, bundle_state::executable&gt;(const backend_input_t&lt;backend::ext_oneapi_level_zero, kernel_bundle&lt;bundle_state::executable&gt;&gt; &amp;, const context &amp;Context)</code></td>
+<td>从 Level Zero <code>ze_module_handle_t</code> 构造 SYCL kernel_bundle 实例。<code>Context</code> 参数必须是封装 Level Zero 上下文的有效 SYCL 上下文，且 Level Zero 模块必须是在同一上下文中创建的。Level Zero 模块必须完全链接（不能需要通过 <code>zeModuleDynamicLink</code> 进一步链接）。SYCL kernel_bundle 在 executable（可执行）状态下创建。输入结构体成员 <code>Ownership</code> 指定 SYCL 运行时是否应取得传入原生句柄的所有权。默认行为是将所有权转移给 SYCL 运行时。有关详细信息，请参阅「Level Zero 句柄所有权与线程安全」。如果行为是转移（transfer），运行时将销毁输入的 Level Zero 模块，并且在调用此互操作 kernel_bundle 的析构函数时，应用程序不得持有指向底层 <code>ze_module_handle_t</code> 的未完成 <code>ze_kernel_handle_t</code> 句柄。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 755 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>Level Zero 互操作函数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>make_kernel&lt;backend::ext_oneapi_level_zero&gt;(const backend_input_t&lt;backend::ext_oneapi_level_zero, kernel&gt; &amp;, const context &amp;Context)</code></td>
+<td>从 Level Zero <code>ze_kernel_handle_t</code> 构造 SYCL kernel 实例。输入结构体 <code>KernelBundle</code> 指定与创建该内核所依据的 Level Zero 模块相对应的 kernel_bundle。<code>KernelBundle</code> 中必须恰好有一个 Level Zero 模块。<code>Context</code> 参数必须是封装 Level Zero 上下文的有效 SYCL 上下文，且 Level Zero 模块必须是在同一上下文中创建的。输入结构体成员 <code>Ownership</code> 指定 SYCL 运行时是否应取得传入原生句柄的所有权。默认行为是将所有权转移给 SYCL 运行时。有关详细信息，请参阅「Level Zero 句柄所有权与线程安全」。如果行为是转移，运行时将销毁输入的 Level Zero 内核。</td>
+</tr>
+<tr>
+<td><code>template &lt;backend Backend, typename T, int Dimensions = 1, typename AllocatorT = buffer_allocator&lt;std::remove_const_t&lt;T&gt;&gt;&gt; buffer&lt;T, Dimensions, AllocatorT&gt; make_buffer(const backend_input_t&lt;Backend, buffer&lt;T, Dimensions, AllocatorT&gt;&gt; &amp;, const context &amp;Context)</code></td>
+<td>此 API 自 Level Zero 后端规范修订版 2 起可用。<br>从指向 Level Zero 内存分配的指针构造 SYCL buffer 实例。该指针必须是先前调用 <code>zeMemAllocShared()</code>、<code>zeMemAllocDevice()</code> 或 <code>zeMemAllocHost()</code> 返回的值。输入的 SYCL 上下文 <code>Context</code> 必须与单个设备关联，并且该设备要与先前分配时使用的设备一致。<code>Context</code> 参数必须是封装 Level Zero 上下文的有效 SYCL 上下文，且 Level Zero 内存必须是在同一上下文中分配的。创建的 SYCL 缓冲区不仅可以在提供的输入上下文中访问，还可以在其他上下文中访问。输入结构体成员 <code>Ownership</code> 指定 SYCL 运行时是否应取得传入原生句柄的所有权。默认行为是将所有权转移给 SYCL 运行时。有关详细信息，请参阅「Level Zero 句柄所有权与线程安全」。如果行为是转移，运行时将释放输入的 Level Zero 内存分配。使用此 API 创建的缓冲区的同步规则在「互操作缓冲区同步规则」中描述。</td>
+</tr>
+<tr>
+<td><code>template &lt;backend Backend, typename T, int Dimensions = 1, typename AllocatorT = buffer_allocator&lt;std::remove_const_t&lt;T&gt;&gt;&gt; buffer&lt;T, Dimensions, AllocatorT&gt; make_buffer(const backend_input_t&lt;Backend, buffer&lt;T, Dimensions, AllocatorT&gt;&gt; &amp;, const context &amp;Context, event AvailableEvent)</code></td>
+<td>此 API 自 Level Zero 后端规范修订版 2 起可用。<br>从指向 Level Zero 内存分配的指针构造 SYCL buffer 实例。语义和限制请参阅上面的 <code>make_buffer</code> 描述。额外的 <code>AvailableEvent</code> 参数必须是有效的 SYCL 事件。正在构造的 SYCL buffer 类模板实例必须等待 SYCL event 参数发出信号，表明内存原生句柄已可以使用。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 756 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>Level Zero 互操作函数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>template&lt;backend Backend, int Dimensions = 1, typename AllocrT = sycl::image_allocator&gt; image&lt;Dimensions, AllocrT&gt; make_image(const backend_input_t&lt;Backend, image&lt;Dimensions, AllocrT&gt;&gt; &amp;backendObject, const context &amp;targetContext)</code></td>
+<td>此 API 自 Level Zero 后端规范修订版 5 起可用。<br>从 <code>ze_image_handle_t</code> 构造 SYCL image 实例。由于 Level Zero 无法从图像获取图像信息，因此必须提供该信息。<code>backend_input_t</code> 是一种结构体类型：<br><code>struct {</code><br><code>&amp;nbsp;&amp;nbsp;</code>ze_image_handle_t ZeImageHandle;<code>&lt;br&gt;</code>&nbsp;&nbsp;<code>sycl::image_channel_order ChanOrder;</code><br><code>&amp;nbsp;&amp;nbsp;</code>sycl::image_channel_type ChanType;<code>&lt;br&gt;</code>&nbsp;&nbsp;<code>sycl::range&lt;Dimensions&gt; Range;</code><br><code>&amp;nbsp;&amp;nbsp;</code>ext::oneapi::level_zero::ownership Ownership{<code>&lt;br&gt;</code>&nbsp;&nbsp;&nbsp;&nbsp;<code>ext::oneapi::level_zero::ownership::transfer};</code><br><code>};</code><br>其中 Range 对于 1D、2D 和 3D 图像应分别按 (width)、(width, height) 或 (width, height, depth) 排序，这些值应与最初用于创建 <code>ze_image_handle_t</code> 的 <code>ze_image_desc</code> 中使用的尺寸一致。请注意，此处支持的 SYCL 1.2.1 图像的 range 项顺序为（width 在前，depth 在后）。但未来的类（如 <code>sampled_image</code> 和 <code>unsampled_image</code>）可能采用不同的顺序。示例：<br><code>ze_image_handle_t ZeHImage;</code><br><code>// ... user provided LevelZero ZeHImage image handle gotten somehow (possibly zeImageCreate)</code><br><code>// the informational data that matches ZeHImage</code><br><code>sycl::image_channel_order ChanOrder = sycl::image_channel_order::rgba;</code><br><code>sycl::image_channel_type ChanType = sycl::image_channel_type::unsigned_int8;</code><br><code>size_t width = 4;</code><br><code>size_t height = 2;</code><br><code>sycl::range&lt;2&gt; ImgRange_2D(width, height);</code><br><code>constexpr sycl::backend BE = sycl::backend::ext_oneapi_level_zero;</code><br><code>sycl::backend_input_t&lt;BE, sycl::image&lt;2&gt;&gt; ImageInteropInput{ ZeHImage, ChanOrder, ChanType, ImgRange_2D, sycl::ext::oneapi::level_zero::ownership::transfer };</code><br><code>sycl::image&lt;2&gt; Image_2D = sycl::make_image&lt;BE, 2&gt;(ImageInteropInput, Context);</code><br>该图像只能在其创建的单个设备上使用。此限制将来可能会放宽。<code>Context</code> 参数必须是封装 Level Zero 上下文的有效 SYCL 上下文，且 Level Zero 图像必须是在同一上下文中创建的。创建的 SYCL 图像只能从提交到使用此同一上下文的队列的内核中访问。<br>输入结构体成员 <code>Ownership</code> 指定 SYCL 运行时是否应取得传入原生句柄的所有权。默认行为是将所有权转移给 SYCL 运行时。如果行为是转移（transfer），SYCL 运行时将释放输入的 Level Zero 内存分配，即当 <code>~image</code> 析构函数触发时内存将被释放。使用 transfer 时，<code>~image</code> 析构函数可能无需阻塞。如果行为是保留（keep），则 <code>~image</code> 析构函数不会释放内存，并且 <code>~image</code> 析构函数会阻塞，直到图像上的所有队列工作完成。使用 keep 时，调用方负责以适当方式释放内存。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 757 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>Level Zero 互操作函数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>template&lt;backend Backend, int Dimensions = 1, typename AllocrT = sycl::image_allocator&gt; image&lt;Dimensions, AllocrT&gt; make_image(const backend_input_t&lt;Backend, image&lt;Dimensions, AllocrT&gt;&gt; &amp;backendObject, const context &amp;targetContext, event availableEvent)</code></td>
+<td>此 API 自 Level Zero 后端规范修订版 5 起可用。<br>从指向 Level Zero 内存分配的指针构造 SYCL image 实例。语义和限制请参阅上面的 <code>make_image</code> 描述。额外的 <code>AvailableEvent</code> 参数必须是有效的 SYCL 事件。正在构造的 SYCL image 类模板实例必须等待 SYCL event 参数发出信号，表明内存原生句柄已可以使用。</td>
+</tr>
+</tbody>
+</table>
+<h4 id="level-zero_2">Level Zero 句柄所有权与线程安全<a class="headerlink" href="#level-zero_2" title="Permanent link">&para;</a></h4>
+<p>Level Zero 运行时不对其对象进行引用计数，因此严格遵守这些 Level Zero 句柄管理实践至关重要。默认情况下，所有权转移给 SYCL 运行时，但某些互操作 API 支持覆盖此行为并在应用程序中保留所有权。使用此枚举显式指定所有权：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>namespace sycl {
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>namespace ext {
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>namespace oneapi {
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>namespace level_zero {
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>enum class ownership { transfer, keep };
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>} // namespace level_zero
+</code></pre></div>
+<div class="page-marker">—— 第 758 页 ——</div>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>} // namespace oneapi
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>} // namespace ext
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>} // namespace sycl
+</code></pre></div>
+<ul>
+<li><strong>SYCL 运行时取得所有权（默认）：</strong> 每当应用程序使用某个 <code>make_*</code> 函数从相应的 Level Zero 句柄创建 SYCL 对象时，如果未显式指定 <code>ownership::keep</code>，SYCL 运行时将取得该 Level Zero 句柄的所有权。在 SYCL 对象的最后一个主机副本被销毁后，应用程序不得再使用该 Level Zero 句柄。应用程序不得销毁该 Level Zero 句柄。有关更多信息，请参阅「SYCL 通用引用语义」一节。</li>
+<li><strong>应用程序保留所有权（显式）：</strong> 如果使用互操作 API 通过 <code>ownership::keep</code> 显式要求在应用程序中保留原生句柄所有权来创建 SYCL 对象，则 SYCL 运行时不会取得所有权，也不会在 SYCL 对象销毁时销毁该 Level Zero 句柄。应用程序负责在不再需要时销毁原生句柄，但不得在 SYCL 对象的最后一个主机副本被销毁之前销毁句柄（如核心 SYCL 规范中「SYCL 通用引用语义」所述）。</li>
+<li><strong>获取原生句柄不会改变所有权：</strong> 应用程序可以对 SYCL 对象调用 <code>get_native&lt;backend::ext_oneapi_level_zero&gt;</code> 自由函数以获取底层 Level Zero 句柄。这样做不会改变 Level Zero 句柄的所有权。除非该 SYCL 对象是由应用程序以 <code>ownership::keep</code> 创建的，否则在 SYCL 对象的最后一个主机副本被销毁后，应用程序不得再使用此句柄（如核心 SYCL 规范中「SYCL 通用引用语义」所述）。</li>
+<li><strong>多线程环境注意事项：</strong> Level Zero API 不是线程安全的。应用程序必须确保 Level Zero 句柄不会同时被不同线程使用。SYCL 运行时取得 Level Zero 句柄的所有权，不应再尝试直接使用这些句柄。</li>
+</ul>
+<h4 id="_4">互操作缓冲区同步规则<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h4>
+<p>使用此互操作 API 构造的 SYCL 缓冲区在其整个生命周期内使用 Level Zero 内存分配。在 SYCL 缓冲区的生命周期内，Level Zero 内存分配的内容是未指定的。如果应用程序在 SYCL 缓冲区的生命周期内修改该 Level Zero 内存分配的内容，则行为未定义。SYCL 缓冲区的初始内容将是构造 SYCL 缓冲区时 Level Zero 内存分配的初始内容。</p>
+<p>SYCL 缓冲区析构函数的行为取决于 <code>Ownership</code> 标志。与其他 SYCL 缓冲区一样，只有在缓冲区的最后一个引用计数被释放时才会触发此行为，如 SYCL 规范中「缓冲区同步规则」一节所述。</p>
+<ul>
+<li>如果所有权是保留（keep）（应用程序保留 Level Zero 内存分配的所有权），则 SYCL 缓冲区析构函数将阻塞，直到缓冲区上的所有队列工作完成。缓冲区的内容不会复制回 Level Zero 内存分配。</li>
+<li>如果所有权是转移（transfer）（SYCL 运行时拥有 Level Zero 内存分配的所有权），则即使缓冲区上的工作尚未完成，SYCL 缓冲区析构函数也无需阻塞。当 Level Zero 内存分配在队列中不再使用时，SYCL 运行时将异步释放它。</li>
+</ul>
+<h3 id="level-zero_3">Level Zero 附加功能<a class="headerlink" href="#level-zero_3" title="Permanent link">&para;</a></h3>
+<h4 id="_5">设备信息描述符<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h4>
+<div class="page-marker">—— 第 759 页 ——</div>
+
+<p>Level Zero 后端提供以下设备信息描述符，应用程序可使用它们查询有关 Level Zero 设备的信息。应用程序通过 <code>device::get_backend_info&lt;&gt;()</code> 成员函数使用这些查询，如下例所示，该示例演示了 <code>free_memory</code> 查询：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sycl::queue Queue;
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>auto Device = Queue.get_device();
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>size_t freeMemory =
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>  Device.get_backend_info&lt;sycl::ext::oneapi::level_zero::info::device::free_memory&gt;();
+</code></pre></div>
+<p>本规范新增了描述符，如下面的表格和示例所述。</p>
+<table>
+<thead>
+<tr>
+<th>描述符</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sycl::ext::oneapi::level_zero::info::device::free_memory</code></td>
+<td>返回设备的空闲内存字节数。</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>namespace sycl{
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>namespace ext {
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>namespace oneapi {
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>namespace level_zero {
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>namespace info {
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>namespace device {
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>struct free_memory {
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    using return_type = size_t;
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>};
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>} // namespace device;
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>} // namespace info
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>} // namespace level_zero
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>} // namespace oneapi
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>} // namespace ext
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>} // namespace sycl
+</code></pre></div>
+<h2 id="intel-oneapi-level-zero_3">使用 Intel® oneAPI Level Zero 后端进行编程<a class="headerlink" href="#intel-oneapi-level-zero_3" title="Permanent link">&para;</a></h2>
+<p>此页介绍使用 Intel® oneAPI Level Zero（Level Zero）后端进行多显卡和多片（multi-tile）编程的受支持场景。</p>
+<h3 id="_6">设备发现<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<h4 id="_7">扩展<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h4>
+<p><code>ZE_FLAT_DEVICE_HIERARCHY</code> 影响 driver/l0 公开 GPU 设备的方式。<code>ZE_FLAT_DEVICE_HIERARCHY</code> 允许的值为 FLAT、COMPOSITE 或 COMBINED。<code>ONEAPI_DEVICE_SELECTOR</code> 查询 driver/l0 公开的设备，然后选择如何对它们排序和过滤。</p>
+<h4 id="_8">根设备<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h4>
+<p>在此编程模型中，Intel GPU 表示为 SYCL GPU 设备，即根设备（root device）。您可以使用 sycl-ls 工具找到根设备。例如：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sycl-ls
+</code></pre></div>
+<p>示例输出：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>[opencl:gpu:0] Intel(R) OpenCL HD Graphics, Intel(R) UHD Graphics 630 [0x3e92] 3.0 [21.49.21786]
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>[opencl:cpu:1] Intel(R) OpenCL, Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz 2.1 [2020.11.11.0.03_160000]
+</code></pre></div>
+<div class="page-marker">—— 第 760 页 ——</div>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>[ext_oneapi_level_zero:gpu:0] Intel(R) Level-Zero, Intel(R) UHD Graphics 630 [0x3e92] 1.2 [1.2.21786]
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>[host:host:0] SYCL host platform, SYCL host device 1.2 [1.2]
+</code></pre></div>
+<p>sycl-ls 显示 SYCL 运行时可见的所有 SYCL 后端的设备和平台。</p>
+<p>上一个示例显示了 CPU（由 OpenCL™ 后端管理）和两个与单个物理 GPU 对应的 GPU（由 OpenCL™ 或 Level Zero 后端管理）。您有两个选项可以过滤可见的根设备：</p>
+<p><strong>选项一</strong></p>
+<p>使用环境变量 <code>ONEAPI_DEVICE_SELECTOR</code>，该变量在「环境变量」中描述。例如：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>ONEAPI_DEVICE_SELECTOR=ext_oneapi_level_zero sycl-ls
+</code></pre></div>
+<p>示例输出：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>[ext_oneapi_level_zero:gpu:0] Intel(R) Level-Zero, Intel(R) UHD Graphics 630 [0x3e92] 1.2 [1.2.21786]
+</code></pre></div>
+<p><strong>选项二</strong></p>
+<p>使用类似的 API，如「过滤器选择器」中所述，例如 <code>filter_selector("ext_oneapi_level_zero")</code> 只能看到由 Level Zero 操作的设备。</p>
+<p>如果系统中有多个 GPU，它们会被看作多个根设备。在 Linux 上，您会看到同一 SYCL 平台的多个 SYCL 根设备。在 Windows 上，您会看到多个不同 SYCL 平台的根设备。</p>
+<p>您可以使用 <code>CreateMultipleRootDevices=N NEOReadDebugKeys=1</code> 环境变量来模拟多块 GPU 显卡。例如：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>CreateMultipleRootDevices=2 NEOReadDebugKeys=1 ONEAPI_DEVICE_SELECTOR=ext_oneapi_level_zero sycl-ls
+</code></pre></div>
+<p>示例输出：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>[ext_oneapi_level_zero:gpu:0] Intel(R) Level-Zero, Intel(R) UHD Graphics 630 [0x3e92] 1.2 [1.2.21786]
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>[ext_oneapi_level_zero:gpu:1] Intel(R) Level-Zero, Intel(R) UHD Graphics 630 [0x3e92] 1.2 [1.2.21786]
+</code></pre></div>
+<blockquote>
+<p><strong>注意：</strong> <code>CreateMultipleRootDevices</code> 是实验性的，未经验证，仅用于调试/实验目的。</p>
+</blockquote>
+<h4 id="_9">子设备<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h4>
+<p>某些 Intel GPU 硬件由多个片（tile）组成，其中根设备可以划分为与物理片对应的子设备。例如：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>try {
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>  vector&lt;device&gt; SubDevices = RootDevice.create_sub_devices&lt;
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>  sycl::info::partition_property::partition_by_affinity_domain&gt;(
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>  sycl::info::partition_affinity_domain::next_partitionable);
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>}
+</code></pre></div>
+<p>每次调用 <code>create_sub_devices</code> 都会按固定顺序返回相同的子设备。使用 <code>ZE_AFFINITY_MASK</code> 环境变量可控制 Level Zero 驱动程序公开哪些子设备。</p>
+<p><code>partition_by_affinity_domain</code> 是 Intel GPU 支持的唯一种类的分区。<code>next_partitionable</code> 和 <code>numa</code> 属性是仅有的受支持分区属性。</p>
+<p>可以使用 <code>CreateMultipleSubDevices=N NEOReadDebugKeys=1</code> 环境变量来模拟 GPU 的多个片。</p>
+<blockquote>
+<p><strong>注意：</strong> <code>CreateMultipleSubDevices</code> 是实验性的，未经验证，仅用于调试/实验目的。</p>
+</blockquote>
+<div class="page-marker">—— 第 761 页 ——</div>
+
+<h3 id="_10">上下文<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p>上下文用于资源隔离和共享。SYCL 上下文可以由一个或多个设备组成。单个上下文中可以同时包含根设备和子设备，但它们必须来自同一 SYCL 平台。针对具有多个设备的上下文创建的 SYCL kernel_bundle 会针对上下文中的每个根设备构建。对于由同一根设备的多个子设备组成的上下文，只需要一次构建（针对该根设备）。</p>
+<h3 id="_11">内存<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<h4 id="usm">统一共享内存（USM）<a class="headerlink" href="#usm" title="Permanent link">&para;</a></h4>
+<p>您有多种分配内存的方式：</p>
+<ul>
+<li><strong>malloc_device：</strong></li>
+<li>分配只能由指定设备访问，上下文中的其他设备或主机无法访问。</li>
+<li>数据始终驻留在设备上，是内核执行可获得的最快方式。</li>
+<li>将数据传输到主机或上下文中的其他设备需要显式拷贝（explicit copy）。</li>
+<li><strong>malloc_host：</strong></li>
+<li>分配可由主机和上下文中的任何其他设备访问。</li>
+<li>数据始终驻留在主机上，设备通过外设组件互连（Peripheral Component Interconnect，PCI）访问。</li>
+<li>与主机或设备同步数据无需显式拷贝。</li>
+<li><strong>malloc_shared：</strong></li>
+<li>分配只能由主机和指定设备访问。</li>
+<li>数据可以在主机和设备之间迁移（由 Level Zero 驱动程序操作）以获得更快的访问。</li>
+<li>主机与设备之间的同步无需显式拷贝，但上下文中的其他设备需要显式拷贝。</li>
+</ul>
+<p>针对根设备分配的内存可被其所有子设备（片）访问。如果您在使用包含同一根设备多个子设备的上下文，则可以对该根设备使用 <code>malloc_device</code>，而不必使用较慢的 <code>malloc_host</code>。如果使用 <code>malloc_device</code>，则需要显式拷贝到主机才能查看位于设备上的数据。</p>
+<h4 id="_12">缓冲区<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h4>
+<p>针对上下文创建的 SYCL 缓冲区在底层映射到 Level Zero USM 分配。映射细节如下：</p>
+<ul>
+<li>在集成设备（integrated device）上的分配在主机上进行，主机和设备无需拷贝即可访问。</li>
+<li>对于包含同一根设备子设备（可能包括根设备本身）的上下文，其内存缓冲区在该根设备上分配。上下文中的所有设备都可以访问它们。与主机的同步由 SYCL 运行时执行，必要时通过 map/unmap 执行隐式拷贝。</li>
+<li>对于包含来自不同根设备的设备的上下文，其内存缓冲区在主机上分配（并且所有设备均可访问）。</li>
+</ul>
+<div class="page-marker">—— 第 762 页 ——</div>
+
+<h3 id="_13">队列<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<p>SYCL 队列始终附加到可能的多设备上下文中的单个设备。以下示例场景按性能从高到低排列：</p>
+<p><strong>场景一</strong></p>
+<p>上下文中只有一个子设备，队列附加到该子设备（片）：</p>
+<ul>
+<li>执行/可见性仅限于单个子设备。</li>
+<li>这提供了每个片的最佳性能。</li>
+</ul>
+<p>例如：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>try {
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>  vector&lt;device&gt; SubDevices = ...;
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>  for (auto &amp;D : SubDevices) {
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>    // Each queue is in its own context, no data sharing across them.
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>    auto Q = queue(D);
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>    Q.submit([&amp;](handler&amp; cgh) {...});
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>  }
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>}
+</code></pre></div>
+<p><strong>场景二</strong></p>
+<p>上下文包含同一根设备的多个子设备（多片）：</p>
+<ul>
+<li>队列附加到子设备，实现显式扩展（explicit scaling）。</li>
+<li>为获得更好的性能，不应将根设备传入此上下文。</li>
+</ul>
+<p>例如：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>try {
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>  vector&lt;device&gt; SubDevices = ...;
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>  auto C = context(SubDevices);
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>  for (auto &amp;D : SubDevices) {
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>    // All queues share the same context, data can be shared across queues.
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>    auto Q = queue(C, D);
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>    Q.submit([&amp;](handler&amp; cgh) {...});
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>  }
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>}
+</code></pre></div>
+<p><strong>场景三</strong></p>
+<p>上下文中只有一个根设备，队列附加到该根设备：</p>
+<ul>
+<li>工作通过驱动程序的隐式扩展（implicit scaling）自动分布到所有子设备/片。</li>
+<li>这是启用多片硬件的最简单方式，但无法定位到特定片。</li>
+</ul>
+<p>例如：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>try {
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>  // The queue is attached to the root-device, driver distributes to sub-devices, if any.
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>  auto D = device(gpu_selector{});
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>  auto Q = queue(D);
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>  Q.submit([&amp;](handler&amp; cgh) {...});
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>}
+</code></pre></div>
+<p><strong>场景四</strong></p>
+<p>上下文包含多个根设备（多显卡）：</p>
+<ul>
+<li>约束最少的上下文，队列附加到不同的根设备。</li>
+<li>提供最多的共享可能性，但代价是通过主机内存访问较慢或需要显式拷贝。</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "navigation.sections", "navigation.expand", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

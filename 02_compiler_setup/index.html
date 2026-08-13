@@ -1,0 +1,5351 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Intel oneAPI DPC++/C++ Compiler Developer Guide and Reference 2025.2 中文翻译">
+      
+      
+      
+        <link rel="canonical" href="https://1992724048.github.io/dpcpp-guide-zh/02_compiler_setup/">
+      
+      
+        <link rel="prev" href="../01_introduction/">
+      
+      
+        <link rel="next" href="../03_calling_conventions/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>2. 编译器设置 - Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#compiler-setup" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href=".." title="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" class="md-header__button md-logo" aria-label="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2. 编译器设置
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到暗色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到暗色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到亮色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到亮色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" class="md-nav__button md-logo" aria-label="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 简介
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. 编译器设置
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. 编译器设置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#use-the-command-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用命令行（Use the Command Line）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="使用命令行（Use the Command Line）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#specify-component-locations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        指定组件位置（Specify Component Locations）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cli-set-environment-variables-for-cli-development" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        设置 CLI 开发环境变量（Set Environment Variables for CLI Development）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requirements-before-using-the-command-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用命令行前的要求（Requirements Before Using the Command Line）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compiler-drivers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        编译器驱动程序（Compiler Drivers）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-the-compiler-from-the-command-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用命令行调用编译器（Use the Compiler from the Command Line）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="使用命令行调用编译器（Use the Compiler from the Command Line）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#other-methods-for-using-the-command-line-to-invoke-the-compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用命令行调用编译器的其他方法（Other Methods for Using the Command Line to Invoke the Compiler）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#windows-use-the-command-line-on-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在 Windows 上使用命令行（Use the Command Line on Windows）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#file-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        文件扩展名（File Extensions）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="文件扩展名（File Extensions）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#input-file-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        输入文件扩展名（Input File Extensions）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output-file-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        输出文件扩展名（Output File Extensions）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#makefile-use-makefiles-for-compilation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用 Makefile 进行编译（Use Makefiles for Compilation）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cmakeuse-cmake-with-the-compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在编译器中使用 CMake（Use CMake with the Compiler）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="在编译器中使用 CMake（Use CMake with the Compiler）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#enable-the-compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        启用编译器（Enable the Compiler）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#build-and-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        构建并运行（Build and Run）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cmake-intel-oneapi-use-cmake-with-intel-oneapi-toolkits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        将 CMake 与 Intel® oneAPI 工具包一起使用（Use CMake with Intel® oneAPI Toolkits）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-compiler-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用编译器选项（Use Compiler Options）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="使用编译器选项（Use Compiler Options）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#default-operation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        默认行为（Default Operation）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-competing-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用竞争选项（Use Competing Options）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-options-with-arguments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用带参数的选项（Use Options with Arguments）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-forms-of-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        选项的其他形式（Other Forms of Options）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-categories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        选项类别（Option Categories）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#specify-compiler-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        指定编译器文件（Specify Compiler Files）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="指定编译器文件（Specify Compiler Files）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#specify-include-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        指定包含文件（Specify Include Files）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#specify-assembly-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        指定汇编文件（Specify Assembly Files）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#specify-object-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        指定目标文件（Specify Object Files）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#convert-projects-to-use-a-selected-compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        转换项目以使用所选编译器（Convert Projects to Use a Selected Compiler）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eclipseuse-eclipse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用 Eclipse（Use Eclipse）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="使用 Eclipse（Use Eclipse）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#eclipseadd-the-compiler-to-eclipse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        将编译器添加到 Eclipse（Add the Compiler to Eclipse）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multiversion-compiler-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        多版本编译器支持（Multiversion Compiler Support）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-cheat-sheets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用速查表（Use Cheat Sheets）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eclipse-create-a-simple-eclipse-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        创建简单的 Eclipse 项目（Create a Simple Eclipse Project）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="创建简单的 Eclipse 项目（Create a Simple Eclipse Project）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#eclipse-create-a-new-eclipse-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        创建新的 Eclipse 项目（Create a New Eclipse Project）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-add-a-c-source-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        添加 C 源文件（Add a C Source File）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-options-for-a-project-or-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为项目或文件设置选项（Set Options for a Project or File）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exclude-source-files-from-a-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        从构建中排除源文件（Exclude Source Files from a Build）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#build-a-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        构建项目（Build a Project）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-a-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        运行项目（Run a Project）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#error-parser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        错误解析器（Error Parser）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-the-error-parser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用错误解析器（Use the Error Parser）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#makefile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Makefile
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Makefile">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#makefileproject-types-and-makefiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        项目类型与 Makefile（Project Types and Makefiles）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#makefileexport-makefiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        导出 Makefile（Export Makefiles）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#makerun-make" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        运行 Make（Run Make）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eclipse-intel-use-intel-libraries-with-eclipse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在 Eclipse 中使用 Intel 库（Use Intel Libraries with Eclipse）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="在 Eclipse 中使用 Intel 库（Use Intel Libraries with Eclipse）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#product-and-performance-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        产品与性能信息（Product and Performance Information）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#microsoft-visual-studiouse-microsoft-visual-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用 Microsoft Visual Studio（Use Microsoft Visual Studio）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="使用 Microsoft Visual Studio（Use Microsoft Visual Studio）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#find-product-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        查找产品信息（Find Product Information）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-a-new-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        创建新项目（Create a New Project）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-oneapi-dpcc-compileruse-the-intel-oneapi-dpcc-compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用 Intel® oneAPI DPC++/C++ Compiler（Use the Intel® oneAPI DPC++/C++ Compiler）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#msvc-switch-back-to-the-msvc-compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        切换回 MSVC 编译器（Switch Back to the MSVC Compiler）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#msvc-intel-oneapi-dpc-compiler-enable-an-intel-oneapi-dpc-compiler-runtime-environment-when-using-the-msvc-compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在使用 MSVC 编译器时启用 Intel® oneAPI DPC++ Compiler 运行时环境（Enable an Intel® oneAPI DPC++ Compiler Runtime Environment when using the MSVC Compiler）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-oneapi-dpcc-compiler-verify-use-of-the-intel-oneapi-dpcc-compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        验证 Intel® oneAPI DPC++/C++ Compiler 的使用（Verify Use of the Intel® oneAPI DPC++/C++ Compiler）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#msvc-unsupported-msvc-project-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        不支持的 MSVC 项目类型（Unsupported MSVC Project Types）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tips-for-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用提示（Tips for Use）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#select-the-compiler-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        选择编译器版本（Select the Compiler Version）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="选择编译器版本（Select the Compiler Version）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        另请参阅
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#specify-a-base-platform-toolset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        指定基础平台工具集（Specify a Base Platform Toolset）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-property-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用属性页（Use Property Pages）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#microsoft-visual-studio-intel-use-intel-libraries-with-microsoft-visual-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在 Microsoft Visual Studio 中使用 Intel® 库（Use Intel® Libraries with Microsoft Visual Studio）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-libraries-for-oneapichange-the-selected-intel-libraries-for-oneapi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        更改所选 Intel Libraries for oneAPI（Change the Selected Intel Libraries for oneAPI）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="更改所选 Intel Libraries for oneAPI（Change the Selected Intel Libraries for oneAPI）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        产品与性能信息
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mpi-include-mpi-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        包含 MPI 支持（Include MPI Support）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#microsoft-visual-studio-use-code-coverage-in-microsoft-visual-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在 Microsoft Visual Studio 中使用代码覆盖率（Use Code Coverage in Microsoft Visual Studio）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#microsoft-visual-studio-use-profile-guided-optimization-in-microsoft-visual-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在 Microsoft Visual Studio 中使用配置文件引导优化（Use Profile Guided Optimization in Microsoft Visual Studio）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#microsoft-visual-studio-optimization-reports-in-microsoft-visual-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Microsoft Visual Studio 中的优化报告（Optimization Reports in Microsoft Visual Studio）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Microsoft Visual Studio 中的优化报告（Optimization Reports in Microsoft Visual Studio）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#microsoft-visual-studio-enable-in-microsoft-visual-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在 Microsoft Visual Studio 中启用（Enable in Microsoft Visual Studio）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        查看报告（View Reports）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optimization-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        优化注释（Optimization Notes）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interprocedural-optimizationipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        过程间优化（Interprocedural Optimization，IPO）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        另请参阅
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dialog-box-help" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        对话框帮助（Dialog Box Help）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="对话框帮助（Dialog Box Help）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#intel-oneapi-dpcc-compileruse-intel-oneapi-dpcc-compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用 Intel® oneAPI DPC++/C++ Compiler（Use Intel® oneAPI DPC++/C++ Compiler）对话框
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hardware-profile-guided-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        硬件配置文件引导优化（Hardware Profile-Guided Optimization）对话框
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="硬件配置文件引导优化（Hardware Profile-Guided Optimization）对话框">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hwpgo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        硬件配置文件引导优化（HWPGO）对话框
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#application-invocations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        应用程序调用（Application Invocations）对话框
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        添加命令（Add Command）对话框
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        命令（Command）对话框
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        另请参阅
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-compilers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        选项：编译器（Options: Compilers）对话框
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="选项：编译器（Options: Compilers）对话框">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        另请参阅
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-libraries-for-oneapioptions-intel-libraries-for-oneapi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intel Libraries for oneAPI（Options: Intel Libraries for oneAPI）对话框
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Intel Libraries for oneAPI（Options: Intel Libraries for oneAPI）对话框">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        产品与性能信息
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        另请参阅
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-converter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        选项：转换器（Options: Converter）对话框
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-optimization-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        选项：优化报告（Options: Optimization Reports）对话框
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="选项：优化报告（Options: Optimization Reports）对话框">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        另请参阅
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-profile-guided-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        选项：配置文件引导优化（Options: Profile Guided Optimization）对话框
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="选项：配置文件引导优化（Options: Profile Guided Optimization）对话框">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        另请参阅
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#profile-guided-optimizationpgo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        配置文件引导优化（Profile Guided Optimization，PGO）对话框
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="配置文件引导优化（Profile Guided Optimization，PGO）对话框">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pgo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        配置文件引导优化（PGO）对话框
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#application-invocations_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        应用程序调用（Application Invocations）对话框
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-command_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        添加命令（Add Command）对话框
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#command_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        命令（Command）对话框
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        另请参阅
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-code-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        选项：代码覆盖率（Options: Code Coverage）对话框
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="选项：代码覆盖率（Options: Code Coverage）对话框">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        另请参阅
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#code-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        代码覆盖率（Code Coverage）对话框
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="代码覆盖率（Code Coverage）对话框">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        另请参阅
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#code-coverage-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        代码覆盖率设置（Code Coverage Settings）对话框
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_calling_conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. 调用约定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_compiler_options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. 编译器选项
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_floating_point/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. 浮点运算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_attributes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. 属性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07_intrinsics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 内建函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08_libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09_macros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 宏
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10_pragmas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. 编译指令
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11_errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. 错误与诊断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12_compilation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. 编译
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13_openmp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. OpenMP* 支持
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14_sycl_support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. SYCL* 支持
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15_sanitizers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 消毒器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16_level_zero/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Level Zero
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17_vectorization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. 向量化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../18_pgo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. 配置文件引导优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../19_high_level_opt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. 高级优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20_ipo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. 过程间优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../21_code_size/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. 代码大小
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../22_opt_reports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. 优化报告
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../23_math_library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. 数学库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../24_sycl_device_library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. SYCL* 设备库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../25_compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. 兼容性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../26_notices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. 声明与免责条款
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../26_index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#use-the-command-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用命令行（Use the Command Line）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="使用命令行（Use the Command Line）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#specify-component-locations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        指定组件位置（Specify Component Locations）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cli-set-environment-variables-for-cli-development" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        设置 CLI 开发环境变量（Set Environment Variables for CLI Development）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requirements-before-using-the-command-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用命令行前的要求（Requirements Before Using the Command Line）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compiler-drivers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        编译器驱动程序（Compiler Drivers）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-the-compiler-from-the-command-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用命令行调用编译器（Use the Compiler from the Command Line）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="使用命令行调用编译器（Use the Compiler from the Command Line）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#other-methods-for-using-the-command-line-to-invoke-the-compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用命令行调用编译器的其他方法（Other Methods for Using the Command Line to Invoke the Compiler）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#windows-use-the-command-line-on-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在 Windows 上使用命令行（Use the Command Line on Windows）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#file-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        文件扩展名（File Extensions）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="文件扩展名（File Extensions）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#input-file-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        输入文件扩展名（Input File Extensions）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output-file-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        输出文件扩展名（Output File Extensions）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#makefile-use-makefiles-for-compilation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用 Makefile 进行编译（Use Makefiles for Compilation）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cmakeuse-cmake-with-the-compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在编译器中使用 CMake（Use CMake with the Compiler）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="在编译器中使用 CMake（Use CMake with the Compiler）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#enable-the-compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        启用编译器（Enable the Compiler）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#build-and-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        构建并运行（Build and Run）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cmake-intel-oneapi-use-cmake-with-intel-oneapi-toolkits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        将 CMake 与 Intel® oneAPI 工具包一起使用（Use CMake with Intel® oneAPI Toolkits）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-compiler-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用编译器选项（Use Compiler Options）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="使用编译器选项（Use Compiler Options）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#default-operation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        默认行为（Default Operation）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-competing-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用竞争选项（Use Competing Options）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-options-with-arguments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用带参数的选项（Use Options with Arguments）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-forms-of-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        选项的其他形式（Other Forms of Options）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-categories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        选项类别（Option Categories）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#specify-compiler-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        指定编译器文件（Specify Compiler Files）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="指定编译器文件（Specify Compiler Files）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#specify-include-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        指定包含文件（Specify Include Files）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#specify-assembly-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        指定汇编文件（Specify Assembly Files）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#specify-object-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        指定目标文件（Specify Object Files）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#convert-projects-to-use-a-selected-compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        转换项目以使用所选编译器（Convert Projects to Use a Selected Compiler）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eclipseuse-eclipse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用 Eclipse（Use Eclipse）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="使用 Eclipse（Use Eclipse）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#eclipseadd-the-compiler-to-eclipse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        将编译器添加到 Eclipse（Add the Compiler to Eclipse）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multiversion-compiler-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        多版本编译器支持（Multiversion Compiler Support）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-cheat-sheets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用速查表（Use Cheat Sheets）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eclipse-create-a-simple-eclipse-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        创建简单的 Eclipse 项目（Create a Simple Eclipse Project）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="创建简单的 Eclipse 项目（Create a Simple Eclipse Project）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#eclipse-create-a-new-eclipse-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        创建新的 Eclipse 项目（Create a New Eclipse Project）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-add-a-c-source-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        添加 C 源文件（Add a C Source File）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-options-for-a-project-or-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为项目或文件设置选项（Set Options for a Project or File）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exclude-source-files-from-a-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        从构建中排除源文件（Exclude Source Files from a Build）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#build-a-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        构建项目（Build a Project）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-a-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        运行项目（Run a Project）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#error-parser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        错误解析器（Error Parser）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-the-error-parser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用错误解析器（Use the Error Parser）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#makefile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Makefile
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Makefile">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#makefileproject-types-and-makefiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        项目类型与 Makefile（Project Types and Makefiles）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#makefileexport-makefiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        导出 Makefile（Export Makefiles）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#makerun-make" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        运行 Make（Run Make）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eclipse-intel-use-intel-libraries-with-eclipse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在 Eclipse 中使用 Intel 库（Use Intel Libraries with Eclipse）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="在 Eclipse 中使用 Intel 库（Use Intel Libraries with Eclipse）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#product-and-performance-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        产品与性能信息（Product and Performance Information）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#microsoft-visual-studiouse-microsoft-visual-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用 Microsoft Visual Studio（Use Microsoft Visual Studio）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="使用 Microsoft Visual Studio（Use Microsoft Visual Studio）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#find-product-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        查找产品信息（Find Product Information）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-a-new-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        创建新项目（Create a New Project）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-oneapi-dpcc-compileruse-the-intel-oneapi-dpcc-compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用 Intel® oneAPI DPC++/C++ Compiler（Use the Intel® oneAPI DPC++/C++ Compiler）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#msvc-switch-back-to-the-msvc-compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        切换回 MSVC 编译器（Switch Back to the MSVC Compiler）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#msvc-intel-oneapi-dpc-compiler-enable-an-intel-oneapi-dpc-compiler-runtime-environment-when-using-the-msvc-compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在使用 MSVC 编译器时启用 Intel® oneAPI DPC++ Compiler 运行时环境（Enable an Intel® oneAPI DPC++ Compiler Runtime Environment when using the MSVC Compiler）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-oneapi-dpcc-compiler-verify-use-of-the-intel-oneapi-dpcc-compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        验证 Intel® oneAPI DPC++/C++ Compiler 的使用（Verify Use of the Intel® oneAPI DPC++/C++ Compiler）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#msvc-unsupported-msvc-project-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        不支持的 MSVC 项目类型（Unsupported MSVC Project Types）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tips-for-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用提示（Tips for Use）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#select-the-compiler-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        选择编译器版本（Select the Compiler Version）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="选择编译器版本（Select the Compiler Version）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        另请参阅
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#specify-a-base-platform-toolset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        指定基础平台工具集（Specify a Base Platform Toolset）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-property-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用属性页（Use Property Pages）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#microsoft-visual-studio-intel-use-intel-libraries-with-microsoft-visual-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在 Microsoft Visual Studio 中使用 Intel® 库（Use Intel® Libraries with Microsoft Visual Studio）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-libraries-for-oneapichange-the-selected-intel-libraries-for-oneapi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        更改所选 Intel Libraries for oneAPI（Change the Selected Intel Libraries for oneAPI）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="更改所选 Intel Libraries for oneAPI（Change the Selected Intel Libraries for oneAPI）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        产品与性能信息
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mpi-include-mpi-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        包含 MPI 支持（Include MPI Support）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#microsoft-visual-studio-use-code-coverage-in-microsoft-visual-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在 Microsoft Visual Studio 中使用代码覆盖率（Use Code Coverage in Microsoft Visual Studio）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#microsoft-visual-studio-use-profile-guided-optimization-in-microsoft-visual-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在 Microsoft Visual Studio 中使用配置文件引导优化（Use Profile Guided Optimization in Microsoft Visual Studio）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#microsoft-visual-studio-optimization-reports-in-microsoft-visual-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Microsoft Visual Studio 中的优化报告（Optimization Reports in Microsoft Visual Studio）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Microsoft Visual Studio 中的优化报告（Optimization Reports in Microsoft Visual Studio）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#microsoft-visual-studio-enable-in-microsoft-visual-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在 Microsoft Visual Studio 中启用（Enable in Microsoft Visual Studio）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        查看报告（View Reports）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optimization-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        优化注释（Optimization Notes）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interprocedural-optimizationipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        过程间优化（Interprocedural Optimization，IPO）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        另请参阅
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dialog-box-help" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        对话框帮助（Dialog Box Help）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="对话框帮助（Dialog Box Help）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#intel-oneapi-dpcc-compileruse-intel-oneapi-dpcc-compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用 Intel® oneAPI DPC++/C++ Compiler（Use Intel® oneAPI DPC++/C++ Compiler）对话框
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hardware-profile-guided-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        硬件配置文件引导优化（Hardware Profile-Guided Optimization）对话框
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="硬件配置文件引导优化（Hardware Profile-Guided Optimization）对话框">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hwpgo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        硬件配置文件引导优化（HWPGO）对话框
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#application-invocations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        应用程序调用（Application Invocations）对话框
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        添加命令（Add Command）对话框
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        命令（Command）对话框
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        另请参阅
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-compilers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        选项：编译器（Options: Compilers）对话框
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="选项：编译器（Options: Compilers）对话框">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        另请参阅
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-libraries-for-oneapioptions-intel-libraries-for-oneapi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intel Libraries for oneAPI（Options: Intel Libraries for oneAPI）对话框
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Intel Libraries for oneAPI（Options: Intel Libraries for oneAPI）对话框">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        产品与性能信息
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        另请参阅
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-converter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        选项：转换器（Options: Converter）对话框
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-optimization-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        选项：优化报告（Options: Optimization Reports）对话框
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="选项：优化报告（Options: Optimization Reports）对话框">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        另请参阅
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-profile-guided-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        选项：配置文件引导优化（Options: Profile Guided Optimization）对话框
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="选项：配置文件引导优化（Options: Profile Guided Optimization）对话框">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        另请参阅
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#profile-guided-optimizationpgo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        配置文件引导优化（Profile Guided Optimization，PGO）对话框
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="配置文件引导优化（Profile Guided Optimization，PGO）对话框">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pgo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        配置文件引导优化（PGO）对话框
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#application-invocations_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        应用程序调用（Application Invocations）对话框
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-command_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        添加命令（Add Command）对话框
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#command_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        命令（Command）对话框
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        另请参阅
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-code-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        选项：代码覆盖率（Options: Code Coverage）对话框
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="选项：代码覆盖率（Options: Code Coverage）对话框">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        另请参阅
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#code-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        代码覆盖率（Code Coverage）对话框
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="代码覆盖率（Code Coverage）对话框">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        另请参阅
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#code-coverage-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        代码覆盖率设置（Code Coverage Settings）对话框
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<div class="page-marker">—— 第 10 页 ——</div>
+
+<p>编译器设置（Compiler Setup）</p>
+<ul>
+<li>Reinders, James. Pro TBB: C++ Parallel Programming with Threading Building Blocks . Apress, July 2019</li>
+<li>关于 OpenMP 技术的信息：</li>
+<li>Chapman, Barbara, Gabriele Jost, Ruud van der Pas, and David J. Kuck (foreword). Using OpenMP: Portable Shared Memory Parallel Programming. MIT Press, October 2007</li>
+<li>Thomas la Cour Jansen. Basic Parallel Programming with OpenMP: A guide to cutting your scientific calculations in smaller pieces.. TLC Publishing, August 2017</li>
+<li>Timothy G. Mattson, Yun (Helen) He, Alice E. Koniges. The OpenMP Common Core: Making OpenMP Simple Again. MIT Press, October 2019</li>
+<li>关于 Microsoft Win32 线程的信息（面向 Windows 用户）：</li>
+<li>Woodring, Mike, and Cohen, Aaron. WIN32 Multithreaded Programming, O'Reilly Media, December 1997</li>
+<li>Akhter, Shameem, and Jason Roberts. Multi-Core Programming: Increasing Performance through Software Multithreading. Intel Press, April 2006</li>
+</ul>
+<p>Intel 不认可这些书籍，也不推荐它们优于同类主题的其他书籍。</p>
+<h1 id="compiler-setup">编译器设置（Compiler Setup）<a class="headerlink" href="#compiler-setup" title="Permanent link">&para;</a></h1>
+<p>你可以通过命令行、Eclipse 或 Microsoft Visual Studio 使用 Intel® oneAPI DPC++/C++ 编译器。这些 IDE 在各自的章节中有更详细的说明。</p>
+<h2 id="use-the-command-line">使用命令行（Use the Command Line）<a class="headerlink" href="#use-the-command-line" title="Permanent link">&para;</a></h2>
+<p>本节介绍命令行界面（Command Line Interface，CLI）的相关信息。</p>
+<h3 id="specify-component-locations">指定组件位置（Specify Component Locations）<a class="headerlink" href="#specify-component-locations" title="Permanent link">&para;</a></h3>
+<p>在调用编译器之前，你必须设置某些环境变量（environment variable），以定义与编译器相关组件的位置。在每个终端会话中、调用编译器之前都应设置环境变量。如果不设置这些变量，编译器的行为可能会无法预测。编译器附带环境配置脚本，用于配置你的构建和开发环境变量：</p>
+<ul>
+<li>在 Linux 上，该文件是一个名为 setvars.sh 的 shell 脚本。</li>
+<li>在 Windows 上，该文件是一个名为 setvars.bat 的批处理文件。</li>
+</ul>
+<p><strong>注意：</strong> Intel oneAPI DPC++/C++ 编译器仅在 64 位 Linux 和 Windows 操作系统上设计和测试，不支持 32 位操作系统。此外，编译器不支持 macOS 操作系统。</p>
+<h3 id="cli-set-environment-variables-for-cli-development">设置 CLI 开发环境变量（Set Environment Variables for CLI Development）<a class="headerlink" href="#cli-set-environment-variables-for-cli-development" title="Permanent link">&para;</a></h3>
+<p><strong>注意：</strong> 统一目录布局（Unified Directory Layout）自 2024.0 版本开始实施。如果你安装了多个工具包版本，统一目录布局可确保你的开发环境为每个已安装的工具包版本包含正确的组件版本。</p>
+<p>2024.0 之前使用的目录布局——组件目录布局（Component Directory Layout）——在新装和现有安装中仍然受支持。</p>
+<div class="page-marker">—— 第 11 页 ——</div>
+
+<p>有关统一目录布局的详细信息，包括如何初始化环境及其优势，请参阅《将 setvars 和 oneapi-vars 脚本用于 Linux》。</p>
+<p>在通过命令行界面（CLI）使用编译器之前，必须先配置编译器的环境变量。你可以通过运行脚本 setvars（组件目录布局）或 oneapi-vars（统一目录布局）来设置环境变量。默认情况下，setvars.sh 或 oneapi-vars.sh 脚本对环境所做的更改仅应用于你执行该环境脚本的终端会话。对于每个新的终端会话，都必须重新执行该脚本。</p>
+<p>关于使用 setvars.sh 或 oneapi-vars.sh 脚本的详细说明，请参阅《将 setvars 和 oneapi-vars 脚本用于 Linux》。</p>
+<p>你也可以按照《在 Linux 上使用环境模块文件》中的说明，为 setvars.sh 进行一次性设置。</p>
+<p><strong>Linux</strong></p>
+<p>在编译前，通过执行 shell 脚本 setvars.sh（sourcing）来设置环境变量。根据所使用的 shell，你可以使用 source 命令或 .（点）来执行 shell 脚本，对 .sh 脚本的规则如下：</p>
+<p>使用 source：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>source /&lt;install-dir&gt;/setvars.sh &lt;arg1&gt; &lt;arg2&gt; … &lt;argn&gt; 
+</code></pre></div>
+<p>示例：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>source /opt/intel/oneapi/setvars.sh intel64
+</code></pre></div>
+<p>使用 .（点）：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>. /&lt;install-dir&gt;/setvars.sh &lt;arg1&gt; &lt;arg2&gt; … &lt;argn&gt;
+</code></pre></div>
+<p>示例：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>. /opt/intel/oneapi/setvars.sh intel64
+</code></pre></div>
+<p>使用 <code>source /&lt;install-dir&gt;/setvars.sh --help</code> 可查看更多 setvars 用法信息。</p>
+<p>编译器环境脚本文件接受一个可选的目标架构参数 <arg>：</p>
+<ul>
+<li>intel64：为基于 Intel® 64 架构的目标生成代码并使用相应的库。</li>
+<li>--include-intel-llvm：将 Intel 编译器的 clang 二进制文件夹（bin-llvm）添加到 PATH。</li>
+</ul>
+<p>如果你希望 setvars.sh 脚本在所有终端会话中自动运行，请将 source setvars.sh 命令添加到你的启动文件中。例如，在 .bash_profile 中针对 Intel® 64 架构目标的条目内添加。</p>
+<p>如果未设置正确的环境变量，尝试执行已编译的程序时可能会出现类似下面的错误：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>./a.out: error while loading shared libraries:
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>libimf.so: cannot open shared object file: No such file or directory
+</code></pre></div>
+<div class="page-marker">—— 第 12 页 ——</div>
+
+<p><strong>Windows</strong></p>
+<p>在正常情况下，你不需要运行 setvars.bat 批处理文件。Windows 开始菜单中的终端快捷方式——Intel oneAPI command prompt for <target architecture> for Visual Studio <year>——会自动设置这些变量。</p>
+<p>更多信息，请参阅《在 Windows 上使用命令行》。</p>
+<p>如果命令行不是通过开始菜单中提供的某个命令提示符菜单项打开的，或者你想在自有的脚本中使用编译器，则需要运行 setvars 批处理文件。</p>
+<p>setvars 批处理文件会将编译器和库使用的 DLL 目录插入到现有 Path 的开头。由于这些目录排在前面，因此会先于 Windows（及其他应用程序）提供的原始 Path 中的目录被搜索。如果原始 Path 包含与编译器和库添加的文件同名的目录，这一点尤为重要。</p>
+<p>setvars 批处理文件接受多个可选参数；以下两个参数用于编译器和库的初始化：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>&lt;install-dir&gt;\setvars.bat [&lt;arg1&gt;] [&lt;arg2&gt;]
+</code></pre></div>
+<p>其中 <arg1> 为可选，可以是：</p>
+<ul>
+<li>intel64：为 Intel® 64 架构（主机和目标）生成代码并使用相应的库。</li>
+<li>--include-intel-llvm：将 Intel 编译器的 clang 二进制文件夹（bin-llvm）添加到 PATH。</li>
+</ul>
+<p><arg2> 为可选。如果指定，则取以下值之一：</p>
+<ul>
+<li>vs2022：Microsoft Visual Studio 2022</li>
+<li>vs2019：Microsoft Visual Studio 2019</li>
+</ul>
+<p>如果你的系统安装了多个版本的 Visual Studio（例如 2022 Professional 和 2022 Enterprise），自动搜索安装位置时使用以下优先级（在特定年份内）：</p>
+<ul>
+<li>Professional</li>
+<li>Enterprise</li>
+<li>Community</li>
+</ul>
+<p>可以使用 VS20??INSTALLDIR 环境变量（VS2022INSTALLDIR、VS2019INSTALLDIR 等）指定首选版本。</p>
+<p>如果未指定 <arg1>，脚本默认使用 intel64 参数。如果未指定 <arg2>，脚本使用安装过程中检测到的最高版本的 Microsoft Visual Studio。</p>
+<p><strong>另请参阅</strong></p>
+<ul>
+<li>调用编译器（Invoke the Compiler）</li>
+</ul>
+<h3 id="requirements-before-using-the-command-line">使用命令行前的要求（Requirements Before Using the Command Line）<a class="headerlink" href="#requirements-before-using-the-command-line" title="Permanent link">&para;</a></h3>
+<p>在使用命令行之前，你可能需要设置某些环境变量。更多信息，请参阅《指定编译器组件的位置》。</p>
+<h3 id="compiler-drivers">编译器驱动程序（Compiler Drivers）<a class="headerlink" href="#compiler-drivers" title="Permanent link">&para;</a></h3>
+<p>Intel® oneAPI DPC++/C++ 编译器提供多个驱动程序（driver），可用于从命令行调用编译器。请为你的具体项目使用合适的驱动程序。</p>
+<table>
+<thead>
+<tr>
+<th>语言</th>
+<th>Linux 编译器驱动程序</th>
+<th>Windows 编译器驱动程序</th>
+<th>选项风格</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C</td>
+<td>icx</td>
+<td>icx-cc</td>
+<td>Clang-style（Clang 风格）</td>
+<td>icx 是 Linux 上推荐的默认 C 驱动程序。如果你对 C++ 源文件使用 icx，它将作为 C++ 文件编译。使用 icx 链接 C 目标文件。icx-cc 是 icx 的 Microsoft 兼容变体。</td>
+</tr>
+<tr>
+<td>C++</td>
+<td>icpx</td>
+<td>icpx</td>
+<td>Clang-style（Clang 风格）</td>
+<td>icpx 是 Linux 上推荐的默认 C++ 驱动程序。如果你对 C 源文件使用 icpx，它将作为 C++ 文件编译。使用 icpx 链接 C++ 目标文件。</td>
+</tr>
+<tr>
+<td>C/C++</td>
+<td>icx-cl（见备注）</td>
+<td>icx</td>
+<td>MSVC-style（MSVC 风格）</td>
+<td>icx 是 Windows 上推荐的默认驱动程序。icx-cl 是 icx 的 Microsoft 兼容变体。注意：在 Linux 上，icx-cl 是实验性的，需要 Microsoft Visual Studio 包。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 13 页 ——</div>
+
+<h3 id="use-the-compiler-from-the-command-line">使用命令行调用编译器（Use the Compiler from the Command Line）<a class="headerlink" href="#use-the-compiler-from-the-command-line" title="Permanent link">&para;</a></h3>
+<p>使用以下语法在命令行调用编译器：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>{compiler driver} [option] file1 [file2...]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>option</td>
+<td>表示一个或多个命令行选项。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 14 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>option</td>
+<td>在 Linux 系统上，编译器识别以连字符（-）开头的一个或多个字母。在 Windows 上，选项以连字符（-）或斜杠（/）开头。这也包括链接器选项。调用编译器时不要求必须指定选项。编译器的默认行为意味着调用编译器时某些选项默认为开启。</td>
+</tr>
+<tr>
+<td>file1, file2...</td>
+<td>表示要由编译器处理的一个或多个文件。</td>
+</tr>
+</tbody>
+</table>
+<p>例如：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>icpx hello-world.cpp
+</code></pre></div>
+<p>对于 SYCL 编译，请将 -fsycl 选项与 C++ 驱动程序一起使用：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>icpx -fsycl hello-world.cpp
+</code></pre></div>
+<p><strong>Linux</strong></p>
+<p>在 Linux 上调用编译器时：</p>
+<ul>
+<li>编译并链接输入源文件。</li>
+<li>生成一个可执行文件：a.out</li>
+<li>将 a.out 放在当前目录中。</li>
+</ul>
+<p><strong>Windows</strong></p>
+<p>在 Windows 上调用编译器时：</p>
+<ul>
+<li>编译并链接输入源文件，生成目标文件，目标文件使用相应源文件的名称，但扩展名为 .obj。</li>
+<li>生成一个可执行文件，使用命令行上第一个输入文件的名称，但扩展名为 .exe。</li>
+<li>将所有文件放在当前目录中。</li>
+</ul>
+<h4 id="other-methods-for-using-the-command-line-to-invoke-the-compiler">使用命令行调用编译器的其他方法（Other Methods for Using the Command Line to Invoke the Compiler）<a class="headerlink" href="#other-methods-for-using-the-command-line-to-invoke-the-compiler" title="Permanent link">&para;</a></h4>
+<ul>
+<li>通过命令行使用 makefile：使用 makefile 指定多个不同路径的文件，并保存这些信息供多次编译使用。有关使用 makefile 的更多信息，请参阅《使用 Makefile 编译应用程序》。</li>
+<li>通过命令行使用批处理文件：创建并使用 .bat 文件，以所需的一组选项执行编译器，而无需在每次需要重新编译时重新输入命令。</li>
+</ul>
+<p><strong>另请参阅</strong></p>
+<ul>
+<li>指定编译器组件的位置（Specify the Location of Compiler Components）</li>
+<li>了解文件扩展名（Understand File Extensions）</li>
+<li>使用 Eclipse（Use Eclipse）</li>
+<li>使用 Microsoft Visual Studio（Use Microsoft Visual Studio）</li>
+<li>使用 Makefile 编译应用程序（Use Makefiles to Compile Your Application）</li>
+</ul>
+<h3 id="windows-use-the-command-line-on-windows">在 Windows 上使用命令行（Use the Command Line on Windows）<a class="headerlink" href="#windows-use-the-command-line-on-windows" title="Permanent link">&para;</a></h3>
+<p>编译器提供了一个快捷方式，可在已设置适当环境变量的情况下访问命令行。</p>
+<div class="page-marker">—— 第 15 页 ——</div>
+
+<p>要从命令行调用编译器：</p>
+<ol>
+<li>打开 Windows 开始菜单。</li>
+<li>在开始菜单的应用程序（程序）列表中找到 Intel oneAPI 2025 文件夹。</li>
+<li>左键单击文件夹名称并选择你的组件。显示的命令提示符取决于你机器上安装的 Microsoft Visual Studio 版本。</li>
+<li>右键单击命令提示符图标，将其固定到任务栏。此步骤为可选操作。</li>
+<li>命令行随即打开。</li>
+</ol>
+<p>你可以使用 Windows 命令提示符识别的任何命令，以及一些附加命令。由于命令行在 Windows 的上下文中运行，你可以轻松地在命令行与 Windows 的其他应用程序之间切换，也可以同时打开多个命令行实例。</p>
+<p>完成命令行工作后，使用 exit 命令关闭并结束会话。</p>
+<h3 id="file-extensions">文件扩展名（File Extensions）<a class="headerlink" href="#file-extensions" title="Permanent link">&para;</a></h3>
+<h4 id="input-file-extensions">输入文件扩展名（Input File Extensions）<a class="headerlink" href="#input-file-extensions" title="Permanent link">&para;</a></h4>
+<p>Intel® oneAPI DPC++/C++ 编译器可识别下表中列出的扩展名的输入文件：</p>
+<table>
+<thead>
+<tr>
+<th>文件名（与操作系统无关）</th>
+<th>文件名（Linux）</th>
+<th>文件名（Windows）</th>
+<th>解释</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>file.c</td>
+<td></td>
+<td></td>
+<td>C 源文件</td>
+<td>传递给编译器。</td>
+</tr>
+<tr>
+<td>file.C<br>file.CC<br>file.cc<br>file.cpp<br>file.cxx</td>
+<td></td>
+<td></td>
+<td>C++ 源文件</td>
+<td>传递给编译器。</td>
+</tr>
+<tr>
+<td>file.a</td>
+<td>file.so</td>
+<td>file.lib</td>
+<td>库文件</td>
+<td>传递给链接器。</td>
+</tr>
+<tr>
+<td>file.i</td>
+<td></td>
+<td></td>
+<td>预处理后的文件</td>
+<td>传递给编译器。</td>
+</tr>
+<tr>
+<td>file.o</td>
+<td></td>
+<td>file.obj</td>
+<td>目标文件</td>
+<td>传递给链接器。</td>
+</tr>
+<tr>
+<td>file.s</td>
+<td>file.S</td>
+<td>file.asm</td>
+<td>汇编文件</td>
+<td>传递给汇编器。</td>
+</tr>
+</tbody>
+</table>
+<h4 id="output-file-extensions">输出文件扩展名（Output File Extensions）<a class="headerlink" href="#output-file-extensions" title="Permanent link">&para;</a></h4>
+<p>Intel® oneAPI DPC++/C++ 编译器生成下表中列出的扩展名的输出文件：</p>
+<div class="page-marker">—— 第 16 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>文件名（与操作系统无关）</th>
+<th>文件名（Linux）</th>
+<th>文件名（Windows）</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>file.i</td>
+<td></td>
+<td></td>
+<td>预处理后的文件：使用 -E 选项生成。</td>
+</tr>
+<tr>
+<td>file.o</td>
+<td></td>
+<td>file.obj</td>
+<td>目标文件：Linux：使用 -c 选项生成。-o 选项允许你重命名输出的目标文件。Windows：使用 -c 选项生成。/Fo 选项允许你重命名输出的目标文件。</td>
+</tr>
+<tr>
+<td>file.s</td>
+<td></td>
+<td>file.asm</td>
+<td>汇编语言文件：Linux：使用 -S 选项生成。-s 选项允许你重命名输出的汇编文件。Windows：使用 -S 选项生成。/Fa 选项允许你重命名输出的汇编文件。</td>
+</tr>
+<tr>
+<td>a.out</td>
+<td></td>
+<td>file.exe</td>
+<td>可执行文件：由默认编译生成。Linux：-o 选项允许你重命名输出的可执行文件。Windows：/Fe 选项允许你重命名输出的可执行文件。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>另请参阅</strong></p>
+<ul>
+<li>调用编译器（Invoke the Compiler）</li>
+<li>指定编译器文件（Specify Compiler Files）</li>
+</ul>
+<h3 id="makefile-use-makefiles-for-compilation">使用 Makefile 进行编译（Use Makefiles for Compilation）<a class="headerlink" href="#makefile-use-makefiles-for-compilation" title="Permanent link">&para;</a></h3>
+<p>本主题介绍如何使用 makefile 编译应用程序。你可以使用 makefile 指定多个不同路径的文件，并保存这些信息供多次编译使用。</p>
+<div class="page-marker">—— 第 17 页 ——</div>
+
+<p><strong>Linux</strong></p>
+<p>要从命令行使用编译器运行 make，请确保 PATH 环境变量中包含 /usr/bin 和 /usr/local/bin。</p>
+<p>如果你使用 C shell，可以编辑 .cshrc 文件并添加以下内容：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>setenv PATH /usr/bin:/usr/local/bin:$PATH
+</code></pre></div>
+<p>要使用编译器，你的 makefile 必须包含 CC=icx、CC=icpx 或 CC=icpx -fsycl 的设置。在命令行上使用相同的设置，以指示 makefile 使用该编译器。如果你的 makefile 是为 GCC 编写的，则需要更改编译器不认识的命令行选项。使用以下语法运行 make：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>make -f yourmakefile
+</code></pre></div>
+<p>其中 -f 是 make 命令中用于指定特定 makefile 名称的选项。</p>
+<p><strong>Windows</strong></p>
+<p>要使用 makefile 编译源文件，请使用以下语法运行 nmake 命令：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>nmake /f [makefile_name.mak] CPP=[compiler_name] [LINK32=[linker_name]
+</code></pre></div>
+<p>示例：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>nmake /f your_project.mak CPP=icx LINK32=link
+</code></pre></div>
+<p><strong>注意：</strong> 如果你有 icx-cl -fsycl 不接受的 link/xilink 特有选项，请确保所有链接器特有选项放在 /link 选项之后。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/f</td>
+<td>用于指定 makefile 的 nmake 选项。</td>
+</tr>
+<tr>
+<td>your_project.mak</td>
+<td>用于生成目标文件和可执行文件的 makefile。</td>
+</tr>
+<tr>
+<td>CPP</td>
+<td>生成目标文件和可执行文件的预处理器/编译器。（此宏的名称可能因你的 makefile 而异。）</td>
+</tr>
+<tr>
+<td>LINK32</td>
+<td>所使用的链接器。</td>
+</tr>
+</tbody>
+</table>
+<p>nmake 命令根据 your_project.mak makefile 中指定的信息创建目标文件（.obj）和可执行文件（.exe）。</p>
+<p><strong>另请参阅</strong></p>
+<ul>
+<li>修改你的 makefile（Linux）（Modify Your makefile (Linux)）</li>
+<li>修改你的 makefile（Windows）（Modify Your makefile (Windows)）</li>
+</ul>
+<h3 id="cmakeuse-cmake-with-the-compiler">在编译器中使用 CMake（Use CMake with the Compiler）<a class="headerlink" href="#cmakeuse-cmake-with-the-compiler" title="Permanent link">&para;</a></h3>
+<p><strong>Linux</strong></p>
+<p>在 Linux 上支持将 CMake 与编译器一起使用。使用 CMake 时，通过 icx（变体）二进制文件启用编译器。你可能需要将 CC/CXX 或 CMAKE_C_COMPILER /CMAKE_CXX_COMPILER 设置为 icx/icpx。例如：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>cmake -DCMAKE_C_COMPILER=icx -DCMAKE_CXX_COMPILER=icpx …
+</code></pre></div>
+<div class="page-marker">—— 第 18 页 ——</div>
+
+<p><strong>Windows</strong></p>
+<p>在 Windows 上支持将 CMake 与编译器一起使用。使用 CMake 时，通过 icx（变体）二进制文件启用编译器。你可能需要将 CC/CXX 或 CMAKE_C_COMPILER /CMAKE_CXX_COMPILER 设置为 icx。Windows 环境中支持的生成器（generator）是 Ninja。例如：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>cmake -DCMAKE_C_COMPILER=icx -DCMAKE_CXX_COMPILER=icx -GNinja … 
+</code></pre></div>
+<p><strong>注意：</strong> 如果你的 Microsoft Visual Studio 2022 默认 CMake 版本早于 3.23.0，你需要安装 CMake 3.25（或更高版本），并用新的 CMake 可执行文件更新 Microsoft Visual Studio。为此更新请编辑 CMakeSettings.json 文件。Linux 使用 CMake 3.23.5 及更高版本。</p>
+<p>在 Windows 上对类 GNU 编译器驱动程序（icx-cc、icpx）的 CMake 支持正在添加中，需要更新的版本。更多信息将在编译器的未来版本中提供。</p>
+<h4 id="enable-the-compiler">启用编译器（Enable the Compiler）<a class="headerlink" href="#enable-the-compiler" title="Permanent link">&para;</a></h4>
+<p>有两种方式可以为你的项目启用编译器：IntelSYCLConfig 和 IntelDPCPPConfig。我们推荐使用 IntelSYCLConfig 方式，因为它与事实上的行业标准兼容，而且 IntelDPCPPConfig 未来有可能被弃用。</p>
+<p><strong>IntelSYCLConfig</strong></p>
+<p>按以下步骤为你的项目启用 SYCL 编译器。</p>
+<ol>
+<li>将以下代码片段添加到项目的 CMakeLists.txt 中：
+   a. 最低 CMake 版本检查：
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>if (CMAKE_HOST_WIN32)
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a># need CMake 3.25.0+ for IntelLLVM support of target link properties on Windows
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>cmake_minimum_required(VERSION 3.25)
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>else()
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a># CMake 3.23.5 is the minimum recommended for IntelLLVM on Linux
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>cmake_minimum_required(VERSION 3.23.5)
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>endif()
+</code></pre></div>
+   b. 在定义 project() 之后，将 IntelSYCLConfig 包添加到项目中：
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>find_package(IntelSYCL REQUIRED)
+</code></pre></div>
+   这会导入随编译器附带的异构编译配置包（IntelSYCLConfig.cmake）。包目录位于 icx bin 目录的父目录中。
+   c. 将需要 SYCL 支持的源文件添加到 add_sycl_to_target()。如果未向 add_sycl_to_target() 指定任何源文件，则会对所有源文件启用 SYCL 编译，这可能会显著影响编译时间：
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>add_executable(target_proj A.cpp B.cpp offload1.cpp offload2.cpp)
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>add_sycl_to_target(TARGET target_proj SOURCES offload1.cpp offload2.cpp)
+</code></pre></div></li>
+<li>为 C 或 C++ 选择适当的编译器。具体设置请参阅上面的 Linux 和 Windows 部分。</li>
+<li>照常运行 CMake 并构建应用程序。</li>
+</ol>
+<p><strong>IntelDPCPPConfig</strong></p>
+<p>按以下步骤为你的项目启用 DPC++ 编译器：</p>
+<ol>
+<li>将以下代码片段添加到项目的 CMakeLists.txt 中：
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>cmake_minimum_required(VERSION 3.23.0)
+</code></pre></div>
+   以及：
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>find_package(IntelDPCPP REQUIRED)
+</code></pre></div>
+   第二个代码片段用于启用编译器。异构编译配置包（IntelDPCPPConfig.cmake）随编译器附送。包目录位于 icx bin 目录的父目录中。</li>
+<li>为 C 或 C++ 选择适当的编译器。具体设置请参阅上面的 Linux 和 Windows 部分。</li>
+<li>照常运行 CMake 并构建应用程序。</li>
+<li>异构编译配置包还公开了其他可能需要的变量。更多信息请参阅该包。</li>
+</ol>
+<h4 id="build-and-run">构建并运行（Build and Run）<a class="headerlink" href="#build-and-run" title="Permanent link">&para;</a></h4>
+<p>CMake 支持在 Windows 和 Linux 命令行上使用。CMakeLists.txt 使用各平台支持的最低 CMake 版本，为 Windows 或 Linux 构建 simple.cpp 中的 SYCL 应用程序。以下示例使用 SYCL：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>if (CMAKE_HOST_WIN32)
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>    # need at least CMake 3.25 for IntelLLVM support of IntelSYCL package on Windows
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>    cmake_minimum_required(VERSION 3.25)
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>else()
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>    # CMake 3.23.5 is the minimum recommended for IntelLLVM on Linux
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>    cmake_minimum_required(VERSION 3.23.5)
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>endif()
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>project(simple-sycl LANGUAGES CXX)
+<a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>find_package(IntelSYCL REQUIRED)
+<a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>add_executable(simple simple.cpp)
+<a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a>add_sycl_to_target(TARGET simple  SOURCES simple.cpp )
+</code></pre></div>
+<div class="page-marker">—— 第 19 页 ——</div>
+
+<p>project CMake 指令告知 CMake 此项目的名称以及它使用 C++。使用 C、Fortran 或其他语言的项目可以在 LANGUAGES 参数中列出所用的语言。</p>
+<p>find_package 指令告知 CMake 在 oneAPI 发行版中使用 IntelSYCL 模块。在 Linux 上运行 setvars.sh 或在 Windows 上运行 setvars.bat 之后，IntelSYCL 位于 CMake 的搜索路径中。IntelSYCL 模块设置使用 SYCL 构建项目所需的编译器和链接器标志。</p>
+<p>add_executable 指令告知 CMake 使用哪些源文件来构建 simple 应用程序。</p>
+<p>一个可与上述 CMakeLists.txt 配合使用的 simple.cpp 示例如下：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>#include &lt;iostream&gt;
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>#include &lt;sycl/sycl.hpp&gt;
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>#include &lt;cmath&gt;
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>int main(int argc, char* argv[])
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>{
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>    sycl::queue queue;
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>    std::cout &lt;&lt; &quot;Using &quot;
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>        &lt;&lt; queue.get_device().get_info&lt;sycl::info::device::name&gt;()
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a>        &lt;&lt; std::endl;
+<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a>    // Compute the first n_items values in a well known sequence
+<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a>    constexpr int n_items = 16;
+<a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a>    int *items = sycl::malloc_shared&lt;int&gt;(n_items, queue);
+</code></pre></div>
+<div class="page-marker">—— 第 20 页 ——</div>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>    queue.parallel_for(sycl::range&lt;1&gt;(n_items), [items] (sycl::id&lt;1&gt; i) {
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>        double x1 = pow((1.0 + sqrt(5.0))/2, i);
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>        double x2 = pow((1.0 - sqrt(5.0))/2, i);
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>        items[i] = round((x1 - x2)/sqrt(5));
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>    }).wait();
+<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>    for(int i = 0 ; i &lt; n_items ; ++i) {
+<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>        std::cout &lt;&lt; items[i] &lt;&lt; std::endl;
+<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>    }
+<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>    free(items, queue);
+<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>    return 0;
+<a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>}
+</code></pre></div>
+<p>要构建并运行该 simple 应用程序，请将 CMakeLists.txt 和 simple.cpp 放在同一目录中。在项目子目录中使用适合你平台的编译器构建应用程序。</p>
+<p><strong>Linux</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>mkdir build
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>cd build
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>cmake -G Ninja -DCMAKE_CXX_COMPILER=icpx ..
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>cmake --build .
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>./simple
+</code></pre></div>
+<p><strong>Windows</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>mkdir build
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>cd build
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>cmake -G Ninja -DCMAKE_CXX_COMPILER=icx ..
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>cmake –build .
+<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>.\simple.exe
+</code></pre></div>
+<p>已知 Linux 的 Makefile 生成器可与 Intel oneAPI 编译器和 CMake 配合使用。其他构建生成器可能也可以工作，但尚未经过全面测试。</p>
+<h3 id="cmake-intel-oneapi-use-cmake-with-intel-oneapi-toolkits">将 CMake 与 Intel® oneAPI 工具包一起使用（Use CMake with Intel® oneAPI Toolkits）<a class="headerlink" href="#cmake-intel-oneapi-use-cmake-with-intel-oneapi-toolkits" title="Permanent link">&para;</a></h3>
+<p>有关在 oneAPI 生态系统中使用 CMake 的一般信息，请访问《如何将 CMake 与 Intel® oneAPI 工具包一起使用》。</p>
+<h3 id="use-compiler-options">使用编译器选项（Use Compiler Options）<a class="headerlink" href="#use-compiler-options" title="Permanent link">&para;</a></h3>
+<p>编译器选项（compiler option）是区分大小写的命令行表达式，用于改变编译器的默认行为。编译程序时不要求必须使用编译器选项，但它们可以控制应用程序的不同方面，例如：</p>
+<ul>
+<li>代码生成</li>
+<li>优化</li>
+<li>输出文件（类型、名称、位置）</li>
+<li>链接属性</li>
+<li>可执行文件的大小</li>
+<li>可执行文件的速度</li>
+</ul>
+<p><strong>Linux</strong></p>
+<p>在命令行指定编译器选项时，适用以下语法：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>[invocation] [option] [@response_file] file1 [file2...]            
+</code></pre></div>
+<p>invocation（调用命令）为 icx、icpx 或 icpx -fsycl。option 表示零个或多个编译器选项，file 可以是以下任意一种：</p>
+<div class="page-marker">—— 第 21 页 ——</div>
+
+<ul>
+<li>C 或 C++ 源文件（.C、.c、.cc、.cpp、.cxx、.c++、.i、.ii）</li>
+<li>汇编文件（.s、.S）</li>
+<li>目标文件（.o）</li>
+<li>静态库（.a）</li>
+</ul>
+<p>编译 C 语言源文件时，使用 icx 调用编译器。编译 C++ 语言源文件或 C 与 C++ 混合时，使用 icpx 调用编译器。编译基于 SYCL 的源文件时，使用 icpx -fsycl 调用编译器。</p>
+<p><strong>Windows</strong></p>
+<p>在命令行指定编译器选项时，适用以下语法：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>[invocation] [option] [@response_file] file1 [file2 ...] [/link linker_option]
+</code></pre></div>
+<p>invocation（调用命令）为 icx。option 表示零个或多个编译器选项，linker_option 表示零个或多个链接器选项，file 可以是以下任意一种：</p>
+<ul>
+<li>C 或 C++ 源文件（.c、.cc、.cpp、.cxx、.i）</li>
+<li>汇编文件（.asm）</li>
+<li>目标文件（.obj）</li>
+<li>静态库（.lib）</li>
+</ul>
+<p>可选的 response_file（响应文件）是一个文本文件，列出编译期间要包含的编译器选项。更多信息请参阅《使用响应文件》。</p>
+<h4 id="default-operation">默认行为（Default Operation）<a class="headerlink" href="#default-operation" title="Permanent link">&para;</a></h4>
+<p>编译器默认启用许多选项。在此示例中，编译器在编译中包含 O2 选项（以及其他默认选项）。以 C++ 为例：</p>
+<p><strong>Linux</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>icpx main.c
+</code></pre></div>
+<p><strong>Windows</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>icx main.c
+</code></pre></div>
+<p>每次调用编译器时，相应配置文件（configuration file）中列出的选项都会覆盖与之竞争的任何默认选项。例如，如果你的配置文件包含 O3 选项，编译器将使用 O3 而不是默认的 O2 选项。使用配置文件列出编译器在每次编译时都要使用的选项。请参阅《使用配置文件》。</p>
+<p><strong>注意：</strong> 默认的 .cfg 文件对编译器无效。你可以使用 -config<name> 选项来代替默认的 .cfg 文件。<name> 可以是 bin 目录中的配置文件，也可以使用你选择的 .cfg 文件的完整路径。</p>
+<p>在命令行环境变量中指定的选项会覆盖任何与之竞争的默认选项以及配置文件中列出的选项。</p>
+<p>最后，命令行上使用的选项会覆盖可能在其他地方指定的任何竞争选项（默认选项、配置文件中的选项以及命令行环境变量中指定的选项）。如果你指定了 O1 选项，该选项设置将优先于竞争的默认选项、配置文件中的竞争选项，以及命令行环境变量中的竞争选项。</p>
+<div class="page-marker">—— 第 22 页 ——</div>
+
+<p>源代码中的某些 #pragma 语句可以覆盖命令行上指定的竞争选项。如果代码中的某个函数前有 #pragma optimize("", off)，则该函数的优化会被关闭。即使 O2 优化默认开启、配置文件中列出了 O3、命令行上为程序其余部分指定了 O1，此覆盖仍然有效。</p>
+<h4 id="use-competing-options">使用竞争选项（Use Competing Options）<a class="headerlink" href="#use-competing-options" title="Permanent link">&para;</a></h4>
+<p>编译器从左到右读取命令行选项。如果编译包含竞争选项，编译器使用最靠右的那个。以 C++ 为例：</p>
+<p><strong>Linux</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>icpx –xSSSE3 main.c file1.c –xSSE4.2 file2.c
+</code></pre></div>
+<p><strong>Windows</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>icx /QxSSSE3 main.c file1.c /QxSSE4.2 file2.c
+</code></pre></div>
+<p>编译器将 [Q]xSSSE3（或 O1）和 [Q]xSSE4.2（或 O2）视为同一选项的两种形式，只能使用其中一种。由于 [Q]xSSE4.2（或 O2）位于最后（最靠右），因此使用它们。</p>
+<p>命令行上指定的所有选项都用于编译每个文件。编译器不会使用特定选项单独编译某个文件。</p>
+<p>此规则的一个罕见例外是 Linux 上的 -x 类型选项。以 C++ 为例：</p>
+<p><strong>Linux</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>icpx -x c file1 -x c++ file2 -x assembler file3
+</code></pre></div>
+<p>type 参数用于向编译器标识每个文件的类型。</p>
+<h4 id="use-options-with-arguments">使用带参数的选项（Use Options with Arguments）<a class="headerlink" href="#use-options-with-arguments" title="Permanent link">&para;</a></h4>
+<p>编译器选项可以简单到只有一个字母，例如选项 E。许多选项接受或要求参数。例如，O 选项接受一个单值参数，编译器用它来确定优化程度。其他选项要求至少一个参数，也可以接受多个参数。</p>
+<p>对于大多数接受参数的选项，如果选项和参数无法识别，编译器会发出警告。如果你指定 O9，编译器会发出警告，然后忽略无法识别的 O9 选项并继续编译。</p>
+<p>O 选项不要求参数，但还有其他必须带参数的选项。I 选项要求一个标识要添加到包含文件搜索路径的目录的参数。如果使用该选项而不带参数，编译器将无法完成编译。</p>
+<h4 id="other-forms-of-options">选项的其他形式（Other Forms of Options）<a class="headerlink" href="#other-forms-of-options" title="Permanent link">&para;</a></h4>
+<p>你可以使用否定约定来打开或关闭某些选项。例如，[Q]ipo 选项（以及其他许多选项）包含否定形式 -no-ipo（Linux）和 /Qipo-（Windows），用于改变选项的状态。</p>
+<h4 id="option-categories">选项类别（Option Categories）<a class="headerlink" href="#option-categories" title="Permanent link">&para;</a></h4>
+<p>调用 Intel oneAPI DPC++/C++ 编译器并指定编译器选项时，你有广泛的选择来影响编译器的默认行为。Intel oneAPI DPC++/C++ 编译器的选项通常对应以下一个或多个类别：</p>
+<ul>
+<li>高级优化</li>
+<li>代码生成</li>
+<li>兼容性</li>
+<li>编译器诊断信息</li>
+</ul>
+<div class="page-marker">—— 第 23 页 ——</div>
+
+<ul>
+<li>组件控制（不适用于设备编译。）</li>
+<li>数据</li>
+<li>浮点</li>
+<li>内联</li>
+<li>过程间优化（IPO）</li>
+<li>语言</li>
+<li>链接/链接器</li>
+<li>其他</li>
+<li>卸载（offload）编译、OpenMP 与并行处理</li>
+<li>OpenMP 与并行处理</li>
+<li>优化</li>
+<li>优化报告</li>
+<li>输出</li>
+<li>预处理器</li>
+</ul>
+<p><strong>另请参阅</strong></p>
+<ul>
+<li>qopt-report, Qopt-report</li>
+<li>使用配置文件（Use Configuration Files）</li>
+</ul>
+<h3 id="specify-compiler-files">指定编译器文件（Specify Compiler Files）<a class="headerlink" href="#specify-compiler-files" title="Permanent link">&para;</a></h3>
+<h4 id="specify-include-files">指定包含文件（Specify Include Files）<a class="headerlink" href="#specify-include-files" title="Permanent link">&para;</a></h4>
+<p>编译器在默认系统区域以及 I 编译器选项指定的位置搜索包含文件（include file）。编译器按以下顺序在目录中搜索包含文件：</p>
+<ol>
+<li>I 选项指定的目录。</li>
+<li>环境变量中指定的目录。</li>
+<li>默认包含目录。</li>
+</ol>
+<p>使用 -nostdinc（Linux）或 X（Windows）选项可从包含文件搜索路径中移除默认目录。</p>
+<p>例如，要指示编译器搜索 /alt/include 路径而不是默认路径，请使用以下命令：</p>
+<p><strong>Linux</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>icpx -nostdinc -I/alt/include prog1.cpp
+</code></pre></div>
+<p><strong>Windows</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>icx /X /I\alt\include prog1.cpp 
+</code></pre></div>
+<h4 id="specify-assembly-files">指定汇编文件（Specify Assembly Files）<a class="headerlink" href="#specify-assembly-files" title="Permanent link">&para;</a></h4>
+<p>你可以使用 -S 和 -o 选项（Linux）或 /Fa 选项（Windows）为汇编文件指定其他名称。编译器生成名为 myasm.s（Linux）或 myasm.asm（Windows）的汇编文件：</p>
+<p><strong>Linux</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>icpx -S -o myasm.s x.cpp 
+</code></pre></div>
+<p><strong>Windows</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>icx /Famyasm x.cpp  
+</code></pre></div>
+<div class="page-marker">—— 第 24 页 ——</div>
+
+<h4 id="specify-object-files">指定目标文件（Specify Object Files）<a class="headerlink" href="#specify-object-files" title="Permanent link">&para;</a></h4>
+<p>你可以使用 -c 和 -o 选项（Linux）或 /Fo 选项（Windows）为目标文件指定其他名称。在此示例中，编译器生成名为 myobj.o（Linux）或 myobj.obj（Windows）的目标文件：</p>
+<p><strong>Linux</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>icpx -c -o myobj.o x.cpp
+</code></pre></div>
+<p><strong>Windows</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>icx /Fomyobj x.cpp 
+</code></pre></div>
+<p><strong>另请参阅</strong></p>
+<ul>
+<li>-c 编译器选项</li>
+<li>/Fa 编译器选项</li>
+<li>/Fo 编译器选项</li>
+<li>I 编译器选项</li>
+<li>-o 编译器选项</li>
+<li>-S 编译器选项</li>
+<li>X 编译器选项</li>
+<li>支持的环境变量（Supported Environment Variables）</li>
+</ul>
+<h3 id="convert-projects-to-use-a-selected-compiler">转换项目以使用所选编译器（Convert Projects to Use a Selected Compiler）<a class="headerlink" href="#convert-projects-to-use-a-selected-compiler" title="Permanent link">&para;</a></h3>
+<p>你可以使用命令行界面 ICProjConvert<version>.exe 将你的 Intel® C++ 项目转换为 Microsoft Visual C++ 项目，反之亦然。语法如下：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>ICProjConvert&lt;version&gt;.exe &lt;sln_file | prj_files&gt; &lt;/VC[:&quot;VCtoolset name&quot;] | /IC[:&quot;ICtoolset 
+<a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>name&quot;]&gt; [/q] [/nologo] [/msvc] [/s] [/f]
+</code></pre></div>
+<p>其中：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>version</td>
+<td>ICProjConvert 的版本号。取值为 191 或 192。</td>
+</tr>
+<tr>
+<td>sln_file</td>
+<td>解决方案文件的路径，该文件将被修改为使用指定的项目系统。</td>
+</tr>
+<tr>
+<td>prj_files</td>
+<td>项目文件列表（以空格分隔，或使用通配符），这些文件将被修改为使用指定的项目系统。</td>
+</tr>
+<tr>
+<td>/VC</td>
+<td>转换为使用 Microsoft Visual C++ 项目系统。</td>
+</tr>
+<tr>
+<td>VCtoolset name</td>
+<td>可能的值为 v142（Microsoft Visual Studio 2019）或 v143（Microsoft Visual Studio 2022）。</td>
+</tr>
+<tr>
+<td>/IC</td>
+<td>转换为使用 Intel® C++ 项目系统。</td>
+</tr>
+<tr>
+<td>ICtoolset name</td>
+<td>例如 Intel C++ Compiler 2021.1。根据集成版本的不同，支持的名称值可能有所不同。</td>
+</tr>
+<tr>
+<td>/q</td>
+<td>启动静默模式，隐藏所有信息消息（错误除外）。</td>
+</tr>
+<tr>
+<td>/nologo</td>
+<td>禁止显示启动横幅。</td>
+</tr>
+<tr>
+<td>/msvc</td>
+<td>将编译器设置为 Microsoft Visual C++。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 25 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/s</td>
+<td>在所有子目录中搜索项目文件。</td>
+</tr>
+<tr>
+<td>/f</td>
+<td>即使项目具有不支持的类型或不支持的属性，也强制更新项目。</td>
+</tr>
+<tr>
+<td>/? 或 /h</td>
+<td>显示帮助。</td>
+</tr>
+</tbody>
+</table>
+<p>示例</p>
+<p>要将当前目录及其子目录中的所有 Intel® C++ 项目文件转换为使用 Microsoft Visual C++，请使用命令：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>ICProjConvert&lt;version&gt;.exe *.icproj /s /VC
+</code></pre></div>
+<p><strong>注意：</strong> 如果你卸载 Intel® oneAPI DPC++/C++ 编译器，ICProjConvert<version>.exe 仍保留在 Program Files (x86)\Common Files\Intel\shared files\ia32\Bin 文件夹中。你可以使用它将 Intel® C++ 项目转换回 Microsoft Visual C++。</p>
+<h3 id="eclipseuse-eclipse">使用 Eclipse（Use Eclipse）<a class="headerlink" href="#eclipseuse-eclipse" title="Permanent link">&para;</a></h3>
+<p>面向 Linux 的 Intel® oneAPI DPC++/C++ 编译器提供了与 Eclipse 和 C/C++ 开发工具（C/C++ Development Tooling，CDT）的集成，让你可以在集成开发环境（IDE）中开发、构建和调试 Intel oneAPI DPC++/C++ 编译器项目。</p>
+<p>Eclipse 是一个开源软件开发项目，致力于为高度集成工具的开发提供稳健、功能齐全、达到商业质量的行业平台。它是一个可扩展的开源集成开发环境（IDE）。CDT 是面向 Eclipse 平台的完整 C/C++ IDE，允许你在可视化、交互式的环境中开发、构建和运行项目。CDT 构建于 Eclipse 之上，并提供 C/C++ 开发环境透视图。</p>
+<p><strong>注意：</strong> Eclipse 和 CDT 不随 Intel® oneAPI DPC++/C++ 编译器附带。必须单独获取。</p>
+<p>如果你使用 sudo sh ./<installer>.sh 安装 Intel® oneAPI 工具包，请使用 sudo ./eclipse 以 root 用户身份打开 Eclipse。</p>
+<p>如果你使用 sh ./<installer>.sh 安装 Intel® oneAPI 工具包，请使用 ./eclipse 以当前用户身份打开 Eclipse。</p>
+<p>如果以 root 用户安装后尝试以当前用户身份打开 Eclipse，集成将不可用。</p>
+<h4 id="eclipseadd-the-compiler-to-eclipse">将编译器添加到 Eclipse（Add the Compiler to Eclipse）<a class="headerlink" href="#eclipseadd-the-compiler-to-eclipse" title="Permanent link">&para;</a></h4>
+<p>仅当你手动安装用于 Eclipse 的 Intel® oneAPI DPC++/C++ 编译器插件时才需要此步骤。</p>
+<p>要将 Intel oneAPI DPC++/C++ 编译器产品扩展添加到你的 Eclipse 配置：</p>
+<ol>
+<li>启动 Eclipse。</li>
+<li>选择 Help &gt; Install New Software。</li>
+<li>在 Work with 字段旁边，单击 Add 按钮。将打开 Add Repository 对话框。</li>
+<li>单击 Archive 按钮，浏览到 <install_dir>/compiler/<version>/share/ide_support/eclipse/compiler 目录。选择以 com.intel.compiler 开头的 .zip 文件（用于 C/C++）或以 com.intel.dpcpp.compiler 开头的 .zip 文件（用于 SYCL），然后单击 OK。</li>
+</ol>
+<div class="page-marker">—— 第 26 页 ——</div>
+
+<ol>
+<li>选择 Intel® Software Development Tools &gt; Intel® C++ Compiler Integration for C/C++，或 Intel® oneAPI DPC++ Compiler Integration &gt; Intel® oneAPI DPC++ Compiler Integration for SYCL，然后单击 OK。</li>
+<li>按照安装说明操作。</li>
+<li>当询问是否要重新启动 Eclipse 时，选择 Yes。</li>
+</ol>
+<p>Eclipse 重新启动后，你可以创建和使用基于 Intel oneAPI DPC++/C++ 编译器的 CDT 项目。</p>
+<h4 id="multiversion-compiler-support">多版本编译器支持（Multiversion Compiler Support）<a class="headerlink" href="#multiversion-compiler-support" title="Permanent link">&para;</a></h4>
+<p>你可以选择不同版本的 Intel® oneAPI DPC++/C++ 编译器，用于在 Eclipse 集成开发环境（IDE）中编译项目。有关各平台当前支持的编译器版本列表，请参阅发行说明（Release Notes）。</p>
+<p>如果系统上安装了多个版本的编译器，Eclipse 默认使用最新版本。要选择用于构建项目的编译器版本：</p>
+<ol>
+<li>右键单击项目并打开 Properties。</li>
+<li>在属性对话框中，选择 C/C++ Build &gt; Settings。</li>
+<li>对于 DPC++ 项目，选择 Intel(R) oneAPI DPC++ Compiler 选项卡；对于 C++ 项目，选择 Intel® C++ Compiler 选项卡。</li>
+<li>选择所需编译器版本所在的行。</li>
+<li>单击 Use Selected。或者，单击 Use Latest 选择编译器的最新版本。</li>
+<li>单击 Apply。</li>
+</ol>
+<p>相应的编译器环境会自动为你的项目配置。</p>
+<p>使用 Settings 和 Tool Chain Editor 选择工具链内要使用的工具，或设置不同的项目属性（如编译器选项），以配合不同版本的编译器使用。</p>
+<p>对于任何项目，你都可以在 Eclipse 内指定编译器环境；这将覆盖其他任何针对编译器的环境规范。</p>
+<h4 id="use-cheat-sheets">使用速查表（Use Cheat Sheets）<a class="headerlink" href="#use-cheat-sheets" title="Permanent link">&para;</a></h4>
+<p>Intel® oneAPI DPC++/C++ 编译器集成包含多个 Eclipse* 速查表（cheat sheet），可以指导你完成各种编译和调试任务。</p>
+<p>要查看可用速查表列表并选择一个：</p>
+<ol>
+<li>选择 Help &gt; Cheat Sheets。将打开 Cheat Sheet Selection 对话框，显示可用速查表列表。</li>
+<li>选择一个速查表。位于 Eclipse* 集成之外的速查表可以通过 Select a cheat sheet from a file（从文件选择速查表）或 Enter the URL of a cheat sheet（输入速查表 URL）输入。Intel 速查表位于 Intel(R) C++ Compiler 下。速查表的说明显示在下方面板中。</li>
+<li>要打开速查表，单击 OK。速查表视图将在 Eclipse 窗口中打开。</li>
+</ol>
+<h4 id="eclipse-create-a-simple-eclipse-project">创建简单的 Eclipse 项目（Create a Simple Eclipse Project）<a class="headerlink" href="#eclipse-create-a-simple-eclipse-project" title="Permanent link">&para;</a></h4>
+<p>以下各节介绍如何使用 Eclipse 创建简单项目。</p>
+<h5 id="eclipse-create-a-new-eclipse-project">创建新的 Eclipse 项目（Create a New Eclipse Project）<a class="headerlink" href="#eclipse-create-a-new-eclipse-project" title="Permanent link">&para;</a></h5>
+<p>要创建 Eclipse 项目：</p>
+<ol>
+<li>选择 File &gt; New &gt; Project...。将打开 New Project 向导。</li>
+<li>展开 C/C++ Project 选项卡，选择适当的项目类型。单击 Next 继续。</li>
+<li>在 Project name 中输入 hello_world。取消勾选 Use default location，为新项目指定目录。</li>
+</ol>
+<div class="page-marker">—— 第 27 页 ——</div>
+
+<ol>
+<li>在 Project Type 列表中，展开 Executable 项目类型，为 C++ 选择 Hello World C++ Project，为 DPC++ 选择 Hello World DPC++ Project。</li>
+<li>在 Toolchains 列表中，为 C++ 项目选择 Intel C++ Compiler，为 DPC++ 项目选择 Intel(R) oneAPI DPC++ Compiler。单击 Next。</li>
+</ol>
+<p><strong>注意：</strong>
+- 如果需要查看未在本地安装的编译器的工具链，请取消勾选 Show project types and toolchains only if they are supported on the platform（仅显示平台支持的项目类型和工具链）。只有安装了相应的编译器，你才能查看和配置这些工具链。
+- 如果你安装了多个版本的编译器，它们会显示在项目属性的 C/C++ Build &gt; Settings 下——DPC++ 项目在 Intel(R) oneAPI DPC++ Compiler 选项卡中，C++ 项目在 Intel C++ Compiler 选项卡中。</p>
+<ol>
+<li>Basic Settings 页面允许指定模板信息，包括 Author（作者）和 Copyright（版权）声明，这些信息会以注释形式出现在生成的源文件顶部。输入所需字段后，单击 Next。</li>
+<li>Select Configurations 页面允许指定部署平台和配置。默认情况下，会为所选工具链创建 Debug 和 Release 配置。可以选择无（Deselect all）、多个或全部（Select all）配置。要编辑项目属性，请单击 Advanced settings 按钮。单击 Finish 创建 hello_world 项目。项目创建后，也可以通过选择 Project &gt; Properties 创建配置。</li>
+<li>如果当前视图不是 C/C++ 开发透视图（默认），将打开 Open Associated Perspective 对话框。在 C/C++ 透视图中，单击 Yes 继续。</li>
+</ol>
+<p>hello_world 项目的条目将出现在 Project Explorer 视图中。</p>
+<h5 id="c-add-a-c-source-file">添加 C 源文件（Add a C Source File）<a class="headerlink" href="#c-add-a-c-source-file" title="Permanent link">&para;</a></h5>
+<p>要向 hello_world 项目添加源文件：</p>
+<ol>
+<li>在 Project Explorer 视图中选择 hello_world 项目。</li>
+<li>选择 File &gt; New &gt; Source File。将打开 New Source File 对话框。对话框会自动为要创建的源文件填充源文件夹。你可以通过输入新位置或选择 Browse 来更改。</li>
+<li>在 Source File 字段中输入 new_source_file.c。</li>
+<li>从下拉列表中选择一个 Template（模板），或 Configure a new template（配置新模板）。</li>
+<li>单击 Finish 将文件添加到 hello_world 项目。</li>
+<li>在 Editor 视图中，为 new_source_file.c 添加代码。</li>
+<li>代码完成后，保存文件。</li>
+</ol>
+<h5 id="set-options-for-a-project-or-file">为项目或文件设置选项（Set Options for a Project or File）<a class="headerlink" href="#set-options-for-a-project-or-file" title="Permanent link">&para;</a></h5>
+<p>你可以在项目和源文件级别指定编译器、链接器和归档器（archiver）选项。按以下步骤为项目或文件设置选项：</p>
+<ol>
+<li>在 Project Explorer 中右键单击项目或源文件。</li>
+<li>选择 Properties。将打开属性页对话框。</li>
+<li>选择 C/C++ Build &gt; Settings。</li>
+<li>选择 Tool Settings 选项卡，对于 C++ 项目，单击 Intel C Compiler、Intel C++ Compiler 或 Intel C++ Linker 的选项类别；对于 DPC+++ 项目，选择 Intel® oneAPI DPC++ Compiler 或 Intel® oneAPI DPC++ Linker。</li>
+<li>设置要应用于项目或文件的选项。</li>
+</ol>
+<p><strong>注意：</strong>
+- 某些属性使用复选框、下拉框或对话框来指定编译器选项。要查看选项属性的说明，请将鼠标悬停在选项上以显示工具提示。以命令行语法设置所需选项后，选择 Apply。
+- 要指定 Properties 对话框中不可用的选项，请使用 C/C++ Build Settings &gt; Settings &gt; <Compiler> &gt; Command Line。在 Additional Options 字段中使用命令行语法输入命令行选项，然后选择 Apply。
+- 你可以使用 Configuration 下拉菜单为一个或多个配置指定选项设置。</p>
+<ol>
+<li>单击 Apply and Close。</li>
+</ol>
+<p>构建时，编译器使用所选配置应用所选的选项。要为所选配置将所有属性恢复为默认设置，请单击任意属性页上的 Restore Defaults 按钮。</p>
+<div class="page-marker">—— 第 28 页 ——</div>
+
+<h5 id="exclude-source-files-from-a-build">从构建中排除源文件（Exclude Source Files from a Build）<a class="headerlink" href="#exclude-source-files-from-a-build" title="Permanent link">&para;</a></h5>
+<p>要从构建中排除源文件：</p>
+<ol>
+<li>在 Project Explorer 中右键单击文件或文件夹。</li>
+<li>选择 Resource Configurations &gt; Exclude from build。将打开 Exclude from build 对话框。</li>
+<li>选择一个或多个要从中排除该文件或文件夹的构建配置。</li>
+<li>单击 OK。</li>
+</ol>
+<p>使用所选项目配置构建时，编译器将排除该文件或文件夹。</p>
+<h5 id="build-a-project">构建项目（Build a Project）<a class="headerlink" href="#build-a-project" title="Permanent link">&para;</a></h5>
+<p>要构建项目：</p>
+<ol>
+<li>在 Project Explorer 视图中选择 hello_world 项目。</li>
+<li>选择 Project &gt; Build Project。</li>
+</ol>
+<p>在 Console 视图中查看构建结果。</p>
+<p>对于 C/C++ 项目：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>**** Build of configuration Debug for project hello_world ****
+<a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>make all 
+<a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a>Building file: ../src/hello_world.cpp
+<a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a>Invoking: Intel C++ Compiler
+<a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a>icpx -g -O0 -MMD -MP -MF&quot;src/hello_world.d&quot; -MT&quot;src/hello_world.d&quot; -c -o &quot;src/hello_world.o&quot; 
+<a id="__codelineno-40-6" name="__codelineno-40-6" href="#__codelineno-40-6"></a>&quot;../src/hello_world.cpp&quot;
+<a id="__codelineno-40-7" name="__codelineno-40-7" href="#__codelineno-40-7"></a>Finished building: ../src/hello_world.cpp
+<a id="__codelineno-40-8" name="__codelineno-40-8" href="#__codelineno-40-8"></a>
+<a id="__codelineno-40-9" name="__codelineno-40-9" href="#__codelineno-40-9"></a>Building target: hello_world
+<a id="__codelineno-40-10" name="__codelineno-40-10" href="#__codelineno-40-10"></a>Invoking: Intel C++ Linker
+<a id="__codelineno-40-11" name="__codelineno-40-11" href="#__codelineno-40-11"></a>icpx -O0 -o &quot;hello_world&quot;  ./src/hello_world.o   
+<a id="__codelineno-40-12" name="__codelineno-40-12" href="#__codelineno-40-12"></a>Finished building target: hello_world
+<a id="__codelineno-40-13" name="__codelineno-40-13" href="#__codelineno-40-13"></a>
+<a id="__codelineno-40-14" name="__codelineno-40-14" href="#__codelineno-40-14"></a>Build Finished. 0 errors, 0 warnings.
+</code></pre></div>
+<p>对于 DPC++ 项目，使用：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>**** Build of configuration Debug for project DPCPPhelloworld ****
+<a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a>make all 
+<a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a>Building file: ../main.cpp
+<a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a>Invoking: Intel(R) oneAPI DPC++ Compiler
+<a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a>icpx -fsycl -g -Wall -O0 -I/home/sys_idebuilder/eclipse-workspace/DPCPPhelloworld -MMD -MP -c -o 
+</code></pre></div>
+<div class="page-marker">—— 第 29 页 ——</div>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>&quot;main.o&quot; &quot;../main.cpp&quot;
+<a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a>Finished building: ../main.cpp
+<a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a>
+<a id="__codelineno-42-4" name="__codelineno-42-4" href="#__codelineno-42-4"></a>Building target: DPCPPhelloworld
+<a id="__codelineno-42-5" name="__codelineno-42-5" href="#__codelineno-42-5"></a>Invoking: Linker
+<a id="__codelineno-42-6" name="__codelineno-42-6" href="#__codelineno-42-6"></a>icpx -fsycl  -o &quot;DPCPPhelloworld&quot;  ./main.o   -lsycl -lOpenCL
+<a id="__codelineno-42-7" name="__codelineno-42-7" href="#__codelineno-42-7"></a>Finished building target: DPCPPhelloworld
+<a id="__codelineno-42-8" name="__codelineno-42-8" href="#__codelineno-42-8"></a>Build Finished. 0 errors, 0 warnings.
+</code></pre></div>
+<p>通过选择 Problems 选项卡，可以查看错误、警告和其他输出的详细说明。</p>
+<h5 id="run-a-project">运行项目（Run a Project）<a class="headerlink" href="#run-a-project" title="Permanent link">&para;</a></h5>
+<p>构建项目后，可以按以下步骤运行项目：</p>
+<ol>
+<li>在 Project Explorer 视图中选择 hello_world 项目。</li>
+<li>选择 Run As &gt; Local C/C++ Application。</li>
+</ol>
+<p>可执行文件运行时，输出显示在 Console 视图中。</p>
+<h5 id="error-parser">错误解析器（Error Parser）<a class="headerlink" href="#error-parser" title="Permanent link">&para;</a></h5>
+<p>错误解析器（Error Parser，默认选中）让你可以在 Eclipse 中跟踪编译时错误。要确认错误解析器处于启用状态：</p>
+<ol>
+<li>在 Project Explorer 视图中选择 hello_world 项目。</li>
+<li>选择 Project &gt; Properties。</li>
+<li>在 Properties 对话框中，选择 C/C++ Build &gt; Settings。</li>
+<li>单击 Error Parsers 选项卡。确保勾选 Intel C++ Error Parser，且未勾选 CDT Visual C Error Parser 或 Microsoft Visual C Error Parser。</li>
+<li>如果更改了任何设置，单击 OK 更新你的选择。</li>
+</ol>
+<h5 id="use-the-error-parser">使用错误解析器（Use the Error Parser）<a class="headerlink" href="#use-the-error-parser" title="Permanent link">&para;</a></h5>
+<p>错误解析器自动检测和管理编译器生成的诊断信息。</p>
+<p>例如，如果编译 hello_world.c 程序时发生错误（如 #include <xstdio.h>），该错误会显示在 Problems 视图中错误标记的旁边。</p>
+<p>你可以在 Problems 视图中双击每个错误，以高亮源行并在 Editor 视图中显示该错误。</p>
+<p>更正错误，然后重新构建项目。</p>
+<h3 id="makefile">Makefile<a class="headerlink" href="#makefile" title="Permanent link">&para;</a></h3>
+<p>本节介绍 makefile 项目类型以及导出 makefile 的相关信息。</p>
+<h4 id="makefileproject-types-and-makefiles">项目类型与 Makefile（Project Types and Makefiles）<a class="headerlink" href="#makefileproject-types-and-makefiles" title="Permanent link">&para;</a></h4>
+<p>在 Eclipse* 中创建新项目时，可以选择 Executable、Shared Library、Static Library 或 Makefile 项目类型。</p>
+<ul>
+<li>如果项目已包含 makefile，请选择 Makefile Project。</li>
+<li>使用 Executable、Shared Library 或 Static Library Project，通过 Intel® oneAPI DPC++/C++ 编译器特有的属性页中分配的选项来创建 makefile。</li>
+</ul>
+<div class="page-marker">—— 第 30 页 ——</div>
+
+<h3 id="makefileexport-makefiles">导出 Makefile（Export Makefiles）<a class="headerlink" href="#makefileexport-makefiles" title="Permanent link">&para;</a></h3>
+<p>Eclipse 可以为创建的 Executables（可执行文件）、Shared Libraries（共享库）或 Static Library Projects（静态库项目）生成包含 Intel® oneAPI DPC++/C++ Compiler 选项的 makefile。项目完成后，将 makefile 和项目源文件导出到另一个目录，然后使用 make 从命令行构建项目。</p>
+<p>导出 makefile 的步骤：</p>
+<ol>
+<li>在 Eclipse 的 Project Explorer（项目资源管理器）视图中选择项目。</li>
+<li>选择 <strong>File &gt; Export</strong>（文件 &gt; 导出）以启动 Export Wizard（导出向导）。此时打开 Export（导出）对话框，显示 Select（选择）界面。</li>
+<li>选择 <strong>General &gt; File system</strong>（常规 &gt; 文件系统），然后单击 <strong>Next</strong>（下一步）。此时打开 File System（文件系统）界面。</li>
+<li>在左侧窗格中勾选 <code>hello_world</code> 和 <code>Release</code> 目录。确保右侧窗格中已勾选所有项目源文件。</li>
+</ol>
+<blockquote>
+<p>注意：右侧窗格中的某些文件可能未被选中，例如 <code>hello_world.o</code> 目标文件和 <code>hello_world</code> 可执行文件。必须在 Options（选项）部分中选择 Create directory structure for files（为文件创建目录结构），才能成功创建导出目录。此过程适用于 <code>hello_world</code> 目录中的项目文件。</p>
+</blockquote>
+<ol>
+<li>使用 <strong>Browse</strong>（浏览）按钮将导出目标指向一个已存在的目录。对于在 To directory（目标目录）文本框中输入的完整路径，Eclipse 可以创建目录。例如，如果指定 <code>/code/makefile</code> 作为导出目录，Eclipse 会创建两个新的子目录：</li>
+<li><code>/code/makefile/hello_world</code></li>
+<li><code>/code/makefile/hello_world/Release</code></li>
+<li>单击 <strong>Finish</strong>（完成）以完成导出。</li>
+</ol>
+<h3 id="makerun-make">运行 Make（Run Make）<a class="headerlink" href="#makerun-make" title="Permanent link">&para;</a></h3>
+<p>从命令行切换到项目目录，并使用以下命令运行 make：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>make<span class="w"> </span>clean<span class="w"> </span>all
+</code></pre></div>
+<p>您应该会看到以下输出：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a>rm -rf  ./new_source_file.o  ./new_source_file.d  hello_world
+<a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a>
+<a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a>Building file: ../new_source_file.c
+<a id="__codelineno-44-4" name="__codelineno-44-4" href="#__codelineno-44-4"></a>Invoking: Intel C++ Compiler
+<a id="__codelineno-44-5" name="__codelineno-44-5" href="#__codelineno-44-5"></a>icx -O2 -MMD -MP -MF&quot;new_source_file.d&quot; -MT&quot;new_source_file.d&quot; -c -o &quot;new_source_file.o&quot; &quot;../new_source_file.c&quot;
+<a id="__codelineno-44-6" name="__codelineno-44-6" href="#__codelineno-44-6"></a>Finished building: ../new_source_file.c
+<a id="__codelineno-44-7" name="__codelineno-44-7" href="#__codelineno-44-7"></a>
+<a id="__codelineno-44-8" name="__codelineno-44-8" href="#__codelineno-44-8"></a>Building target: hello_world
+<a id="__codelineno-44-9" name="__codelineno-44-9" href="#__codelineno-44-9"></a>Invoking: Intel C++ compiler
+<a id="__codelineno-44-10" name="__codelineno-44-10" href="#__codelineno-44-10"></a>icx  -o &quot;hello_world&quot;  ./new_source_file.o
+<a id="__codelineno-44-11" name="__codelineno-44-11" href="#__codelineno-44-11"></a>Finished building target: hello_world
+</code></pre></div>
+<p>此过程会在项目目录中生成 <code>hello_world</code> 可执行文件。</p>
+<h3 id="eclipse-intel-use-intel-libraries-with-eclipse">在 Eclipse 中使用 Intel 库（Use Intel Libraries with Eclipse）<a class="headerlink" href="#eclipse-intel-use-intel-libraries-with-eclipse" title="Permanent link">&para;</a></h3>
+<p>您可以在编译器中使用以下 Intel 库，这些库可能作为产品的一部分包含在内：</p>
+<ul>
+<li>Intel® oneAPI Data Analytics Library (oneDAL)（Intel® oneAPI 数据分析库）</li>
+<li>Intel® Integrated Performance Primitives (Intel® IPP)（Intel® 集成性能原语）</li>
+<li>Intel® oneAPI Math Kernel Library (oneMKL)（Intel® oneAPI 数学核心函数库）</li>
+<li>Intel® oneAPI Threading Building Blocks (oneTBB)（Intel® oneAPI 线程构建块）</li>
+</ul>
+<p>要在 Eclipse 中访问这些库，请使用属性页（property pages）：</p>
+<ol>
+<li>选择项目。</li>
+<li>从 <strong>Project &gt; Properties</strong>（项目 &gt; 属性）打开属性页，然后选择 <strong>C/C++ Build &gt; Settings</strong>（C/C++ 构建 &gt; 设置）。</li>
+<li>对于 C++ 项目，选择 <strong>Intel C/C++ Compiler &gt; Performance Library Build Components</strong>（性能库构建组件）；对于 DPC++ 项目，选择 <strong>Intel® oneAPI DPC++ Compiler &gt; Performance Library Build Components</strong>。</li>
+</ol>
+<p><strong>Use Intel® oneAPI Data Analytics Library (oneDAL)</strong>（使用 Intel® oneAPI 数据分析库）属性可以启用该库并引入关联的头文件。其选项如下：</p>
+<ul>
+<li><strong>None</strong>（无）：禁用 oneDAL 的使用。</li>
+<li><strong>Use threaded Intel® oneDAL</strong>（使用多线程版 Intel® oneDAL）：链接使用该库的多线程版本。</li>
+<li><strong>Use non-threaded Intel® oneDAL</strong>（使用非多线程版 Intel® oneDAL）：链接使用该库的非多线程版本。</li>
+</ul>
+<p><strong>Use Intel® Integrated Performance Primitives Libraries</strong>（使用 Intel® 集成性能原语库）属性在下拉菜单中提供以下选项：</p>
+<ul>
+<li><strong>None</strong>（无）：禁用 Intel® IPP 的使用。</li>
+<li><strong>Use main libraries set</strong>（使用主库集）：链接使用主库集。</li>
+<li><strong>Use non-pic version of libraries</strong>（使用库的非 pic 版本）：链接使用不含位置无关代码（position-independent code）的库版本。</li>
+<li><strong>Use main libraries and cryptography library</strong>（使用主库和加密库）：链接使用主库或加密库。</li>
+</ul>
+<div class="page-marker">—— 第 31 页 ——</div>
+
+<p><strong>Use Intel® oneAPI Math Kernel Library</strong>（使用 Intel® oneAPI 数学核心函数库）属性在下拉菜单中提供以下选项：</p>
+<ul>
+<li><strong>None</strong>（无）：禁用 oneMKL 的使用。</li>
+<li><strong>Use threaded Intel® oneMKL library</strong>（使用多线程版 Intel® oneMKL 库）：链接使用该库的多线程版本。</li>
+<li><strong>Use non-threaded Intel® oneMKL library</strong>（使用非多线程版 Intel® oneMKL 库）：链接使用该库的非多线程版本。</li>
+<li><strong>Use Intel® oneMKL Cluster and sequential Intel® oneMKL libraries</strong>（使用 Intel® oneMKL 集群库和顺序 Intel® oneMKL 库）：链接使用 oneMKL Cluster Edition 库和顺序 oneMKL 库。</li>
+</ul>
+<blockquote>
+<p>注意：<strong>Use Intel® oneMKL Cluster and sequential Intel® oneMKL libraries</strong> 选项值仅适用于 Intel C Compiler 或 Intel C++ Compiler。</p>
+</blockquote>
+<p>属性页上的 <strong>Use Intel® oneAPI Threading Building Blocks</strong>（使用 Intel® oneAPI 线程构建块）属性可以启用该库并引入关联的头文件。</p>
+<p>有关更多信息，请参阅 oneDAL、Intel® IPP、oneMKL 和 oneTBB 文档。</p>
+<h4 id="product-and-performance-information">产品与性能信息（Product and Performance Information）<a class="headerlink" href="#product-and-performance-information" title="Permanent link">&para;</a></h4>
+<p>性能因使用情况、配置和其他因素而异。了解更多信息，请访问 www.Intel.com/PerformanceIndex。</p>
+<p>公告修订号 #20201201</p>
+<h2 id="microsoft-visual-studiouse-microsoft-visual-studio">使用 Microsoft Visual Studio（Use Microsoft Visual Studio）<a class="headerlink" href="#microsoft-visual-studiouse-microsoft-visual-studio" title="Permanent link">&para;</a></h2>
+<p>您可以在 Microsoft Visual Studio 集成开发环境（IDE）中使用 Intel® oneAPI DPC++/C++ Compiler 来开发 C++ 或 DPC++ 应用程序，包括静态库（.LIB）、动态链接库（.DLL）和主可执行文件（.EXE）应用程序。该环境使创建、调试和执行程序变得容易。您可以使用 IDE 或从命令行将源代码构建为多种类型的程序和库。</p>
+<p>IDE 提供以下主要优势：</p>
+<ul>
+<li>通过提供可视化开发环境，使应用程序开发更快速、更容易。</li>
+<li>提供与 Microsoft Visual Studio 本机调试器的集成。</li>
+<li>使其他 IDE 工具可用。</li>
+</ul>
+<h3 id="find-product-information">查找产品信息（Find Product Information）<a class="headerlink" href="#find-product-information" title="Permanent link">&para;</a></h3>
+<p>要访问 Intel® oneAPI DPC++ Compiler 的产品信息：</p>
+<div class="page-marker">—— 第 32 页 ——</div>
+
+<ol>
+<li>打开 <strong>Help &gt; About Microsoft Visual Studio</strong>（帮助 &gt; 关于 Microsoft Visual Studio）。</li>
+<li>在左侧窗格中，选择 <strong>Intel® oneAPI DPC++ Compiler - Package ID: [<em>package ID</em>]</strong>（Intel® oneAPI DPC++ Compiler - 包 ID：[<em>包 ID</em>]）。</li>
+<li>在底部窗格中，产品详细信息将显示：Intel® oneAPI DPC++ Compiler - toolkit version [<em>toolkit version</em>]（工具包版本 [<em>工具包版本</em>]）、extension version [<em>extension version</em>]（扩展版本 [<em>扩展版本</em>]）、Package ID: [<em>package ID</em>]（包 ID：[<em>包 ID</em>]）、Copyright © [<em>copyright year</em>] Intel Corporation. All rights reserved. Other names and brands may be claimed as the property of others.（版权 © [<em>版权年份</em>] Intel Corporation。保留所有权利。其他名称和品牌可能是他人财产。）</li>
+</ol>
+<p>要访问 Intel® C++ Compiler 的产品信息：</p>
+<ol>
+<li>打开 <strong>Help &gt; About Microsoft Visual Studio</strong>。</li>
+<li>在左侧窗格中，选择 <strong>Intel® C++ Compiler - Package ID: [<em>package ID</em>]</strong>。</li>
+<li>在底部窗格中，产品详细信息将显示：Intel® C++ Compiler - toolkit version [<em>toolkit version</em>]、extension version [<em>extension version</em>]、Package ID: [<em>package ID</em>]、Copyright © [<em>copyright year</em>] Intel Corporation. All rights reserved. Other names and brands may be claimed as the property of others.</li>
+</ol>
+<p>要访问 Intel Libraries for oneAPI 的产品信息：</p>
+<ol>
+<li>打开 <strong>Help &gt; About Microsoft Visual Studio</strong>。</li>
+<li>在左侧窗格中，选择 <strong>Intel Libraries for oneAPI - Package ID: [<em>package ID</em>]</strong>。</li>
+<li>在底部窗格中，产品详细信息将显示：Intel Libraries for oneAPI - toolkit version [<em>toolkit version</em>]、extension version [<em>extension version</em>]、Package ID: [<em>package ID</em>]、Copyright © [<em>copyright year</em>] Intel Corporation. All rights reserved. Other names and brands may be claimed as the property of others.</li>
+</ol>
+<h3 id="create-a-new-project">创建新项目（Create a New Project）<a class="headerlink" href="#create-a-new-project" title="Permanent link">&para;</a></h3>
+<p>以下步骤说明如何在 Microsoft Visual Studio* 中调用编译器。具体步骤可能因所使用的 Microsoft Visual Studio 版本而异。</p>
+<p>对于 C/C++ 项目：</p>
+<ol>
+<li>选择 <strong>File &gt; New &gt; Project</strong>（文件 &gt; 新建 &gt; 项目）。</li>
+<li>在左侧窗格中，展开 <strong>Visual C++</strong> 并选择 <strong>Windows Desktop</strong>（Windows 桌面）。</li>
+<li>在右侧窗格中，选择 <strong>Windows Console Application</strong>（Windows 控制台应用程序）。</li>
+<li>在 <strong>Name</strong>（名称）字段中接受或指定项目名称。在本示例中，使用 <code>hello32</code> 作为项目名称。</li>
+<li>接受或指定项目目录的 <strong>Location</strong>（位置）。单击 <strong>OK</strong>（确定）。</li>
+</ol>
+<p>对于 DPC++ 项目：</p>
+<ol>
+<li>选择 <strong>File &gt; New &gt; Project</strong>。</li>
+<li>在左侧窗格中，展开 <strong>DPC++</strong> 并选择 <strong>Console Application</strong>（控制台应用程序）。</li>
+<li>在右侧窗格中，选择 <strong>DPC++ Console Application</strong>（DPC++ 控制台应用程序）。</li>
+<li>在 <strong>Name</strong> 字段中接受或指定项目名称。在本示例中，使用 <code>hello_dpcpp</code> 作为项目名称。</li>
+<li>接受或指定项目目录的 <strong>Location</strong>。单击 <strong>OK</strong>。</li>
+</ol>
+<h3 id="intel-oneapi-dpcc-compileruse-the-intel-oneapi-dpcc-compiler">使用 Intel® oneAPI DPC++/C++ Compiler（Use the Intel® oneAPI DPC++/C++ Compiler）<a class="headerlink" href="#intel-oneapi-dpcc-compileruse-the-intel-oneapi-dpcc-compiler" title="Permanent link">&para;</a></h3>
+<p>要配合 Microsoft Visual C++ (MSVC) 使用编译器：</p>
+<ol>
+<li>创建一个 MSVC 项目，或打开一个现有项目。</li>
+<li>在 Solution Explorer（解决方案资源管理器）中，选择要使用 Intel® oneAPI DPC++/C++ Compiler 构建的项目。</li>
+<li>打开 <strong>Project &gt; Properties</strong>（项目 &gt; 属性）。</li>
+<li>在左侧窗格中，展开 <strong>Configuration Properties</strong>（配置属性）类别并选择 <strong>General</strong>（常规）属性页。</li>
+<li>在右侧窗格中，将 <strong>Platform Toolset</strong>（平台工具集）更改为 <code>&lt;compiler selection&gt;</code>（编译器选择）。或者，您也可以通过选择 <strong>Project &gt; Intel Compiler &gt; Use Intel oneAPI DPC++/C++ Compiler</strong>（项目 &gt; Intel 编译器 &gt; 使用 Intel oneAPI DPC++/C++ Compiler）来更改工具集。这会为所有受支持的平台和配置将您指定的编译器版本设置为工具集。</li>
+</ol>
+<div class="page-marker">—— 第 33 页 ——</div>
+
+<blockquote>
+<p>注意：选择 <strong>Intel(R) oneAPI DPC++ Compiler</strong> 以调用 <code>icx-cl -fsycl</code>。选择 <strong>Intel C++ Compiler <major version></strong>（Intel C++ Compiler &lt;主版本号&gt;，例如 2021）以调用 <code>icx</code>，或选择 <strong>Intel C++ Compiler <major.minor></strong>（Intel C++ Compiler &lt;主版本号.次版本号&gt;，例如 19.2）以调用 <code>icl</code>。</p>
+</blockquote>
+<ol>
+<li>要添加选项，请转到 <strong>Project &gt; Properties &gt; C/C++ &gt; Command Line</strong>（项目 &gt; 属性 &gt; C/C++ &gt; 命令行），并在 <strong>Additional Options</strong>（附加选项）字段中添加新选项。或者，您也可以从 Intel 专有属性中选择选项。有关选项的完整列表，请参阅本文档中的 Compiler Options（编译器选项）部分。</li>
+<li>重新构建：对单个项目使用 <strong>Build &gt; Project only &gt; Rebuild</strong>（生成 &gt; 仅项目 &gt; 重新生成），或对解决方案使用 <strong>Build &gt; Rebuild Solution</strong>（生成 &gt; 重新生成解决方案）。</li>
+</ol>
+<h3 id="msvc-switch-back-to-the-msvc-compiler">切换回 MSVC 编译器（Switch Back to the MSVC Compiler）<a class="headerlink" href="#msvc-switch-back-to-the-msvc-compiler" title="Permanent link">&para;</a></h3>
+<p>如果您的项目正在使用 Intel® oneAPI DPC++/C++ Compiler，您可以切换回 MSVC：</p>
+<ol>
+<li>选择您的项目。</li>
+<li>右键单击，然后从上下文菜单中选择 <strong>Intel Compiler &gt; Use Visual C++</strong>（Intel 编译器 &gt; 使用 Visual C++）。</li>
+</ol>
+<h3 id="msvc-intel-oneapi-dpc-compiler-enable-an-intel-oneapi-dpc-compiler-runtime-environment-when-using-the-msvc-compiler">在使用 MSVC 编译器时启用 Intel® oneAPI DPC++ Compiler 运行时环境（Enable an Intel® oneAPI DPC++ Compiler Runtime Environment when using the MSVC Compiler）<a class="headerlink" href="#msvc-intel-oneapi-dpc-compiler-enable-an-intel-oneapi-dpc-compiler-runtime-environment-when-using-the-msvc-compiler" title="Permanent link">&para;</a></h3>
+<p>有两种方法可以为 MSVC 项目启用 Intel® oneAPI DPC++ Compiler 运行时环境。</p>
+<p><strong>为当前配置启用（Enable for a Current Configuration）</strong></p>
+<ol>
+<li>选择您的项目，然后选择 <strong>Project &gt; Properties</strong>。</li>
+<li>在左侧窗格中，选择 <strong>Configuration Properties &gt; Debugging</strong>（配置属性 &gt; 调试）。</li>
+<li>在右侧窗格中，将 <strong>Enable Intel® oneAPI DPC++ Compiler Runtime Environment</strong>（启用 Intel® oneAPI DPC++ Compiler 运行时环境）设置为 <strong>Yes</strong>（是）。</li>
+</ol>
+<p><strong>为所有配置启用（Enable for All Configurations）</strong></p>
+<ol>
+<li>选择您的项目。</li>
+<li>有两种启用运行时环境的方法：</li>
+<li>从主菜单中选择 <strong>Project &gt; Enable Intel® oneAPI DPC++ Compiler Runtime Environment</strong>（项目 &gt; 启用 Intel® oneAPI DPC++ Compiler 运行时环境）。</li>
+<li>右键单击并选择 <strong>Enable DPC++ Runtime Environment</strong>（启用 DPC++ 运行时环境）。</li>
+</ol>
+<h3 id="intel-oneapi-dpcc-compiler-verify-use-of-the-intel-oneapi-dpcc-compiler">验证 Intel® oneAPI DPC++/C++ Compiler 的使用（Verify Use of the Intel® oneAPI DPC++/C++ Compiler）<a class="headerlink" href="#intel-oneapi-dpcc-compiler-verify-use-of-the-intel-oneapi-dpcc-compiler" title="Permanent link">&para;</a></h3>
+<p>要验证 Intel® oneAPI DPC++/C++ Compiler 的使用：</p>
+<ol>
+<li>转到 <strong>Project &gt; Properties &gt; C/C++ &gt; General</strong>。</li>
+<li>将 <strong>Suppress Startup Banner</strong>（禁止显示启动横幅）设置为 <strong>No</strong>（否）。单击 <strong>OK</strong>。</li>
+<li>重新构建您的应用程序。</li>
+<li>查看 <strong>Output</strong>（输出）窗口。</li>
+</ol>
+<p>使用 Intel® oneAPI DPC++/C++ Compiler 时，您应该会看到类似以下内容的消息：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>Intel(R) oneAPI DPC++/C++ Compiler for applications running on XXXX, Version XX.X.X
+</code></pre></div>
+<h3 id="msvc-unsupported-msvc-project-types">不支持的 MSVC 项目类型（Unsupported MSVC Project Types）<a class="headerlink" href="#msvc-unsupported-msvc-project-types" title="Permanent link">&para;</a></h3>
+<p>以下项目类型不受支持：</p>
+<ul>
+<li>Class Library（类库）</li>
+<li>CLR Console Application（CLR 控制台应用程序）</li>
+<li>CLR Empty Project（CLR 空项目）</li>
+<li>Windows Forms Application（Windows 窗体应用程序）</li>
+<li>Windows Forms Control Library（Windows 窗体控件库）</li>
+</ul>
+<div class="page-marker">—— 第 34 页 ——</div>
+
+<h3 id="tips-for-use">使用提示（Tips for Use）<a class="headerlink" href="#tips-for-use" title="Permanent link">&para;</a></h3>
+<ul>
+<li>为使用 Intel® oneAPI DPC++/C++ Compiler 构建创建单独的配置：</li>
+<li>创建项目并将其指定为 Intel 项目后，创建一个新配置（例如，基于 Release 配置的 <code>rel_intelc</code>，或基于 Debug 配置的 <code>debug_intelc</code>）。</li>
+<li>仅通过项目属性页将 Intel® oneAPI DPC++/C++ Compiler 提供的任何特殊优化选项添加到这个新配置（例如 <code>rel_intelc</code> 或 <code>debug_intelc</code>）中。</li>
+<li>使用 Intel® oneAPI DPC++/C++ Compiler 构建。</li>
+</ul>
+<h3 id="select-the-compiler-version">选择编译器版本（Select the Compiler Version）<a class="headerlink" href="#select-the-compiler-version" title="Permanent link">&para;</a></h3>
+<p>如果安装了多个版本的 Intel® oneAPI DPC++/C++ Compiler，您可以从 Compiler Selection（编译器选择）对话框中选择所需的版本：</p>
+<ol>
+<li>选择一个项目，然后转到 <strong>Tools &gt; Options &gt; Intel Compilers and Libraries &gt; <compiler> &gt; Compilers</strong>（工具 &gt; 选项 &gt; Intel 编译器和库 &gt; <compiler> &gt; 编译器）。<code>&lt;compiler&gt;</code> 的值为 C++ 或 DPC++。</li>
+<li>使用 <strong>Selected Compiler</strong>（选定的编译器）下拉菜单选择相应版本的编译器。</li>
+<li>单击 <strong>OK</strong>。</li>
+</ol>
+<h4 id="_1">另请参阅<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h4>
+<ul>
+<li>使用 Intel® C++ 对话框（Use Intel® C++ dialog box）</li>
+</ul>
+<h3 id="specify-a-base-platform-toolset">指定基础平台工具集（Specify a Base Platform Toolset）<a class="headerlink" href="#specify-a-base-platform-toolset" title="Permanent link">&para;</a></h3>
+<p>默认情况下，当您的项目使用 Intel® oneAPI DPC++/C++ Compiler 时，Base Platform Toolset（基础平台工具集）属性设置为将该编译器与构建环境一起使用。此环境包括与您所使用的 Microsoft Visual Studio* 版本对应的工具集的路径、库、包含文件等。</p>
+<p>您可以将常规项目级属性 Base Platform Toolset 设置为使用某个已安装的非 Intel 平台工具集作为基础。</p>
+<p>例如，如果您使用的是 Microsoft Visual Studio 2019，并且在 Platform Toolset 属性中选择了 Intel® oneAPI DPC++/C++ Compiler，则 Base Platform Toolset 使用 Microsoft Visual Studio 2019 环境（v142）。如果您想将 Microsoft Visual Studio 的其他环境与 Intel® oneAPI DPC++/C++ Compiler 一起使用，请将 Base Platform Toolset 属性设置为：</p>
+<ul>
+<li><code>v143</code>，对应 Microsoft Visual Studio 2022</li>
+<li><code>v142</code>，对应 Microsoft Visual Studio 2019</li>
+</ul>
+<p>此属性显示所有已安装的工具集，不包括 Intel 工具集。</p>
+<p>有两种设置 Base Platform Toolset 的方法：</p>
+<p><strong>使用属性页：</strong></p>
+<ol>
+<li>选择项目并打开 <strong>Project &gt; Properties</strong>。</li>
+<li>在左侧窗格中，选择 <strong>Configuration Properties &gt; General</strong>。</li>
+<li>在右侧窗格中，找到 <strong>Intel Specific &gt; Base Platform Toolset</strong>（Intel 特定 &gt; 基础平台工具集）。</li>
+<li>从弹出菜单中选择一个值。</li>
+</ol>
+<p><strong>使用带 <code>/p:PlatformToolset</code> 和 <code>/p:BasePlatformToolset</code> 选项的 msbuild.exe 命令行工具：</strong></p>
+<ul>
+<li><code>/p:PlatformToolset</code>：当 Platform Toolset 属性已设置为使用 Intel® oneAPI DPC++/C++ Compiler 时，要使用 Microsoft Visual Studio 2019 环境构建项目，请使用以下命令：</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a>Msbuild.exe myproject.vcxproj /p:BasePlatformToolset=v142
+</code></pre></div>
+<div class="page-marker">—— 第 35 页 ——</div>
+
+<ul>
+<li><code>/p:BasePlatformToolset</code>：要将 Platform Toolset 属性设置为使用 Intel® oneAPI DPC++/C++ Compiler 并使用 Microsoft Visual Studio 2019 环境构建项目，请使用以下命令：</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a>Msbuild.exe myproject.vcxproj /p:PlatformToolset=<span class="s2">&quot;Intel C++ Compiler 2021&quot;</span> /p:BasePlatformToolset=v142
+</code></pre></div>
+<p>有关 <code>/p:BasePlatformToolset</code> 属性的可能值，请参阅上文所述的属性。</p>
+<p>下次使用 Intel® oneAPI DPC++/C++ Compiler 构建项目时，将使用您选择的选项来指定构建环境。</p>
+<h3 id="use-property-pages">使用属性页（Use Property Pages）<a class="headerlink" href="#use-property-pages" title="Permanent link">&para;</a></h3>
+<p>Intel® oneAPI DPC++/C++ Compiler 支持使用属性页（Property Pages）来管理 Intel 专有和常规编译器选项。</p>
+<p>要在 Microsoft Visual Studio* 中设置编译器选项：</p>
+<ol>
+<li>在 Solution Explorer 视图中右键单击项目或源文件。</li>
+<li>从弹出菜单中选择 <strong>Properties</strong>（属性）。</li>
+<li>在 Property Pages（属性页）对话框中，展开 <strong>C/C++</strong>（针对 C++）或 <strong>DPC++</strong>（针对 DPC++）部分以查看编译器选项的类别。</li>
+<li>单击 <strong>OK</strong> 以完成选择。</li>
+</ol>
+<p>您选择的选项将在下次构建项目时用于编译。</p>
+<h3 id="microsoft-visual-studio-intel-use-intel-libraries-with-microsoft-visual-studio">在 Microsoft Visual Studio<em> 中使用 Intel® 库（Use Intel® Libraries with Microsoft Visual Studio</em>）<a class="headerlink" href="#microsoft-visual-studio-intel-use-intel-libraries-with-microsoft-visual-studio" title="Permanent link">&para;</a></h3>
+<p>您可以在编译器中使用以下 Intel® 库，这些库可能作为产品的一部分包含在内：</p>
+<ul>
+<li>Intel® oneAPI Data Analytics Library (oneDAL)</li>
+<li>Intel® Integrated Performance Primitives (Intel® IPP)</li>
+<li>Intel® oneAPI Threading Building Blocks (oneTBB)</li>
+<li>Intel® oneAPI Math Kernel Library (oneMKL)</li>
+</ul>
+<p>使用属性页来指定要与所选项目配置一起使用的 Intel 库。该功能支持 Intel® C++、Intel® oneAPI DPC++ 和 Microsoft Visual C++* 项目类型。</p>
+<p>要指定 Intel 库，请选择 <strong>Project &gt; Properties</strong>。在 Configuration Properties 中，选择 <strong>Intel Libraries for oneAPI</strong>，然后执行以下操作：</p>
+<ol>
+<li>要使用 oneDAL，请按如下方式更改 <strong>Use oneDAL</strong>（使用 oneDAL）设置：</li>
+<li><strong>No</strong>（否）：禁用 oneDAL 的使用。</li>
+<li><strong>Default Linking Method</strong>（默认链接方式）：使用并行动态 oneDAL 库。</li>
+<li><strong>Multi-threaded Static Library</strong>（多线程静态库）：使用并行静态 oneDAL 库。</li>
+<li><strong>Single-threaded Static Library</strong>（单线程静态库）：使用顺序静态 oneDAL 库。</li>
+<li><strong>Multi-threaded DLL</strong>（多线程 DLL）：使用并行动态 oneDAL 库。</li>
+<li><strong>Single-threaded DLL</strong>（单线程 DLL）：使用顺序动态 oneDAL 库。</li>
+<li>要使用 Intel® Integrated Performance Primitives，请按如下方式更改 <strong>Use Intel® IPP</strong>（使用 Intel® IPP）设置：</li>
+<li><strong>No</strong>：禁用 Intel® IPP 库的使用。</li>
+<li><strong>Default Linking Method</strong>：使用动态 Intel® IPP 库。</li>
+<li><strong>Static Library</strong>（静态库）：使用静态 Intel® IPP 库。</li>
+<li><strong>Dynamic Library</strong>（动态库）：使用动态 Intel® IPP 库。</li>
+<li>要在项目中使用 oneTBB，请按如下方式更改 <strong>Use oneTBB</strong>（使用 oneTBB）设置：</li>
+<li><strong>No</strong>：禁用 oneTBB 库的使用。</li>
+<li><strong>Use oneTBB</strong>：设置为 <strong>Yes</strong> 以在应用程序中使用 oneTBB。</li>
+<li><strong>Instrument for use with Analysis Tools</strong>（为使用分析工具而插桩）：设置为 <strong>Yes</strong> 以分析您的发布模式应用程序（调试模式非必需）。</li>
+</ol>
+<div class="page-marker">—— 第 36 页 ——</div>
+
+<ol>
+<li>要在项目中使用 oneMKL，请按如下方式更改 <strong>Use oneMKL</strong>（使用 oneMKL）属性设置：</li>
+<li><strong>No</strong>：禁用 oneMKL 库的使用。</li>
+<li><strong>Parallel</strong>（并行）：使用并行 oneMKL 库。</li>
+<li><strong>Sequential</strong>（顺序）：使用顺序 oneMKL 库。</li>
+<li><strong>Cluster</strong>（集群）：使用集群库。</li>
+</ol>
+<p>Intel® oneAPI DPC++ 项目的目标平台设置为 x64，因此会出现最后一个选择：<strong>Use interface</strong>（使用接口）。如果选中，相应的 <code>ilp</code> oneMKL 库会被添加到链接器命令行。此外，<code>MKL_ILP64</code> 预处理器定义会被添加到编译器命令行。如果未做出此选择，则使用 <code>lp</code> oneMKL 库。</p>
+<p><strong>Intel Libraries for oneAPI</strong> 类别中还有用于 Microsoft Visual C++<em> Platform Toolset 的附加设置，可在 </em><em>Tools &gt; Options</em>*（工具 &gt; 选项）中找到。</p>
+<h3 id="intel-libraries-for-oneapichange-the-selected-intel-libraries-for-oneapi">更改所选 Intel Libraries for oneAPI（Change the Selected Intel Libraries for oneAPI）<a class="headerlink" href="#intel-libraries-for-oneapichange-the-selected-intel-libraries-for-oneapi" title="Permanent link">&para;</a></h3>
+<p>如果您安装了多个版本的 Intel Libraries for oneAPI，您可以指定要与 Microsoft Visual C++* 编译器一起使用的版本。操作步骤如下：</p>
+<ol>
+<li>选择 <strong>Tools &gt; Options</strong>。</li>
+<li>在左侧窗格中，选择 <strong>Intel Compilers and Libraries &gt; Intel Libraries for oneAPI</strong>。</li>
+<li>从右侧窗格的下拉框中选择所需的库版本。</li>
+</ol>
+<p>有关更多信息，请参阅 Intel® oneAPI Data Analytics Library (oneDAL)、Intel® Integrated Performance Primitives (Intel® IPP)、Intel® oneAPI Threading Building Blocks (oneTBB) 和 Intel® oneAPI Math Kernel Library (oneMKL) 文档。</p>
+<h4 id="_2">产品与性能信息<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h4>
+<p>性能因使用情况、配置和其他因素而异。了解更多信息，请访问 www.Intel.com/PerformanceIndex。</p>
+<p>公告修订号 #20201201</p>
+<h3 id="mpi-include-mpi-support">包含 MPI 支持（Include MPI Support）<a class="headerlink" href="#mpi-include-mpi-support" title="Permanent link">&para;</a></h3>
+<p>要指定所需的 message-passing interface（MPI，消息传递接口）支持类型：</p>
+<ol>
+<li>打开项目的属性页，并选择 <strong>Configuration Properties &gt; Intel Libraries for oneAPI</strong>。</li>
+<li>将 <strong>Use oneMKL</strong> 属性设置为 <strong>Cluster</strong>。</li>
+<li>将 <strong>Use MPI Library</strong>（使用 MPI 库）属性设置为以下值之一：</li>
+<li><strong>Intel® MPI Library</strong></li>
+<li><strong>MS-MPI</strong></li>
+<li>构建项目。</li>
+</ol>
+<p>下次使用 Intel® oneAPI DPC++/C++ Compiler 或 Microsoft Visual C++ 编译器构建项目时，它将包含您所指定版本 MPI 的支持。</p>
+<h3 id="microsoft-visual-studio-use-code-coverage-in-microsoft-visual-studio">在 Microsoft Visual Studio<em> 中使用代码覆盖率（Use Code Coverage in Microsoft Visual Studio</em>）<a class="headerlink" href="#microsoft-visual-studio-use-code-coverage-in-microsoft-visual-studio" title="Permanent link">&para;</a></h3>
+<p>代码覆盖率（code coverage）工具能够确定在对应用程序施加特定工作负载时执行了多少应用程序代码。该工具分析编译器生成的静态配置文件信息，以及通过在工作负载上运行插桩形式的应用程序二进制文件而生成的动态配置文件信息。该工具可以生成 HTML 格式的报告，并以文本和 XML 格式的文件导出数据。报告可以进一步自定义，以显示颜色编码、带注释的源代码清单，区分已使用和未使用的代码。</p>
+<p>要启动代码覆盖率：</p>
+<div class="page-marker">—— 第 37 页 ——</div>
+
+<ol>
+<li>选择 <strong>Tools &gt; Intel Compiler &gt; Code Coverage...</strong>（工具 &gt; Intel 编译器 &gt; 代码覆盖率...）。</li>
+<li>指定各个阶段的设置。</li>
+<li>单击 <strong>Run</strong>（运行）。</li>
+</ol>
+<p>Output 窗口会显示覆盖率结果以及来自代码覆盖率的总体信息摘要。</p>
+<h3 id="microsoft-visual-studio-use-profile-guided-optimization-in-microsoft-visual-studio">在 Microsoft Visual Studio<em> 中使用配置文件引导优化（Use Profile Guided Optimization in Microsoft Visual Studio</em>）<a class="headerlink" href="#microsoft-visual-studio-use-profile-guided-optimization-in-microsoft-visual-studio" title="Permanent link">&para;</a></h3>
+<p>配置文件引导优化（Profile Guided Optimization，PGO）通过重新组织代码布局来减少指令缓存问题、缩小代码大小并减少分支预测错误，从而提高应用程序性能。PGO 向编译器提供应用程序中最常执行区域的信息。通过了解这些区域，编译器能够更有选择性和针对性地优化应用程序。</p>
+<p>要启动 PGO：</p>
+<ol>
+<li>选择 <strong>Tools &gt; Intel Compiler &gt; Instrumented Profile Guided Optimization...</strong>（工具 &gt; Intel 编译器 &gt; 插桩配置文件引导优化...）。</li>
+<li>指定各个阶段的设置。</li>
+<li>单击 <strong>Run</strong>。</li>
+</ol>
+<p>Output 窗口会显示优化结果，并带有组合日志的链接。</p>
+<h3 id="microsoft-visual-studio-optimization-reports-in-microsoft-visual-studio">Microsoft Visual Studio<em> 中的优化报告（Optimization Reports in Microsoft Visual Studio</em>）<a class="headerlink" href="#microsoft-visual-studio-optimization-reports-in-microsoft-visual-studio" title="Permanent link">&para;</a></h3>
+<h4 id="microsoft-visual-studio-enable-in-microsoft-visual-studio">在 Microsoft Visual Studio<em> 中启用（Enable in Microsoft Visual Studio</em>）<a class="headerlink" href="#microsoft-visual-studio-enable-in-microsoft-visual-studio" title="Permanent link">&para;</a></h4>
+<p>优化报告（optimization reports）可以帮助您解决向量化和优化问题。</p>
+<p>当您构建解决方案或项目时，编译器会生成优化诊断信息。您可以在以下窗口中查看优化报告：</p>
+<ul>
+<li>Compiler Optimization Report（编译器优化报告）窗口，可按循环分组或按平面格式显示。</li>
+<li>Compiler Inline Report（编译器内联报告）窗口。</li>
+<li>集成在源编辑器中的优化批注（optimization annotations）。</li>
+</ul>
+<p>要启用优化报告：</p>
+<ol>
+<li>在项目的属性页中，选择 <strong>Configuration Properties &gt; C/C++ &gt; Diagnostics [Intel C++]</strong>（配置属性 &gt; C/C++ &gt; 诊断 [Intel C++]）。</li>
+<li>为以下任一选项设置非默认值：</li>
+<li><strong>Optimization Diagnostics Level</strong>（优化诊断级别）</li>
+<li><strong>Optimization Diagnostics Phase</strong>（优化诊断阶段）</li>
+<li><strong>Optimization Diagnostics Routine</strong>（优化诊断例程）</li>
+<li>构建项目以生成优化报告。</li>
+</ol>
+<p>当编译器生成优化诊断信息时，Compiler Optimization Report 和 Compiler Inline Report 窗口会打开。优化报告批注会出现在源编辑器中。</p>
+<blockquote>
+<p>注意：您可以通过 Optimization Reports（优化报告）对话框指定优化报告的显示方式。通过选择 <strong>Tools &gt; Options &gt; Intel Compilers and Libraries &gt; Optimization Reports</strong> 访问此对话框。</p>
+</blockquote>
+<h4 id="view-reports">查看报告（View Reports）<a class="headerlink" href="#view-reports" title="Permanent link">&para;</a></h4>
+<p>当编译器生成优化诊断信息时，Compiler Optimization Report 和 Compiler Inline Report 窗口会打开，优化报告批注会出现在编辑器中。</p>
+<p>Compiler Optimization Report 窗口显示优化报告以下阶段的诊断信息：</p>
+<div class="page-marker">—— 第 38 页 ——</div>
+
+<ul>
+<li>PGO</li>
+<li>LNO</li>
+<li>PAR</li>
+<li>VEC</li>
+<li>Offload（仅限 Linux*）</li>
+<li>OpenMP*</li>
+<li>CG</li>
+</ul>
+<p>Compiler Optimization Report 窗口中的信息按循环分组或按平面格式显示。要切换显示格式，请单击窗口工具栏上的齿轮按钮，并取消勾选 <strong>Group by loops</strong>（按循环分组）。</p>
+<p>除了通过单击列标题排序和调整列宽外，您还可以使用下表中描述的窗口功能：</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>双击诊断信息。</td>
+<td>跳转到编辑器中的相应位置。</td>
+</tr>
+<tr>
+<td>单击 <strong>Inlined into</strong>（内联到）列中的链接。</td>
+<td>跳转到循环被内联的函数调用点。</td>
+</tr>
+<tr>
+<td>在 Group by loops（按循环分组）视图中展开或折叠诊断信息。</td>
+<td>查看诊断信息的详细信息。</td>
+</tr>
+<tr>
+<td>单击列标题。</td>
+<td>按该列对信息进行排序。</td>
+</tr>
+<tr>
+<td>单击筛选按钮。</td>
+<td>选择范围，以筛选窗口中显示的诊断信息。Compiler Optimization Report 窗口的标题栏会显示所应用的筛选器。优化阶段筛选按钮上的标签会显示当前范围内每个阶段的诊断信息数量。</td>
+</tr>
+<tr>
+<td>单击与某个优化报告阶段对应的 Compiler Optimization Report 窗口工具栏按钮。</td>
+<td>打开或关闭某个优化阶段的诊断信息筛选。优化阶段筛选按钮上的标签会显示每个阶段的诊断信息总数。默认情况下所有阶段均为打开状态。</td>
+</tr>
+<tr>
+<td>在 Compiler Optimization Report 窗口工具栏的搜索框中输入文本。</td>
+<td>使用文本模式筛选诊断信息。停止输入时即进行筛选。按 Enter 键可将此模式保存在搜索历史中。要禁用筛选，请清空搜索框。要使用搜索历史中的模式，请单击搜索框旁边的向下箭头。</td>
+</tr>
+</tbody>
+</table>
+<h4 id="optimization-notes">优化注释（Optimization Notes）<a class="headerlink" href="#optimization-notes" title="Permanent link">&para;</a></h4>
+<p>编辑器中的 Viewing Optimization Notes（查看优化注释）窗口为编译器生成的诊断信息提供上下文：</p>
+<ul>
+<li>In Caller Site（在调用方位置）</li>
+<li>In Callee Site（在被调用方位置）</li>
+<li>In Caller and Callee Site（在调用方和被调用方位置）</li>
+</ul>
+<p>您可以按下表所述使用优化注释：</p>
+<div class="page-marker">—— 第 39 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>右键单击优化注释。</td>
+<td>展开或折叠当前优化注释，或全部展开或折叠。打开 Optimization Reports（优化报告）对话框以调整优化报告查看设置。您可以在以下位置之一查看优化注释：Caller Site（调用方位置）、Callee Site（被调用方位置）、Caller Site and Callee Site（调用方位置和被调用方位置）。</td>
+</tr>
+<tr>
+<td>双击优化注释标题。</td>
+<td>展开或折叠当前优化注释。</td>
+</tr>
+<tr>
+<td>双击诊断详细信息。</td>
+<td>跳转到编辑器中的相应位置。</td>
+</tr>
+<tr>
+<td>单击优化注释中的超链接。</td>
+<td>显示指定函数被内联的位置。</td>
+</tr>
+<tr>
+<td>单击帮助 (?) 图标。</td>
+<td>获取所选诊断信息的详细帮助。默认浏览器将打开，如果您已连接到互联网，则会显示此诊断信息的帮助主题。</td>
+</tr>
+<tr>
+<td>将鼠标悬停在折叠的优化注释上。</td>
+<td>查看有关该优化注释的详细工具提示。</td>
+</tr>
+</tbody>
+</table>
+<h4 id="interprocedural-optimizationipo">过程间优化（Interprocedural Optimization，IPO）<a class="headerlink" href="#interprocedural-optimizationipo" title="Permanent link">&para;</a></h4>
+<p>Compiler Inline Report 窗口显示优化报告中 IPO 阶段的诊断信息。此窗口以树形结构显示信息。树中的每个条目在右侧窗格的 <strong>Properties</strong>（属性）选项卡和 <strong>Inlining options</strong>（内联选项）选项卡下都有对应的信息。</p>
+<p>您可以按下表所述使用此窗口：</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>双击树中的诊断信息，或单击 <strong>Properties</strong> 选项卡下的源位置链接。</td>
+<td>跳转到编辑器中的相应位置。</td>
+</tr>
+<tr>
+<td>单击 <strong>Just My Code</strong>（仅我的代码）。</td>
+<td>仅显示来自您代码的函数，筛选掉不属于当前解决方案文件树的所有文件记录。</td>
+</tr>
+<tr>
+<td>在编辑器中右键单击函数体，然后选择 <strong>Intel Compiler &gt; Show Inline report for <function name></strong>（Intel 编译器 &gt; 显示函数名的内联报告）。</td>
+<td>查看指定函数的详细信息。</td>
+</tr>
+<tr>
+<td>在编辑器中右键单击函数体，然后选择 <strong>Intel Compiler &gt; Show where <function name> in inlined</strong>（Intel 编译器 &gt; 显示函数名在何处被内联）。</td>
+<td>显示指定函数被内联的位置。</td>
+</tr>
+<tr>
+<td>在 Compiler Inline Report 窗口工具栏的搜索框中输入文本。</td>
+<td>使用文本模式筛选诊断信息。停止输入时即进行筛选。按 Enter 键可将此模式保存在搜索历史中。要禁用筛选，请清空搜索框。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 40 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>要使用搜索历史中的模式，请单击搜索框旁边的向下箭头。</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h4 id="_3">另请参阅<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h4>
+<ul>
+<li>过程间优化（Interprocedural Optimization）</li>
+<li><code>qopt-report-phase</code>、<code>Qopt-report-phase</code></li>
+</ul>
+<h2 id="dialog-box-help">对话框帮助（Dialog Box Help）<a class="headerlink" href="#dialog-box-help" title="Permanent link">&para;</a></h2>
+<p>本节提供有关对话框访问的信息，以及编译器、库和转换器对话框的信息。</p>
+<h3 id="intel-oneapi-dpcc-compileruse-intel-oneapi-dpcc-compiler">使用 Intel® oneAPI DPC++/C++ Compiler（Use Intel® oneAPI DPC++/C++ Compiler）对话框<a class="headerlink" href="#intel-oneapi-dpcc-compileruse-intel-oneapi-dpcc-compiler" title="Permanent link">&para;</a></h3>
+<p>要访问「使用 Intel® oneAPI DPC++/C++ Compiler（Use Intel® oneAPI DPC++/C++ Compiler）」对话框：</p>
+<ol>
+<li>在 Solution Explorer 中选择一个或多个文件。</li>
+<li>右键单击并选择 <strong>Intel Compiler &gt; Use Intel oneAPI DPC++/C++ Compiler for selected file(s)...</strong>（Intel 编译器 &gt; 对所选文件使用 Intel oneAPI DPC++/C++ Compiler...）。</li>
+</ol>
+<p>使用此对话框可将一个或多个所选文件的编译器更改为 Intel® oneAPI DPC++/C++ Compiler。</p>
+<p><strong>Select the configuration(s) to update</strong>（选择要更新的配置）：</p>
+<ol>
+<li>选择所需的配置。</li>
+<li>在 <strong>Active configuration</strong>（活动配置）或 <strong>All configurations</strong>（所有配置）中选择。</li>
+</ol>
+<p>如果选择 All configurations，则当前所选文件的编译器将在所有配置中更改。</p>
+<p><strong>Select the Platform Toolset</strong>（选择平台工具集）：</p>
+<ol>
+<li>选择所需的工具集。</li>
+</ol>
+<p>仅当您安装了多个平台工具集时才适用。</p>
+<h3 id="hardware-profile-guided-optimization">硬件配置文件引导优化（Hardware Profile-Guided Optimization）对话框<a class="headerlink" href="#hardware-profile-guided-optimization" title="Permanent link">&para;</a></h3>
+<p>本主题包含以下对话框的信息：</p>
+<ul>
+<li>硬件配置文件引导优化（Hardware Profile-Guided Optimization，HWPGO）对话框</li>
+<li>应用程序调用（Application Invocations）对话框</li>
+<li>编辑命令（Edit Command）对话框</li>
+<li>命令（Command）对话框</li>
+</ul>
+<h4 id="hwpgo">硬件配置文件引导优化（HWPGO）对话框<a class="headerlink" href="#hwpgo" title="Permanent link">&para;</a></h4>
+<p>要访问 Hardware Profile-Guided Optimization 对话框，请选择 <strong>Tools &gt; Intel Compiler &gt; Hardware Profile-Guided Optimization</strong>（工具 &gt; Intel 编译器 &gt; 硬件配置文件引导优化）。</p>
+<p>使用 Hardware Profile-Guided Optimization 对话框设置 HWPGO 的选项。</p>
+<p><strong>Phase 1 - Generate Application</strong>（阶段 1 - 生成应用程序）：此阶段使用 <code>/fprofile-sample-generate</code> 选项编译项目，使编译器和链接器能够为 HWPGO 生成信息并调整优化。您可以选择出现在 <strong>Compiler Options</strong>（编译器选项）中的命令行编译器选项，其值可以是以下之一：</p>
+<ul>
+<li><code>/fprofile-sample-generate</code></li>
+<li><code>/fprofile-sample-generate=keep-all-opt</code></li>
+</ul>
+<div class="page-marker">—— 第 41 页 ——</div>
+
+<ul>
+<li><code>/fprofile-sample-generate=med-fidelity</code></li>
+<li><code>/fprofile-sample-generate=max-fidelity</code></li>
+</ul>
+<blockquote>
+<p>注意：默认编译器选项 <code>/fprofile-sample-generate</code> 不会影响 HWPGO 的任何优化。它等同于 <code>/fprofile-sample-generate=keep-all-opt</code>。</p>
+<p>有关此编译器选项的详细信息，请参阅 <code>fprofile-sample-generate</code>。</p>
+</blockquote>
+<p><strong>Phase 2 - Hardware Profiling</strong>（阶段 2 - 硬件性能分析）：此阶段在 Application Invocations（应用程序调用）对话框中运行应用程序，以创建基于性能监控单元（Performance Monitoring Unit，PMU）的配置文件以及几个 LLVM 配置文件数据文件。基于 PMU 的配置文件由 Intel® VTune™ Profiler 提供的 SEP 工具创建。LLVM 配置文件数据文件由 <code>llvm-profgen</code> 工具创建。</p>
+<p>您可以在 <strong>Profile types</strong>（配置文件类型）中选择配置文件类型。有关更多信息，请参阅 Hardware Profile-Guided Optimization。类型包括：</p>
+<ul>
+<li><strong>Execution Frequency</strong>（执行频率）：为 HWPGO 启用执行频率反馈。</li>
+<li><strong>Execution Frequency and Branch Mispredict</strong>（执行频率和分支预测错误）：为 HWPGO 启用执行频率和分支预测错误反馈。</li>
+</ul>
+<p>单击 <strong>Applications Invocations</strong>（应用程序调用）以在列表中添加新应用程序或编辑现有应用程序。</p>
+<p><strong>Phase 3 - Optimize with Profile Data</strong>（阶段 3 - 使用配置文件数据优化）：此阶段执行 HWPGO。</p>
+<p>取消选中该复选框以跳过此阶段。</p>
+<p><strong>Profile Directory</strong>（配置文件目录）：包含配置文件的目录。单击 <strong>Edit</strong>（编辑）编辑配置文件目录，或单击 <strong>Browse</strong>（浏览）按钮浏览配置文件目录。</p>
+<p><strong>Show this dialog next time</strong>（下次显示此对话框）：取消选中此复选框可在不显示此对话框的情况下运行 HWPGO。HWPGO 将使用先前保存的设置。</p>
+<p><strong>Save Settings</strong>（保存设置）：单击以保存您的设置。</p>
+<p><strong>Run</strong>（运行）：单击以启动 HWPGO。</p>
+<p><strong>Cancel</strong>（取消）：单击以关闭此对话框而不启动 HWPGO。</p>
+<h4 id="application-invocations">应用程序调用（Application Invocations）对话框<a class="headerlink" href="#application-invocations" title="Permanent link">&para;</a></h4>
+<p>要访问 Application Invocations 对话框，请单击 Hardware Profile-Guided Optimization 对话框中的 <strong>Application Invocations...</strong>。使用 Hardware Profile-Guided Optimization 对话框配置应用程序选项并添加附加调用。</p>
+<p>应用程序列表来自 Startup Project（启动项目）的调试设置。</p>
+<p><strong>Merge Environment</strong>（合并环境）：选中此复选框可将应用程序环境与操作系统定义的环境合并。</p>
+<p>要添加、编辑或删除应用程序，请单击其中一个按钮。</p>
+<ul>
+<li><strong>Add</strong>（添加）：单击以在 Add Command（添加命令）对话框中添加新应用程序。</li>
+<li><strong>Duplicate</strong>（复制）：选择应用程序后单击以复制其设置，从而使用不同的设置。</li>
+<li><strong>Edit</strong>（编辑）：选择应用程序后单击以在 Edit Command（编辑命令）对话框中更改其设置。</li>
+<li><strong>Delete</strong>（删除）：单击以从列表中删除所选应用程序。</li>
+<li><strong>OK</strong>（确定）：单击以保存设置并关闭此对话框。</li>
+<li><strong>Cancel</strong>（取消）：单击以放弃设置并关闭此对话框。</li>
+</ul>
+<h4 id="add-command">添加命令（Add Command）对话框<a class="headerlink" href="#add-command" title="Permanent link">&para;</a></h4>
+<p>要访问 Add Command 对话框，请单击 Application Invocations 对话框中的 <strong>Add</strong>。使用 Add Command 对话框在 Application Invocations 对话框中添加新应用程序。</p>
+<div class="page-marker">—— 第 42 页 ——</div>
+
+<p><strong>Command</strong>（命令）：添加新应用程序或编辑现有应用程序。单击 <strong>Edit</strong> 打开包含宏列表的 Command（命令）对话框。单击 <strong>Browse</strong> 导航到包含该应用程序的其他目录。</p>
+<p><strong>Command Arguments</strong>（命令参数）：输入应用程序所需的参数。</p>
+<p><strong>Post Commands</strong>（后置命令）：添加新的或编辑现有的、在 Command 之后运行的 <code>llvm-profgen</code> 命令。单击 <strong>Add</strong> 将新的 <code>llvm-profgen</code> 命令追加到列表中。选择现有命令后单击 <strong>Duplicate</strong> 可复制其设置以进一步修改。单击 <strong>Delete</strong> 删除所选命令。</p>
+<p><strong>Working Directory</strong>（工作目录）：输入新的或编辑应用程序的工作目录。单击 <strong>Edit</strong> 打开包含宏列表的 Working Directory（工作目录）对话框。单击 <strong>Browse</strong> 导航到应用程序的工作目录。</p>
+<p><strong>Environment</strong>（环境）：输入此应用程序所需的环境变量。</p>
+<p><strong>Merge Environment</strong>：选中此复选框可将应用程序环境与操作系统定义的环境合并。</p>
+<p><strong>Load from Debugging Settings</strong>（从调试设置加载）：单击以加载此应用程序的调试设置。</p>
+<p><strong>OK</strong>：单击以保存设置并关闭此对话框。</p>
+<p><strong>Cancel</strong>：单击以放弃设置并关闭此对话框。</p>
+<blockquote>
+<p>注意：Edit Command 和 Add Command 对话框类似。要使用 Edit Command 对话框，请将上述选项中的 Add 替换为 Edit。</p>
+</blockquote>
+<h4 id="command">命令（Command）对话框<a class="headerlink" href="#command" title="Permanent link">&para;</a></h4>
+<p>要访问 Command 对话框，请单击 Edit Command 对话框中的 <strong>Edit</strong>，或单击 Add Command 对话框中的 <strong>Add</strong>。使用 Command 对话框指定或更改在 HWPGO 中运行的应用程序所使用的宏。</p>
+<p>从列表中选择一个宏，然后单击以下按钮之一：</p>
+<ul>
+<li><strong>Macro</strong>（宏）：单击以显示或关闭可用宏的列表。</li>
+<li><strong>Insert</strong>（插入）：单击以使用所选宏。</li>
+<li><strong>OK</strong>：单击以保存设置并关闭此对话框。</li>
+<li><strong>Cancel</strong>：单击以放弃设置并关闭此对话框。</li>
+</ul>
+<h4 id="_4">另请参阅<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h4>
+<ul>
+<li>硬件配置文件引导优化（Hardware Profile-Guided Optimization）</li>
+<li>配置文件引导优化（Profile Guided Optimization）对话框</li>
+<li>选项：配置文件引导优化（PGO）对话框</li>
+</ul>
+<h3 id="options-compilers">选项：编译器（Options: Compilers）对话框<a class="headerlink" href="#options-compilers" title="Permanent link">&para;</a></h3>
+<p>要访问 Compilers（编译器）页面：</p>
+<ol>
+<li>打开 <strong>Tools &gt; Options</strong>。</li>
+<li>在左侧窗格中，对于 <code>icx</code>，选择 <strong>Intel Compilers and Libraries &gt; C++ &gt; Compilers</strong>；对于 <code>icx-cl -fsycl</code>，选择 <strong>Intel Compilers and Libraries &gt; DPC++ &gt; Compilers</strong>。</li>
+</ol>
+<p><strong>Compiler Selection for Intel® C++</strong>（Intel® C++ 的编译器选择）：</p>
+<p><strong>Target Platform</strong>（目标平台）：选择您的目标平台。</p>
+<div class="page-marker">—— 第 43 页 ——</div>
+
+<p><strong>Platform Toolset/Selected Compiler</strong>（平台工具集/所选编译器）：为您的平台工具集选择编译器。左列列出平台工具集名称。右列列出用于选择编译器的组合框。当前表中所有组合框的默认值均为 <code>&lt;Latest&gt;</code>（最新）。</p>
+<blockquote>
+<p>注意：左列包含 Intel® C++ Compiler Classic 和 Intel® oneAPI DPC++/C++ Compiler 选项。<strong>Intel C++ Compiler <major.minor></strong>（例如 19.2）选择 Intel® C++ Compiler Classic（icc）。<strong>Intel C++ Compiler <major></strong>（例如 2021）选择 Intel® oneAPI DPC++/C++ Compiler（icx）。</p>
+</blockquote>
+<p><strong>Default Options</strong>（默认选项）：为所选编译器设置默认选项。您可以为每个所选编译器指定此设置。</p>
+<p><strong>Environment</strong>（环境）：设置自定义环境变量。您可以为每个所选编译器指定此设置。</p>
+<blockquote>
+<p>注意：Environment 选项仅适用于 <code>icx</code>。</p>
+</blockquote>
+<p><strong>Compiler Information</strong>（编译器信息）：显示所选编译器的详细说明。</p>
+<p><strong>Reset All</strong>（全部重置）：将对话框中的所有内容恢复为默认值。</p>
+<p><strong>Compiler Selection for Intel® oneAPI DPC++</strong>（Intel® oneAPI DPC++ 的编译器选择）：</p>
+<p><strong>Platform Toolset/Selected Compiler</strong>：为您的平台工具集选择编译器。左列列出平台工具集名称。右列列出用于选择编译器的组合框。当前表中所有组合框的默认值均为 <code>&lt;Latest&gt;</code>。</p>
+<p><strong>Default Options</strong>：为所选编译器设置默认选项。您可以为每个所选编译器指定此设置。</p>
+<p><strong>Environment</strong>：设置自定义环境变量。您可以为每个所选编译器指定此设置。</p>
+<blockquote>
+<p>注意：Environment 选项仅适用于 <code>icx</code>。</p>
+</blockquote>
+<p><strong>Compiler Information</strong>：显示所选编译器的详细说明。</p>
+<p><strong>Reset All</strong>：将对话框中的所有内容恢复为默认值。</p>
+<h4 id="_5">另请参阅<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h4>
+<ul>
+<li>选项：Intel Libraries for oneAPI（Options: Intel Libraries for oneAPI）对话框</li>
+</ul>
+<h3 id="intel-libraries-for-oneapioptions-intel-libraries-for-oneapi">Intel Libraries for oneAPI（Options: Intel Libraries for oneAPI）对话框<a class="headerlink" href="#intel-libraries-for-oneapioptions-intel-libraries-for-oneapi" title="Permanent link">&para;</a></h3>
+<p>使用 Intel Libraries for oneAPI 对话框指定要与 Microsoft Visual C++* 编译器一起使用的独立库版本。</p>
+<p>要访问 Intel Libraries for oneAPI 对话框：</p>
+<ol>
+<li>打开 <strong>Tools &gt; Options</strong>。</li>
+<li>选择 <strong>Intel Compilers and Libraries &gt; Intel Libraries for oneAPI</strong>。</li>
+</ol>
+<p>在对话框中，您可以从下拉框中选择所需的库版本，其值可以是以下之一：</p>
+<ul>
+<li><strong>oneDAL</strong></li>
+<li><strong>Intel IPP</strong></li>
+<li><strong>oneTBB</strong></li>
+<li><strong>oneMKL</strong></li>
+<li><strong>Reset All</strong>（全部重置）：使用最新库（默认）</li>
+</ul>
+<div class="page-marker">—— 第 44 页 ——</div>
+
+<blockquote>
+<p>注意：要启用或禁用 Intel Libraries for oneAPI，请使用位于 Configuration Properties（配置属性）类别中的属性页。</p>
+</blockquote>
+<h4 id="_6">产品与性能信息<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h4>
+<p>性能因使用情况、配置和其他因素而异。了解更多信息，请访问 www.Intel.com/PerformanceIndex。</p>
+<p>公告修订号 #20201201</p>
+<h4 id="_7">另请参阅<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h4>
+<ul>
+<li>使用 Intel® Libraries for oneAPI（Use Intel® Libraries for oneAPI）</li>
+</ul>
+<h3 id="options-converter">选项：转换器（Options: Converter）对话框<a class="headerlink" href="#options-converter" title="Permanent link">&para;</a></h3>
+<p>要访问 Converter（转换器）页面：</p>
+<ol>
+<li>单击 <strong>Tools &gt; Options</strong>。</li>
+<li>选择 <strong>Intel Compilers and Libraries &gt; C++ &gt; Converter</strong>。</li>
+</ol>
+<p>使用 Converter 页面指定将 Intel® C++ 解决方案（.icproj）从较旧版本的 Microsoft Visual Studio 升级到 Microsoft Visual Studio 2019 或更高版本支持的 C++ 项目（.vcxproj）时要使用的平台工具集。解决方案升级后，.icproj 文件将不再使用，可以删除。</p>
+<p><strong>X64</strong>：选择在转换基于 x64 体系结构的项目时要使用的所需编译器版本。</p>
+<p><strong>Reset All</strong>：单击此按钮可使用默认平台工具集。</p>
+<h3 id="options-optimization-reports">选项：优化报告（Options: Optimization Reports）对话框<a class="headerlink" href="#options-optimization-reports" title="Permanent link">&para;</a></h3>
+<p>要访问 Optimization Reports 页面，请单击 <strong>Tools &gt; Options</strong>，然后选择 <strong>Intel Compilers and Libraries &gt; Optimization Reports</strong>。使用此页面指定优化报告的显示方式。此页面与项目或解决方案的 Diagnostics（诊断）属性页一起，定义 Visual Studio* 中优化报告查看的设置。</p>
+<p><strong>General</strong>（常规）：</p>
+<p><strong>Always Show Compiler Inline Report</strong>（始终显示编译器内联报告）：指定在存在内联诊断信息时，构建或重新构建解决方案或项目后是否显示 Compiler Inline Report。</p>
+<p><strong>Always Show Compiler Optimization Report</strong>（始终显示编译器优化报告）：指定在存在优化诊断信息时，构建或重新构建解决方案或项目后是否显示 Compiler Optimization Report。此选项的优先级高于 Always Show Compiler Inline Report。如果两个选项均设置为 True，则默认焦点在此窗口上。</p>
+<p><strong>Show Optimization Notes in Text Editor Margin</strong>（在文本编辑器边距中显示优化注释）：指定优化注释是否作为源代码批注出现在编辑器中。</p>
+<p><strong>Optimization Notes in Text Editor</strong>（文本编辑器中的优化注释）：</p>
+<p><strong>Collapse by Default</strong>（默认折叠）：指定优化注释默认是展开还是折叠。</p>
+<p><strong>Show Optimization Notes</strong>（显示优化注释）：指定源代码批注是否出现在编辑器中。</p>
+<p><strong>Site</strong>（位置）：指定优化注释出现在编辑器中的位置。从以下选项中选择：</p>
+<ul>
+<li>Caller Site（调用方位置）</li>
+<li>Callee Site（被调用方位置）</li>
+<li>Caller and Callee Sites（调用方和被调用方位置）</li>
+</ul>
+<div class="page-marker">—— 第 45 页 ——</div>
+
+<h4 id="_8">另请参阅<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h4>
+<ul>
+<li>优化报告：在 Visual Studio<em> 中启用（Optimization Reports: Enabling in Visual Studio</em>）</li>
+</ul>
+<h3 id="options-profile-guided-optimization">选项：配置文件引导优化（Options: Profile Guided Optimization）对话框<a class="headerlink" href="#options-profile-guided-optimization" title="Permanent link">&para;</a></h3>
+<p>使用 Profile Guided Optimization (PGO) 页面指定 PGO 的设置。要访问 Profile Guided Optimization 页面，请单击 <strong>Tools &gt; Options</strong>，然后选择 <strong>Intel Compilers and Libraries &gt; Profile Guided Optimization</strong>。</p>
+<p><strong>PGO Options</strong>（PGO 选项）：</p>
+<p><strong>Show PGO Dialog</strong>（显示 PGO 对话框）：指定开始 PGO 时是否显示 Profile Guided Optimization 对话框。</p>
+<h4 id="_9">另请参阅<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h4>
+<ul>
+<li>在 Microsoft Visual Studio<em> 中使用配置文件引导优化（Use Profile Guided Optimization in Microsoft</em> Visual Studio*）</li>
+<li>配置文件引导优化（Profile Guided Optimization）对话框</li>
+</ul>
+<h3 id="profile-guided-optimizationpgo">配置文件引导优化（Profile Guided Optimization，PGO）对话框<a class="headerlink" href="#profile-guided-optimizationpgo" title="Permanent link">&para;</a></h3>
+<p>本主题包含以下对话框的信息：</p>
+<ul>
+<li>配置文件引导优化（Profile Guided Optimization，PGO）对话框</li>
+<li>应用程序调用（Application Invocations）对话框</li>
+<li>编辑命令（Edit Command）对话框</li>
+<li>命令（Command）对话框</li>
+</ul>
+<h4 id="pgo">配置文件引导优化（PGO）对话框<a class="headerlink" href="#pgo" title="Permanent link">&para;</a></h4>
+<p>要访问 Profile Guided Optimization 对话框，请选择 <strong>Tools &gt; Intel Compiler &gt; Instrumented Profile Guided Optimization</strong>（工具 &gt; Intel 编译器 &gt; 插桩配置文件引导优化）。</p>
+<p>使用 Profile Guided Optimization 对话框设置配置文件引导优化的选项。</p>
+<p><strong>Phase 1 - Instrument</strong>（阶段 1 - 插桩）：此阶段为配置文件引导优化生成插桩目标文件。您选择的每个优化插桩对应的命令行编译器选项会出现在 <strong>Compiler Options</strong> 中。</p>
+<ul>
+<li><strong>Enable Function Ordering in the optimized application</strong>（在优化后的应用程序中启用函数排序）：选中此复选框以使用配置文件信息对静态和外部例程进行排序。此优化指定链接器应链接应用程序函数的顺序。此优化可以通过改善代码局部性和减少分页来提高应用程序性能。</li>
+<li><strong>Enable Static Data Layout in the optimized application</strong>（在优化后的应用程序中启用静态数据布局）：选中此复选框以根据配置文件信息对静态全局数据项进行排序。此优化指定链接器应链接程序全局数据的顺序。此优化可以通过改善静态全局数据的局部性、减少大数据集的分页以及改善数据缓存的使用来提高应用程序性能。</li>
+<li><strong>Instrument with guards for threaded application</strong>（为线程应用程序使用守卫进行插桩）：选中此复选框以生成插桩目标文件，该文件包含在并行度较高的应用程序上收集 PGO 数据的功能。选择某个选项会生成静态配置文件信息文件（.spi），但也会增加并行构建所需的时间。</li>
+</ul>
+<p>取消选中该复选框可跳过此阶段，以节省运行配置文件引导优化所需的时间。跳过此阶段时，运行配置文件引导优化将使用现有配置文件信息。例如，当您修改代码以修复 bug 且该修复不影响项目架构时，您可能希望跳过此阶段。</p>
+<p><strong>Phase 2 - Run Instrumented Application(s)</strong>（阶段 2 - 运行插桩应用程序）：此阶段运行上一阶段生成的插桩应用程序以及 Application Invocations 对话框中的其他应用程序。要在列表中添加新应用程序或编辑现有应用程序，请单击 <strong>Applications Invocations</strong>。</p>
+<div class="page-marker">—— 第 46 页 ——</div>
+
+<p>取消选中该复选框可跳过此阶段，以节省运行配置文件引导优化所需的时间。跳过此阶段时，运行配置文件引导优化将不会运行列表中的应用程序。例如，当您修改代码以修复 bug 且该修复不影响项目架构时，您可能希望跳过此阶段。</p>
+<p><strong>Phase 3 - Optimize with Profile Data</strong>（阶段 3 - 使用配置文件数据优化）：此阶段执行配置文件引导优化。</p>
+<p>取消选中该复选框以跳过此阶段。</p>
+<p><strong>Profile Directory</strong>：包含配置文件的目录。单击 <strong>Edit</strong> 编辑配置文件目录，或单击 <strong>Browse</strong> 按钮浏览配置文件目录。</p>
+<p><strong>Show this dialog next time</strong>：取消选中此复选框可在不显示此对话框的情况下运行配置文件引导优化。配置文件引导优化将使用这些设置。</p>
+<p><strong>Save Settings</strong>：单击以保存您的设置。</p>
+<p><strong>Run</strong>：单击以启动配置文件引导优化。</p>
+<p><strong>Cancel</strong>：单击以关闭此对话框而不启动配置文件引导优化。</p>
+<h4 id="application-invocations_1">应用程序调用（Application Invocations）对话框<a class="headerlink" href="#application-invocations_1" title="Permanent link">&para;</a></h4>
+<p>要访问 Application Invocations 对话框，请单击 Profile Guided Optimization 对话框中的 <strong>Application Invocations...</strong>。使用 Profile Guided Optimization 对话框为您的应用程序配置应用程序选项，并在运行配置文件引导优化时添加其他应用程序。</p>
+<p>应用程序列表来自 Startup Project 的调试设置。</p>
+<p><strong>Merge Environment</strong>：选中此复选框可将应用程序环境与操作系统定义的环境合并。</p>
+<p>要添加、编辑或删除应用程序，请单击其中一个按钮。</p>
+<ul>
+<li><strong>Add</strong>：单击以在 Add Command 对话框中添加新应用程序。</li>
+<li><strong>Duplicate</strong>：选择应用程序后单击以复制其设置，从而可以使用不同的设置。</li>
+<li><strong>Edit</strong>：选择应用程序后单击以在 Edit Command 对话框中更改其设置。</li>
+<li><strong>Delete</strong>：单击以从列表中删除所选应用程序。</li>
+<li><strong>OK</strong>：单击以保存设置并关闭此对话框。</li>
+<li><strong>Cancel</strong>：单击以放弃设置并关闭此对话框。</li>
+</ul>
+<h4 id="add-command_1">添加命令（Add Command）对话框<a class="headerlink" href="#add-command_1" title="Permanent link">&para;</a></h4>
+<p>要访问 Add Command 对话框，请单击 Application Invocations 对话框中的 <strong>Add</strong>。使用 Add Command 对话框在 Application Invocations 对话框中添加新应用程序。</p>
+<p><strong>Command</strong>：添加新应用程序或编辑现有应用程序。单击 <strong>Edit</strong> 打开包含宏列表的 Command 对话框。单击 <strong>Browse</strong> 导航到包含该应用程序的其他目录。</p>
+<p><strong>Command Arguments</strong>：输入应用程序所需的参数。</p>
+<p><strong>Working Directory</strong>：输入新的或编辑应用程序的工作目录。单击 <strong>Edit</strong> 打开包含宏列表的 Working Directory 对话框。单击 <strong>Browse</strong> 导航到应用程序的工作目录。</p>
+<p><strong>Environment</strong>：输入此应用程序所需的环境变量。</p>
+<p><strong>Merge Environment</strong>：选中此复选框可将应用程序环境与操作系统定义的环境合并。</p>
+<p><strong>Load from Debugging Settings</strong>：单击以加载此应用程序的调试设置。</p>
+<div class="page-marker">—— 第 47 页 ——</div>
+
+<p><strong>OK</strong>：单击以保存设置并关闭此对话框。</p>
+<p><strong>Cancel</strong>：单击以放弃设置并关闭此对话框。</p>
+<blockquote>
+<p>注意：Edit Command 和 Add Command 对话框类似。要使用 Edit Command 对话框，请将上述选项中的 Add 替换为 Edit。</p>
+</blockquote>
+<h4 id="command_1">命令（Command）对话框<a class="headerlink" href="#command_1" title="Permanent link">&para;</a></h4>
+<p>要访问 Command 对话框，请单击 Edit Command 对话框中的 <strong>Edit</strong>，或单击 Add Command 对话框中的 <strong>Add</strong>。使用 Command 对话框指定或更改在配置文件引导优化中运行的应用程序所使用的宏。</p>
+<p>从列表中选择一个宏，然后单击以下按钮之一。</p>
+<ul>
+<li><strong>Macro</strong>：单击以显示或关闭可用宏的列表。</li>
+<li><strong>Insert</strong>：单击以使用所选宏。</li>
+<li><strong>OK</strong>：单击以保存设置并关闭此对话框。</li>
+<li><strong>Cancel</strong>：单击以放弃设置并关闭此对话框。</li>
+</ul>
+<h4 id="_10">另请参阅<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h4>
+<ul>
+<li>在 Microsoft Visual Studio 中使用配置文件引导优化（Use Profile Guided Optimization in Microsoft Visual Studio*）</li>
+<li>选项：配置文件引导优化（Options: Profile Guided Optimization）</li>
+</ul>
+<h3 id="options-code-coverage">选项：代码覆盖率（Options: Code Coverage）对话框<a class="headerlink" href="#options-code-coverage" title="Permanent link">&para;</a></h3>
+<p>要访问 Code Coverage 页面，请单击 <strong>Tools &gt; Options</strong>，然后选择 <strong>Intel Compilers and Libraries &gt; Code Coverage</strong>。</p>
+<p>使用此页面指定代码覆盖率的设置。这些设置在运行分析时使用。</p>
+<p><strong>Codecov Options</strong>（Codecov 选项）：</p>
+<p>使用可用选项：</p>
+<ul>
+<li>选择用于显示已覆盖和未覆盖代码的颜色。</li>
+<li>启用或禁用进度表。</li>
+<li>设置网页所有者的电子邮件地址和名称。</li>
+</ul>
+<p><strong>General</strong>（常规）：</p>
+<p><strong>Show Code Coverage Dialog</strong>（显示代码覆盖率对话框）：指定开始代码覆盖率时是否显示 Code Coverage 对话框。</p>
+<p><strong>Profmerge Options</strong>（Profmerge 选项）：</p>
+<p><strong>Suppress Startup Banner</strong>（禁止显示启动横幅）：指定是否显示版本信息。</p>
+<p><strong>Verbose</strong>（详细）：指定是否显示附加的信息和警告消息。</p>
+<h4 id="_11">另请参阅<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h4>
+<ul>
+<li>在 Microsoft Visual Studio<em> 中使用代码覆盖率（Use Code Coverage in Microsoft Visual Studio</em>）</li>
+<li>代码覆盖率（Code Coverage）对话框</li>
+</ul>
+<div class="page-marker">—— 第 48 页 ——</div>
+
+<h3 id="code-coverage">代码覆盖率（Code Coverage）对话框<a class="headerlink" href="#code-coverage" title="Permanent link">&para;</a></h3>
+<p>要访问 Code Coverage 对话框，请选择 <strong>Tools &gt; Intel Compiler &gt; Code Coverage...</strong>。</p>
+<p>使用 Code Coverage 对话框设置代码覆盖率功能。</p>
+<p><strong>Phase 1 - Instrument</strong>（阶段 1 - 插桩）：选中此复选框可将代码编译为插桩应用程序。选中 <strong>Instrument with guards for threaded applications</strong>（为线程应用程序使用守卫进行插桩）复选框以生成插桩目标文件，该文件包含在并行度较高的应用程序上收集 PGO 数据的功能。所使用的编译器选项显示在 <strong>Compiler Options</strong> 中。</p>
+<p>取消选中 Phase 1 - Instrument 复选框以跳过此阶段。</p>
+<p><strong>Phase 2 - Run Instrumented Application(s)</strong>（阶段 2 - 运行插桩应用程序）：选中此复选框可运行插桩应用程序以及其他应用程序。</p>
+<p>您可以通过选择 <strong>Application Invocations...</strong> 按钮访问 Application Invocations 对话框，以指定应用程序的运行选项。</p>
+<p>取消选中 Phase 2 - Run Instrumented Application(s) 复选框以跳过此阶段。</p>
+<p><strong>Phase 3 - Generate Report</strong>（阶段 3 - 生成报告）：选中此复选框可生成包含插桩应用程序运行结果的报告。</p>
+<p>选择 <strong>Settings...</strong> 按钮访问 Code Coverage Settings（代码覆盖率设置）对话框以配置设置。</p>
+<p><strong>Profile Directory</strong>：配置文件的存储位置。</p>
+<p><strong>Browse</strong>：用于浏览配置文件目录的按钮。</p>
+<p><strong>Show this dialog next time</strong>：选择此按钮可在运行配置文件引导优化时访问对话框。</p>
+<p><strong>Save Settings</strong>：选择此按钮以保存您的设置。</p>
+<p><strong>Run</strong>：选择此按钮以启动配置文件引导优化。</p>
+<p><strong>Cancel</strong>：选择此按钮以关闭此对话框而不启动配置文件引导优化。</p>
+<h4 id="_12">另请参阅<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h4>
+<ul>
+<li>在 Microsoft Visual Studio<em> 中使用代码覆盖率（Use Code Coverage in Microsoft Visual Studio</em>）</li>
+<li>代码覆盖率设置（Code Coverage Settings）对话框</li>
+</ul>
+<h3 id="code-coverage-settings">代码覆盖率设置（Code Coverage Settings）对话框<a class="headerlink" href="#code-coverage-settings" title="Permanent link">&para;</a></h3>
+<p>要访问 Code Coverage Settings 对话框，请选择 Code Coverage 对话框中的 <strong>Settings</strong> 按钮。使用 Code Coverage Settings 对话框指定生成报告的设置。</p>
+<p><strong>Codecov Options</strong>：</p>
+<p><strong>Additional Options</strong>（附加选项）：您在编辑框中输入的任何命令都将传递给工具：Codecov.exe。</p>
+<p><strong>Ignore Object Unwind Handlers</strong>（忽略对象展开处理程序）：设置为 True 以忽略对象展开处理程序。</p>
+<p><strong>Show Execution Counts</strong>（显示执行计数）：设置为 True 以在报告中显示动态执行计数。</p>
+<p><strong>Treat Partially-covered Code As Fully-covered</strong>（将部分覆盖的代码视为完全覆盖）：设置为 True 以将部分覆盖的代码视为完全覆盖的代码。</p>
+<p><strong>Profmerge Options</strong>：</p>
+<p><strong>Additional Options</strong>：您在编辑框中输入的任何命令都将传递给工具：Profmerge.exe。</p>
+<p><strong>Dump Profile Information</strong>（转储配置文件信息）：设置为 True 以在报告中包含配置文件信息。</p>
+<p><strong>Exclude Functions</strong>（排除函数）：输入将从配置文件中排除的函数。函数必须以逗号（","）分隔。句点（"."）可用作函数名中的通配符。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "navigation.sections", "navigation.expand", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

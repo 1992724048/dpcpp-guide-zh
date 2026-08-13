@@ -1,0 +1,4107 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Intel oneAPI DPC++/C++ Compiler Developer Guide and Reference 2025.2 中文翻译">
+      
+      
+      
+        <link rel="canonical" href="https://1992724048.github.io/dpcpp-guide-zh/12_compilation/">
+      
+      
+        <link rel="prev" href="../11_errors/">
+      
+      
+        <link rel="next" href="../13_openmp/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>12. 编译 - Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#zc-compiler-option" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href=".." title="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" class="md-header__button md-logo" aria-label="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              12. 编译
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到暗色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到暗色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到亮色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到亮色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" class="md-nav__button md-logo" aria-label="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 简介
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_compiler_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. 编译器设置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_calling_conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. 调用约定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_compiler_options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. 编译器选项
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_floating_point/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. 浮点运算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_attributes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. 属性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07_intrinsics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 内建函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08_libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09_macros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 宏
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10_pragmas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. 编译指令
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11_errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. 错误与诊断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. 编译
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. 编译
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#zc-compiler-option" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zc compiler option
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#syntactic-and-semantic-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        语法和语义错误（Syntactic and Semantic Errors）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compilation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        编译（Compilation）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="编译（Compilation）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compilation-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        编译概述（Compilation Overview）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="编译概述（Compilation Overview）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compilation-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        编译环境（Compilation Environment）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#default-compiler-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        默认编译器行为（Default Compiler Behavior）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#customize-the-compilation-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定制编译过程（Customize the Compilation Process）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="定制编译过程（Customize the Compilation Process）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preprocessing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        预处理（Preprocessing）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compiling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        编译（Compiling）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        链接（Linking）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supported-environment-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        支持的环境变量（Supported Environment Variables）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="支持的环境变量（Supported Environment Variables）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compiler-compile-time-environment-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        编译器编译时环境变量（Compiler Compile-Time Environment Variables）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="编译器编译时环境变量（Compiler Compile-Time Environment Variables）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gnu-gnu-environment-variables-and-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GNU 环境变量与扩展（GNU Environment Variables and Extensions）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compiler-runtime-environment-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        编译器运行时环境变量（Compiler Runtime Environment Variables）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pass-options-to-the-linker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        向链接器传递选项（Pass Options to the Linker）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="向链接器传递选项（Pass Options to the Linker）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#specify-linker-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        指定链接器选项（Specify Linker Options）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#specify-alternate-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        指定替代工具（Specify Alternate Tools）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-configuration-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用配置文件（Use Configuration Files）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="使用配置文件（Use Configuration Files）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sample-configuration-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        配置文件示例（Sample Configuration Files）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-response-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用响应文件（Use Response Files）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="使用响应文件（Use Response Files）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sample-response-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        响应文件示例（Sample Response Files）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linux-global-symbols-and-visibility-attributes-for-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux 的全局符号与可见性属性（Global Symbols and Visibility Attributes for Linux）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Linux 的全局符号与可见性属性（Global Symbols and Visibility Attributes for Linux）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#specify-symbol-visibility-explicitly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        显式指定符号可见性（Specify Symbol Visibility Explicitly）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#save-compiler-information-in-your-executable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在可执行文件中保存编译器信息（Save Compiler Information in Your Executable）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#link-debug-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        链接调试信息（Link Debug Information）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ahead-of-time-compilation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        提前编译（Ahead of Time Compilation）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="提前编译（Ahead of Time Compilation）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        先决条件（Prerequisites）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requirements-for-accelerators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        加速器要求（Requirements for Accelerators）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openmp-aot-aot-compilation-supported-options-for-openmp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenMP 支持的 AOT 编译选项（AOT Compilation Supported Options for OpenMP）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sycl-aot-aot-compilation-supported-options-for-sycl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYCL 支持的 AOT 编译选项（AOT Compilation Supported Options for SYCL）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aotintel-cpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为目标设备使用 AOT（Intel® CPU）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cpu-build-an-application-with-multiple-source-files-for-cpu-targeting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        构建包含多个源文件的 CPU 目标应用程序（Build an Application with Multiple Source Files for CPU Targeting）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aotintel-gpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为集成显卡使用 AOT（Intel® GPU）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gpu-build-an-application-with-multiple-source-files-for-gpu-targeting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        构建包含多个源文件的 GPU 目标应用程序（Build an Application with Multiple Source Files for GPU Targeting）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#microsoft-visual-studio-aotuse-aot-in-microsoft-visual-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在 Microsoft Visual Studio 中使用 AOT（Use AOT in Microsoft Visual Studio）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gpu-available-gpu-platforms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        可用 GPU 平台（Available GPU Platforms）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-gpu-aotuse-aot-with-non-intel-gpus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        与非 Intel GPU 一起使用 AOT（Use AOT with Non-Intel GPUs）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-alias-targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用别名目标（Using Alias Targets）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#device-offload-compilation-considerations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        设备卸载编译注意事项（Device Offload Compilation Considerations）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sycl-use-a-third-party-compiler-as-a-host-compiler-for-sycl-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用第三方编译器作为 SYCL 代码的主机编译器（Use a Third-Party Compiler as a Host Compiler for SYCL Code）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="使用第三方编译器作为 SYCL 代码的主机编译器（Use a Third-Party Compiler as a Host Compiler for SYCL Code）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#external-compiler-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        外部编译器选项（External Compiler Options）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ccache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ccache*
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ccache*">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用法（Usage）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        示例（Examples）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13_openmp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. OpenMP* 支持
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14_sycl_support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. SYCL* 支持
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15_sanitizers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 消毒器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16_level_zero/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Level Zero
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17_vectorization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. 向量化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../18_pgo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. 配置文件引导优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../19_high_level_opt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. 高级优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20_ipo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. 过程间优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../21_code_size/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. 代码大小
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../22_opt_reports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. 优化报告
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../23_math_library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. 数学库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../24_sycl_device_library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. SYCL* 设备库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../25_compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. 兼容性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../26_notices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. 声明与免责条款
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../26_index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#zc-compiler-option" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zc compiler option
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#syntactic-and-semantic-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        语法和语义错误（Syntactic and Semantic Errors）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compilation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        编译（Compilation）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="编译（Compilation）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compilation-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        编译概述（Compilation Overview）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="编译概述（Compilation Overview）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compilation-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        编译环境（Compilation Environment）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#default-compiler-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        默认编译器行为（Default Compiler Behavior）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#customize-the-compilation-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定制编译过程（Customize the Compilation Process）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="定制编译过程（Customize the Compilation Process）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preprocessing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        预处理（Preprocessing）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compiling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        编译（Compiling）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        链接（Linking）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supported-environment-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        支持的环境变量（Supported Environment Variables）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="支持的环境变量（Supported Environment Variables）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compiler-compile-time-environment-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        编译器编译时环境变量（Compiler Compile-Time Environment Variables）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="编译器编译时环境变量（Compiler Compile-Time Environment Variables）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gnu-gnu-environment-variables-and-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GNU 环境变量与扩展（GNU Environment Variables and Extensions）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compiler-runtime-environment-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        编译器运行时环境变量（Compiler Runtime Environment Variables）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pass-options-to-the-linker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        向链接器传递选项（Pass Options to the Linker）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="向链接器传递选项（Pass Options to the Linker）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#specify-linker-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        指定链接器选项（Specify Linker Options）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#specify-alternate-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        指定替代工具（Specify Alternate Tools）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-configuration-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用配置文件（Use Configuration Files）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="使用配置文件（Use Configuration Files）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sample-configuration-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        配置文件示例（Sample Configuration Files）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-response-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用响应文件（Use Response Files）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="使用响应文件（Use Response Files）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sample-response-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        响应文件示例（Sample Response Files）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linux-global-symbols-and-visibility-attributes-for-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux 的全局符号与可见性属性（Global Symbols and Visibility Attributes for Linux）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Linux 的全局符号与可见性属性（Global Symbols and Visibility Attributes for Linux）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#specify-symbol-visibility-explicitly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        显式指定符号可见性（Specify Symbol Visibility Explicitly）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#save-compiler-information-in-your-executable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在可执行文件中保存编译器信息（Save Compiler Information in Your Executable）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#link-debug-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        链接调试信息（Link Debug Information）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ahead-of-time-compilation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        提前编译（Ahead of Time Compilation）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="提前编译（Ahead of Time Compilation）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        先决条件（Prerequisites）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requirements-for-accelerators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        加速器要求（Requirements for Accelerators）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openmp-aot-aot-compilation-supported-options-for-openmp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenMP 支持的 AOT 编译选项（AOT Compilation Supported Options for OpenMP）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sycl-aot-aot-compilation-supported-options-for-sycl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYCL 支持的 AOT 编译选项（AOT Compilation Supported Options for SYCL）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aotintel-cpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为目标设备使用 AOT（Intel® CPU）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cpu-build-an-application-with-multiple-source-files-for-cpu-targeting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        构建包含多个源文件的 CPU 目标应用程序（Build an Application with Multiple Source Files for CPU Targeting）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aotintel-gpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为集成显卡使用 AOT（Intel® GPU）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gpu-build-an-application-with-multiple-source-files-for-gpu-targeting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        构建包含多个源文件的 GPU 目标应用程序（Build an Application with Multiple Source Files for GPU Targeting）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#microsoft-visual-studio-aotuse-aot-in-microsoft-visual-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在 Microsoft Visual Studio 中使用 AOT（Use AOT in Microsoft Visual Studio）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gpu-available-gpu-platforms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        可用 GPU 平台（Available GPU Platforms）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-gpu-aotuse-aot-with-non-intel-gpus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        与非 Intel GPU 一起使用 AOT（Use AOT with Non-Intel GPUs）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-alias-targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用别名目标（Using Alias Targets）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#device-offload-compilation-considerations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        设备卸载编译注意事项（Device Offload Compilation Considerations）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sycl-use-a-third-party-compiler-as-a-host-compiler-for-sycl-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用第三方编译器作为 SYCL 代码的主机编译器（Use a Third-Party Compiler as a Host Compiler for SYCL Code）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="使用第三方编译器作为 SYCL 代码的主机编译器（Use a Third-Party Compiler as a Host Compiler for SYCL Code）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#external-compiler-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        外部编译器选项（External Compiler Options）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ccache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ccache*
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ccache*">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用法（Usage）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        示例（Examples）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<div class="page-marker">—— 第 622 页 ——</div>
+
+<p>编译（Compilation）</p>
+<table>
+<thead>
+<tr>
+<th>Pragma</th>
+<th>描述</th>
+<th>与 GCC 兼容的 pragma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>weak</td>
+<td>将你输入的符号声明为弱符号（weak）。</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+<p>另请参阅
+- Intel-specific Pragmas（Intel 专用 pragma）</p>
+<h3 id="zc-compiler-option">Zc compiler option<a class="headerlink" href="#zc-compiler-option" title="Permanent link">&para;</a></h3>
+<h2 id="syntactic-and-semantic-errors">语法和语义错误（Syntactic and Semantic Errors）<a class="headerlink" href="#syntactic-and-semantic-errors" title="Permanent link">&para;</a></h2>
+<p>编译器会将有关 C 或 C++ 的语法和语义误用信息以及出错的源代码行发送到 stderr。</p>
+<p>这些错误消息会抑制包含错误的模块的目标代码生成并阻止链接，但允许解析继续进行以检测其他可能的错误。</p>
+<p>以下是一些具有代表性的语法和语义消息：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>expected &#39;;&#39; at end of declaration
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>unexpected type name &#39;b&#39;: expected expression
+</code></pre></div>
+<p>有关 Clang 诊断选项的列表，请参阅 Clang 中的 Diagnostic flags（诊断标志）。</p>
+<h1 id="compilation">编译（Compilation）<a class="headerlink" href="#compilation" title="Permanent link">&para;</a></h1>
+<p>本节包含有关可能影响编译的功能的信息，例如环境变量以及配置文件的使用。</p>
+<h2 id="compilation-overview">编译概述（Compilation Overview）<a class="headerlink" href="#compilation-overview" title="Permanent link">&para;</a></h2>
+<h3 id="compilation-environment">编译环境（Compilation Environment）<a class="headerlink" href="#compilation-environment" title="Permanent link">&para;</a></h3>
+<p>你可以通过组合以下方式来定制编译期间使用的环境：</p>
+<ul>
+<li>配置文件（Configuration Files）</li>
+<li>环境变量（Environment variables）</li>
+<li>响应文件（Response Files）</li>
+</ul>
+<p>你还可以通过为编译器添加额外的 include 目录来修改编译过程，以便在编译期间搜索这些目录。更多信息请参阅 Specify Compiler Files（指定编译器文件）。</p>
+<h3 id="default-compiler-behavior">默认编译器行为（Default Compiler Behavior）<a class="headerlink" href="#default-compiler-behavior" title="Permanent link">&para;</a></h3>
+<p>Intel® oneAPI DPC++/C++ 编译器处理 C/C++ 和 SYCL 源文件。编译可分为以下几个主要阶段：</p>
+<ul>
+<li>预处理（Preprocessing）</li>
+<li>语义解析（Semantic parsing）</li>
+<li>优化（Optimization）</li>
+<li>代码生成（Code generation）</li>
+<li>链接（Linking）</li>
+</ul>
+<div class="page-marker">—— 第 623 页 ——</div>
+
+<p>默认情况下，编译器执行前四个编译阶段，然后调用链接器执行链接阶段。默认链接器在 Linux 上为 ld，在 Windows 上为 link。</p>
+<p>编译器的默认设置包括：</p>
+<ul>
+<li>优化级别 O2（-O2）</li>
+<li>浮点模型 = fast（-fp-model=fast）</li>
+<li>C 语言标准：C17</li>
+<li>C++ 语言标准：C++17</li>
+<li>C++ 运行时：</li>
+<li>Linux：libstdc++，使用系统上安装的头文件和库</li>
+<li>Windows：Microsoft Visual C++ (MSVC) 提供的头文件和库</li>
+<li>启用 SVML 和特定接口以调用 Intel libirc 库</li>
+</ul>
+<h3 id="customize-the-compilation-process">定制编译过程（Customize the Compilation Process）<a class="headerlink" href="#customize-the-compilation-process" title="Permanent link">&para;</a></h3>
+<p>Intel® oneAPI DPC++/C++ 编译器提供多种选项来定制编译。</p>
+<h4 id="preprocessing">预处理（Preprocessing）<a class="headerlink" href="#preprocessing" title="Permanent link">&para;</a></h4>
+<p>有多个选项可用于定制预处理。例如，你可以：</p>
+<ul>
+<li>指定系统头文件和用户头文件的位置</li>
+<li>指定宏（macros）</li>
+<li>在预处理后停止编译过程</li>
+<li>将预处理输出发送到 stdout</li>
+</ul>
+<p>你可以选择使用自己的预处理器生成预处理文件，然后将其传递给编译器。</p>
+<p>有关预处理选项的详细列表，请参阅 Preprocessor Options（预处理器选项）。</p>
+<h4 id="compiling">编译（Compiling）<a class="headerlink" href="#compiling" title="Permanent link">&para;</a></h4>
+<p>编译程序并非必须使用编译器选项，但可以使用它们来控制应用程序的不同方面，例如：</p>
+<ul>
+<li>代码生成</li>
+<li>优化</li>
+<li>输出文件（类型、名称、位置）</li>
+<li>链接属性</li>
+<li>可执行文件的大小</li>
+<li>可执行文件的速度</li>
+</ul>
+<p>有关所有编译器选项的详细列表，请参阅 Compiler Options（编译器选项）。</p>
+<h4 id="linking">链接（Linking）<a class="headerlink" href="#linking" title="Permanent link">&para;</a></h4>
+<p>你可以使用 Intel 编译器调用链接器（默认方式）来执行链接阶段，也可以直接调用链接器。</p>
+<blockquote>
+<p><strong>注意：</strong> 在 Linux 上，直接调用链接器需要明确了解需要链接哪些特定的系统和 Intel 库，因为它们需要直接传递给链接器。</p>
+</blockquote>
+<p>要防止在编译时进行默认链接，请使用 -c（Linux）或 /c（Windows）选项。然后，你必须在编译命令行上显式传递生成的目标文件，编译器将创建最终二进制文件。</p>
+<p>你可以向链接器传递选项以进一步控制链接阶段。更多信息请参阅 Pass Options to the Linker（向链接器传递选项）。</p>
+<p>另请参阅
+- Compiler Options（编译器选项）
+- Specify Compiler Files（指定编译器文件）
+- Preprocessor Options（预处理器选项）
+- Pass Options to the Linker（向链接器传递选项）</p>
+<h2 id="supported-environment-variables">支持的环境变量（Supported Environment Variables）<a class="headerlink" href="#supported-environment-variables" title="Permanent link">&para;</a></h2>
+<h3 id="compiler-compile-time-environment-variables">编译器编译时环境变量（Compiler Compile-Time Environment Variables）<a class="headerlink" href="#compiler-compile-time-environment-variables" title="Permanent link">&para;</a></h3>
+<p>下表显示了影响编译器的编译时环境变量：</p>
+<div class="page-marker">—— 第 624 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>编译时环境变量</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CL (Windows*)<br><em>CL</em> (Windows)</td>
+<td>使用 CL 变量定义你最常使用的文件和选项。<br><strong>注意：</strong> 你不能将 CL 环境变量设置为包含等号的字符串。你可以改用井号（#）。在此示例中，井号用作所分配字符串中等号（=）的替代：<code>SET CL=/Dtest#100</code></td>
+</tr>
+<tr>
+<td>ICXCFG</td>
+<td>指定使用 icx 调用编译器时用于定制编译的配置文件。用于替代默认配置文件。</td>
+</tr>
+<tr>
+<td>ICPXCFG</td>
+<td>指定使用 icpx 调用编译器时用于定制编译的配置文件。用于替代默认配置文件。</td>
+</tr>
+<tr>
+<td>__INTEL_PRE_CFLAGS<br>__INTEL_POST_CFLAGS</td>
+<td>指定要添加到编译命令行的一组编译器选项。<br>这是对编译器配置文件 icx.cfg 中已提供功能的扩展。<br>你可以使用 __INTEL_PRE_CFLAGS 在前缀位置插入命令行选项，或使用 __INTEL_POST_CFLAGS 在后缀位置插入命令行选项。命令行语法为：<br><code>icx &lt;PRE flags&gt; &lt;flags from configuration file&gt; &lt;flags from the compiler invocation&gt; &lt;POST flags&gt;</code><br><strong>注意：</strong> 默认使用名为 icx.cfg（Linux* 或 Windows）或 icpx.cfg（Linux）的配置文件。该文件与编译器可执行文件位于同一目录。要使用其他位置的另一个配置文件，你可以使用 ICXCFG（Linux、Windows）或 ICPXCFG（Linux）环境变量来指定配置文件的目录和文件名。<br>驱动程序会发出警告，提示编译器因环境变量而覆盖了某个选项，但仅当你包含 -w3（Linux）或 /W5（Windows）选项时才会如此。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 625 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>编译时环境变量</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PATH</td>
+<td>指定系统搜索二进制可执行文件的目录。<br><strong>注意：</strong> 在 Windows 上，这也会影响动态链接库（DLL）的搜索。</td>
+</tr>
+<tr>
+<td>TMP<br>TMPDIR<br>TEMP</td>
+<td>指定临时文件的位置。如果这些变量均未指定、不可写或找不到，编译器会将临时文件存储在 /tmp（Linux）或当前目录（Windows）中。<br>编译器按以下顺序搜索这些变量：TMP、TMPDIR 和 TEMP。<br><strong>注意：</strong> 在 Windows 上，无法从 Visual Studio* 设置这些环境变量。</td>
+</tr>
+<tr>
+<td>LD_LIBRARY_PATH（Linux）</td>
+<td>指定由 PATH_SEPARATOR 分隔的一系列目录路径，添加到系统搜索共享对象（.so 文件）的目录中。</td>
+</tr>
+<tr>
+<td>INCLUDE（Windows）</td>
+<td>指定由 PATH_SEPARATOR 分隔的一系列目录路径，添加到 C 和 C++ 编译的 include 路径列表中。</td>
+</tr>
+<tr>
+<td>LIB（Windows）</td>
+<td>指定由 PATH_SEPARATOR 分隔的一系列目录路径，添加到编译器和链接器使用的所有库的目录中。</td>
+</tr>
+</tbody>
+</table>
+<h4 id="gnu-gnu-environment-variables-and-extensions">GNU 环境变量与扩展（GNU Environment Variables and Extensions）<a class="headerlink" href="#gnu-gnu-environment-variables-and-extensions" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>编译时环境变量</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPATH</td>
+<td>指定由 PATH_SEPARATOR 分隔的一系列目录路径，添加到 C 和 C++ 编译的用户 include 路径列表中。</td>
+</tr>
+<tr>
+<td>C_INCLUDE_PATH</td>
+<td>指定由 PATH_SEPARATOR 分隔的一系列目录路径，添加到 C 编译的系统 include 路径列表中。</td>
+</tr>
+<tr>
+<td>CPLUS_INCLUDE_PATH</td>
+<td>指定由 PATH_SEPARATOR 分隔的一系列目录路径，添加到 C++ 编译的系统 include 路径列表中。</td>
+</tr>
+<tr>
+<td>DEPENDENCIES_OUTPUT（Linux）</td>
+<td>指定如何基于编译器处理的非系统头文件为 make 输出依赖项。依赖项输出中会忽略系统头文件。</td>
+</tr>
+<tr>
+<td>GCC_EXEC_PREFIX（Linux）</td>
+<td>为链接器（ld）和汇编器（as）指定替代名称。</td>
+</tr>
+<tr>
+<td>LIBRARY_PATH（Linux）</td>
+<td>指定由 PATH_SEPARATOR 分隔的一系列目录路径，添加到编译器和链接器使用的所有库的目录中。</td>
+</tr>
+<tr>
+<td>SUNPRO_DEPENDENCIES（Linux）</td>
+<td>此变量与 DEPENDENCIES_OUTPUT 相同，区别在于不会忽略系统头文件。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 626 页 ——</div>
+
+<blockquote>
+<p><strong>注意：</strong> 对于接受路径序列的环境变量，路径由平台相关的字符 PATH_SEPARATOR 分隔。分隔符在 Linux 上为冒号（:），在 Windows 上为分号（;）。</p>
+</blockquote>
+<h3 id="compiler-runtime-environment-variables">编译器运行时环境变量（Compiler Runtime Environment Variables）<a class="headerlink" href="#compiler-runtime-environment-variables" title="Permanent link">&para;</a></h3>
+<p>下表总结了在运行时被识别的编译器环境变量：</p>
+<table>
+<thead>
+<tr>
+<th>环境变量</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CL_CONFIG_CPU_EXPENSIVE_MEM_OPT</td>
+<td>0</td>
+<td>一个位图，指示已启用的高代价内存优化。这些优化可能导致更多的即时（JIT）编译时间，但会带来一些性能收益。<br><strong>注意：</strong> 目前只有最低有效位可用。<br>可用位：使用 0 表示 OpenCL™ 地址空间别名分析。</td>
+</tr>
+<tr>
+<td>CL_CONFIG_CPU_FORCE_LOCAL_MEM_SIZE</td>
+<td>32KB</td>
+<td>强制将 CPU 设备的 CL_DEVICE_LOCAL_MEM_SIZE 设为给定值。该值需带单位设置，例如：8MB、8192KB、8388608B。<br><strong>注意：</strong> 你必须以足够的栈大小编译主机应用程序。建议将栈大小设置为本地内存大小的两倍，以覆盖可能的应用程序和 OpenCL™ Runtime 开销。</td>
+</tr>
+<tr>
+<td>CL_CONFIG_CPU_FORCE_PRIVATE_MEM_SIZE</td>
+<td>32KB</td>
+<td>强制将 CPU 设备的 CL_DEVICE_PRIVATE_MEM_SIZE 设为给定值。该值必须包含单位；例如：8MB、8192KB、8388608B。<br><strong>注意：</strong> 你必须以足够的栈大小编译主机应用程序。</td>
+</tr>
+<tr>
+<td>CL_CONFIG_CPU_STREAMING_ALWAYS</td>
+<td>FALSE</td>
+<td>控制是否使用非临时（non-temporal）指令。</td>
+</tr>
+<tr>
+<td>DPCPP_CPU_CU_AFFINITY</td>
+<td>未设置</td>
+<td>将线程亲和性设置为 CPU。取值及含义如下：<br>• Close：线程按顺序固定到可用核心的 CPU 核心上。<br>• Spread：线程分散到可用核心上。<br>• Master：线程与主线程（master）放在相同的核心上。如果设置了 DPCPP_CPU_CU_AFFINITY，主线程也会被固定；否则主线程不会被固定。<br>此环境变量类似于 OpenMP* 使用的 OMP_PROC_BIND 变量。</td>
+</tr>
+<tr>
+<td>DPCPP_CPU_NUM_CUS</td>
+<td>未设置。由 Intel® oneAPI Threading Building Blocks（oneTBB）确定。</td>
+<td>设置用于内核（kernel）执行的线程数。<br>为避免过度订阅（over subscription），DPCPP_CPU_NUM_CUS 的最大值应为硬件线程数。如果 DPCPP_CPU_NUM_CUS 为 1，则所有工作组（workgroup）由单个线程顺序执行，这对调试很有用。<br>此环境变量类似于 OpenMP 使用的 OMP_NUM_THREADS 变量。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 627 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>环境变量</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DPCPP_CPU_PLACES</td>
+<td>cores</td>
+<td>指定设置亲和性的位置（places）。取值为：{ sockets | numa_domains | cores | threads }。<br>此环境变量类似于 OpenMP 使用的 OMP_PLACES 变量。<br>如果值为 numa_domains，则使用 oneTBB NUMA API。这类似于 OpenMP 5.1 规范中的 OMP_PLACES=numa_domains。oneTBB 任务竞技场（task arena）绑定到非一致内存访问（NUMA）节点，SYCL nd_range 均匀分布到任务竞技场。<br>将 DPCPP_CPU_PLACES 与 DPCPP_CPU_CU_AFFINITY 一起使用。</td>
+</tr>
+<tr>
+<td>DPCPP_CPU_SCHEDULE</td>
+<td>dynamic</td>
+<td>指定调度器调度工作组的算法。目前，使用 OpenCL™ CPU 驱动程序时，Data Parallel C++（DPC++）使用 oneTBB 进行调度。该值选择 oneTBB 调度器使用的 partitioner。取值及含义如下：<br>• dynamic：oneTBB auto_partitioner。执行充分的分割以平衡负载。<br>• affinity：oneTBB affinity_partitioner。通过选择将子范围（subrange）映射到工作线程来改善 auto_partitioner 的缓存亲和性。<br>• static：oneTBB static_partitioner。尽可能均匀地将范围迭代分布到工作线程之间。oneTBB partitioner 依靠 grain-size（粒度）来控制分块。默认 grain-size 为 1，表示每个工作组都可以独立执行。</td>
+</tr>
+<tr>
+<td>GOMP_CPU_AFFINITY（Linux）</td>
+<td>亲和性已禁用</td>
+<td>Intel OpenMP 兼容库识别的 GNU 扩展。指定操作系统处理器 ID 列表。<br>你必须在第一个并行区域之前或某些 API 调用（包括 omp_get_max_threads()、omp_get_num_procs() 和任何亲和性 API 调用）之前设置此环境变量。有关此环境变量的详细信息，请参阅 Thread Affinity Interface（线程亲和性接口）。</td>
+</tr>
+<tr>
+<td>GOMP_STACKSIZE（Linux）</td>
+<td>请参阅 OMP_STACKSIZE 的描述</td>
+<td>Intel OpenMP 兼容库识别的 GNU 扩展。与 OMP_STACKSIZE 相同。KMP_STACKSIZE 覆盖 GOMP_STACKSIZE，而 GOMP_STACKSIZE 覆盖 OMP_STACKSIZE。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 628 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>环境变量</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KMP_AFFINITY</td>
+<td>noverbose,warnings,noreset,respect,granularity=core,none（Linux）<br>noverbose,warnings,noreset,norespect,granularity=group,compact,0,0（Windows，多处理器组）</td>
+<td>使运行时库能够将线程绑定到物理处理单元。<br>你必须在第一个并行区域或某些 API 调用（包括 omp_get_max_threads()、omp_get_num_procs() 和任何亲和性 API 调用）之前设置此环境变量。有关此环境变量的详细信息，请参阅 Thread Affinity Interface（线程亲和性接口）。<br><strong>注意：</strong> 在具有多个处理器组的 Windows 上，当进程亲和性掩码等于单个处理器组（这是 Windows 上的默认设置）时，假定使用 norespect 亲和性修饰符。否则，使用 respect 亲和性修饰符。</td>
+</tr>
+<tr>
+<td>KMP_ALL_THREADS</td>
+<td>无强制限制</td>
+<td>限制 OpenMP 程序中同时执行的线程数。如果达到此限制，且另一个原生操作系统线程遇到 OpenMP API 调用或结构，程序可能会以错误消息中止。<br>如果在 OpenMP 并行区域开始时达到此限制，可能会生成一次性警告消息，指示团队中的线程数已减少，但程序将继续执行。<br>此环境变量仅用于使用 [q 或 Q]openmp 编译器选项编译的程序。</td>
+</tr>
+<tr>
+<td>KMP_BLOCKTIME</td>
+<td>检测到 Intel® Hybrid Technology 时：0 毫秒<br>所有其他情况：200 毫秒</td>
+<td>设置线程在完成并行区域执行后、进入睡眠之前应忙等（busy-wait）的时间。<br>使用可选字符后缀：us（微秒）或 ms（毫秒）来指定单位。<br>未指定字符后缀时，假定单位为毫秒。<br>指定 infinite 表示无限等待时间。<br>相关环境变量：KMP_LIBRARY 环境变量。</td>
+</tr>
+<tr>
+<td>KMP_CPUINFO_FILE</td>
+<td>无（None）</td>
+<td>指定包含机器拓扑描述文件的替代文件名。该文件必须与 /proc/cpuinfo 采用相同格式。</td>
+</tr>
+<tr>
+<td>KMP_DETERMINISTIC_REDUCTION</td>
+<td>FALSE</td>
+<td>启用（TRUE）或禁用（FALSE）使用特定顺序的归约（reduction）操作来实现 OpenMP 并行区域的 reduction 子句。其效果是：对于给定数量的线程、给定的并行区域、给定的数据集和归约操作，为 OpenMP reduction 子句执行的浮点归约每次运行都会得到一致的浮点结果，因为舍入误差相同。<br><strong>注意：</strong> 编译时，你必须设置以下选项以确保行为正确：<br>• Linux：-fp-model precise<br>• Windows：-fp:precise</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 629 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>环境变量</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KMP_DYNAMIC_MODE</td>
+<td>Thread Composability Manager 库可用时：tcm<br>所有其他情况：thread_limit</td>
+<td>当 OMP_DYNAMIC=TRUE 时，选择用于确定并行区域所用线程数的方法。可能的值：<br>• tcm：从 Thread Composability Manager（线程可组合性管理器）请求线程。<br>• load_balance：尽量避免使用超过机器上可用执行单元的线程数。<br>• thread_limit：尽量避免使用超过机器上总执行单元的线程数。</td>
+</tr>
+<tr>
+<td>KMP_HIDDEN_HELPER_AFFINITY（Linux）</td>
+<td>noverbose,warnings,granularity=core,none</td>
+<td>使运行时库能够将隐藏辅助线程（hidden helper thread）绑定到物理处理单元。<br>你必须在第一个隐藏辅助任务、并行区域或某些 API 调用（包括 omp_get_max_threads()、omp_get_num_procs() 和任何亲和性 API 调用）之前设置此环境变量。有关此环境变量的详细信息，请参阅 Thread Affinity Interface（线程亲和性接口）。<br>此环境变量的语法与 KMP_AFFINITY 等效，区别在于此环境变量不支持 reset/noreset 和 respect/norespect 修饰符。</td>
+</tr>
+<tr>
+<td>KMP_HOT_TEAMS_MAX_LEVEL</td>
+<td>1</td>
+<td>设置线程团队保持 hot（热）状态的最大嵌套级别。<br><strong>注意：</strong> hot team 是经过优化以便后续并行区域更快复用的线程团队。在 hot team 中，线程保持就绪状态以执行下一个并行区域；与此相反，cold team（冷团队）在每个并行区域之后被释放，其线程进入公共线程池。<br>对于 2 及以上的值，应启用嵌套并行（nested parallelism）。</td>
+</tr>
+<tr>
+<td>KMP_HOT_TEAMS_MODE</td>
+<td>0</td>
+<td>指定当 hot team 中的线程数减少时的运行时行为。<br>可能的值：<br>• 0：多余线程被释放并放入公共线程池。<br>• 1：多余线程保留在团队中作为储备，以便在后续并行区域中更快地复用。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 630 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>环境变量</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KMP_HW_SUBSET</td>
+<td>如果省略，默认值为使用所有可用的硬件资源。</td>
+<td>为硬件拓扑层次结构指定可用硬件资源的子集。<br>该子集按从上到下、每个上层单元中的单元数来指定。例如，它可以指定与 OpenMP 应用程序一起使用的插槽（socket，顶层单元）数量、每个插槽的核心数以及每个核心的线程数。它是编写复杂的显式亲和性设置或受限进程亲和性掩码的便捷替代方案。<br>你还可以指定偏移值来设置使用哪些资源。可用时，你可以指定属性（attribute）来选择不同的资源子集。<br>当 KMP_TOPOLOGY_METHOD=hwloc 时，可以使用扩展语法。根据检测到的资源，你可能能够指定其他资源，例如 NUMA 节点和共享某些缓存级别的硬件资源组。<br><strong>基本语法注意事项</strong><br><code>[:][num_units]ID[@offset][:attribute] [,[num_units]ID[@offset][:attribute]...]</code><br>• 可以在语法开头指定可选冒号（:）以指定显式硬件子集。默认为隐式硬件子集。<br>• num_units 可以是正整数（请求精确数量的资源），也可以是星号（<em>，表示使用该层的所有可用资源，例如使用每个插槽的所有核心）。如果未指定 num_units，则假定为星号（</em>）语义。<br>• ID 是以下受支持 ID 之一。ID 不区分大小写：<br>　• C：num_units 指定每个裸片（die，如果有）或每个插槽的请求核心数。<br>　• D：num_units 指定每个插槽的请求裸片数。<br>　• S：num_units 指定请求的插槽数。<br>　• T：num_units 指定每个核心的请求硬件线程数。<br>• offset 是要跳过的单元数（可选）。<br>• attribute 是用于区分特定层资源的属性（可选）。<br>这仅适用于具有 Intel® Hybrid Technology 的机器上的核心层。用户可用的属性有：<br>　• 核心类型（Core type）：intel_atom 或 intel_core<br>　• 核心效率（Core efficiency）：指定为 effnum，其中 num 是 0 到机器拓扑中检测到的核心效率数减一之间的数字。例如：eff0。效率数字越大，核心性能越高。核心效率的数量可能多于核心类型，可通过设置 KMP_AFFINITY=verbose 查看。<br><strong>注意：</strong> 硬件缓存可以指定为一个单元，例如 L2 表示 L2 缓存，或 LL 表示最后一级缓存（last level cache）。<br><strong>使用 KMP_TOPOLOGY_METHOD=hwloc 的扩展语法注意事项</strong><br>如果检测到，可以指定其他 ID。例如：<br>• N：num_units 指定每个上层单元（例如：每个插槽）的请求 NUMA 节点数。<br>• TI：num_units 指定每个上层单元（例如：每个 NUMA 节点）使用的请求瓦片（tile）数。<br>当在 KMP_HW_SUBSET 中指定任何 numa 或 tile 单元时，KMP_TOPOLOGY_METHOD 会自动设置为 hwloc，因此无需显式设置它。<br>对于显式硬件子集，如果子集中省略了运行时检测到的一个或多个拓扑层，则会忽略这些拓扑层。子集中仅使用显式指定的拓扑层。<br>对于隐式硬件子集，意味着插槽、核心和线程拓扑类型应包含在子集中。其他拓扑层不会隐式包含，如果未在子集中指定则会被忽略。由于插槽、核心和线程拓扑类型始终包含在隐式硬件子集中，因此当它们被省略时，假定应使用该类型的所有可用资源。隐式硬件子集是默认设置。<br>运行时库会打印警告，并且在以下情况下忽略 KMP_HW_SUBSET 的设置：<br>• 指定了资源，但所选的拓扑检测方法不支持检测该资源，和/或<br>• 资源被指定了两次。如果属性可以区分该资源，则此条件存在例外。<br>• 属性在不可用、未在机器拓扑中检测到或相互冲突时被使用。<br>如果 OpenMP 亲和性被设置为禁用，此变量不生效。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 631 页 ——</div>
+
+<p><strong>隐式硬件子集示例：</strong></p>
+<ul>
+<li><code>2s,4c,2t</code>：使用前 2 个插槽（s0 和 s1）、每个插槽的前 4 个核心（c0 - c3）以及每个核心的前 2 个线程。</li>
+<li><code>2s@2,4c@8,2t</code>：跳过前 2 个插槽（s0 和 s1）并使用接下来的 2 个插槽（s2-s3），跳过前 8 个核心（c0-c7）并在每个插槽上使用接下来的 4 个核心（c8-c11），并且每个核心使用前 2 个线程。</li>
+</ul>
+<div class="page-marker">—— 第 632 页 ——</div>
+
+<ul>
+<li><code>5C@1,3T</code>：使用所有可用插槽，跳过第一个核心并使用接下来的 5 个核心，并且每个核心使用前 3 个线程。</li>
+<li><code>1T</code>：使用所有插槽上的所有核心，每个核心 1 个线程。</li>
+<li><code>1s, 1d, 1n, 1c, 1t</code>：使用 1 个插槽、每个插槽 1 个裸片、每个裸片 1 个 NUMA 节点、每个 NUMA mode 1 个核心、每个核心 1 个线程，最终使用单个硬件线程。</li>
+<li><code>4c:intel_atom,5c:intel_core</code>：使用所有可用插槽，并在每个插槽上使用前 4 个 Intel Atom® 处理器核心和前 5 个 Intel® Core™ 处理器核心。</li>
+<li><code>2c:eff0,3c:eff1</code>：使用所有可用插槽，并在每个插槽上使用前 2 个效率为 0 的核心和前 3 个效率为 1 的核心。</li>
+</ul>
+<p><strong>显式硬件子集示例：</strong></p>
+<ul>
+<li><code>:2s,6t</code>：精确使用前两个插槽，每个插槽 6 个线程。</li>
+<li><code>:1t@7</code>：跳过前 7 个线程（t0-t6），精确使用一个线程（t7）。</li>
+<li><code>:5c,1t</code>：精确使用前 5 个核心（c0-c4）和每个核心上的第一个线程。</li>
+</ul>
+<p>要查看设置的结果，你可以在 KMP_AFFINITY 环境变量中指定 verbose 修饰符。</p>
+<p>OpenMP 运行时库将把应用 KMP_HW_SUBSET 设置前后所发现硬件拓扑的信息输出到 stderr 流。</p>
+<p><code>KMP_HW_SUBSET=1N,1L2,1L1,1T</code> 会向 stderr 输出各种 verbose 信息，包括以下关于应用 KMP_HW_SUBSET 前后所发现硬件拓扑的行：</p>
+<ul>
+<li><code>Info #191: KMP_AFFINITY: 1 socket x 4 NUMA domains/socket x 8 tiles/NUMA domain x 2 cores/tile x 4 threads/core. (64 total cores)</code></li>
+<li><code>Info #191: KMP_HW_SUBSET 1 socket x 1 NUMA domain/socket x 1 tile/NUMA domain x 1 core/tile x 1 thread/core (1 total cores)</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>环境变量</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KMP_INHERIT_FP_CONTROL</td>
+<td>TRUE</td>
+<td>启用（TRUE）或禁用（FALSE）在每个并行区域开始时将主线程的浮点控制设置复制到 OpenMP 工作线程的浮点控制设置。</td>
+</tr>
+<tr>
+<td>KMP_LIBRARY</td>
+<td>throughput</td>
+<td>选择 OpenMP 运行时库的执行模式。此变量的取值为 serial、turnaround 或 throughput。</td>
+</tr>
+<tr>
+<td>KMP_PLACE_THREADS</td>
+<td>n/a</td>
+<td>已弃用；请改用 KMP_HW_SUBSET。</td>
+</tr>
+<tr>
+<td>KMP_SETTINGS</td>
+<td>FALSE</td>
+<td>启用（TRUE）或禁用（FALSE）在程序执行期间打印 OpenMP 运行时库环境变量。将打印两个变量列表：<br>• 用户定义的环境变量设置。<br>• OpenMP 运行时库使用的变量的有效值。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 633 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>环境变量</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KMP_STACKSIZE</td>
+<td>4m</td>
+<td>设置为每个 OpenMP 线程分配的字节数，用作其私有栈。<br>推荐大小为 16m。<br>使用可选后缀来指定字节单位或指定单位：<br>• B（bytes，字节）<br>• G（Gigabytes，千兆字节）<br>• K（Kilobytes，千字节）<br>• M（Megabytes，兆字节）<br>• T（Terabytes，太字节）<br>如果指定的值不带后缀，则假定字节单位为 K（千字节）。<br>KMP_STACKSIZE 覆盖 GOMP_STACKSIZE，而 GOMP_STACKSIZE 覆盖 OMP_STACKSIZE。</td>
+</tr>
+<tr>
+<td>KMP_TOPOLOGY_METHOD</td>
+<td>all</td>
+<td>强制 OpenMP 使用特定的机器拓扑建模方法。可能的值有：<br>• all：让 OpenMP 根据平台以及可能的其他环境变量设置选择最合适的拓扑方法。<br>• cpuid_leaf31：按 cpuid 指令的 leaf 31 规定解码 APIC 标识符。<br>• cpuid_leaf11：按 cpuid 指令的 leaf 11 规定解码 APIC 标识符。<br>• cpuid_leaf4：按 cpuid 指令的 leaf 4 规定解码 APIC 标识符。<br>• cpuinfo：如果未指定 KMP_CPUINFO_FILE，则强制 OpenMP 解析 /proc/cpuinfo 来确定拓扑（仅限 Linux）。如果按上述方式指定了 KMP_CPUINFO_FILE，OpenMP 会使用它。<br>• group（仅限 Windows）：将机器建模为 2 级映射，级别 0 指定组中的不同处理器，级别 1 指定不同的组。<br>　<strong>注意：</strong> 对 group 的支持现已弃用，将在未来的版本中移除。请改用 all。<br>• flat：将机器建模为处理器的扁平（线性）列表。<br>• hwloc：像 hwloc 库那样对机器建模。此模型最详细，包括但不限于：NUMA 节点、封装（package）、核心、硬件线程、缓存和 Windows 处理器组。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 634 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>环境变量</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KMP_USER_LEVEL_MWAIT</td>
+<td>FALSE</td>
+<td>启用（TRUE）或禁用（FALSE）使用用户级 mwait 作为将等待线程置入睡眠的替代方案（如果可用，通过 ring3 或 WAITPKG）。</td>
+</tr>
+<tr>
+<td>KMP_VERSION</td>
+<td>FALSE</td>
+<td>启用（TRUE）或禁用（FALSE）在程序执行期间打印 OpenMP 运行时库版本信息。</td>
+</tr>
+<tr>
+<td>KMP_WARNINGS</td>
+<td>TRUE</td>
+<td>启用（TRUE）或禁用（FALSE）在程序执行期间显示来自 OpenMP 运行时库的警告。</td>
+</tr>
+<tr>
+<td>LIBOMPTARGET_DEBUG</td>
+<td>0</td>
+<td>控制是否显示来自卸载（offload）运行时的调试信息。可能的值：<br>• 0：禁用。<br>• 1：显示插件操作的基本调试信息，例如设备检测、内核编译、内存复制操作、内核调用以及其他依赖插件的操作。<br>• 2：除了值 1 显示的信息外，还显示调用了哪些 GPU 运行时 API 函数以及使用了哪些参数。</td>
+</tr>
+<tr>
+<td>LIBOMPTARGET_DEVICES</td>
+<td>DEVICE</td>
+<td>控制如果设备支持子设备，如何向用户暴露子设备或子-子设备。可能的值：<br>• DEVICE | device：仅将顶级设备报告为 OpenMP 设备，并且支持 subdevice 子句。<br>• SUBDEVICE | subdevice：仅将第一级子设备报告为 OpenMP 设备，使用 subdevice 子句时程序中止。<br>• SUBSUBDEVICE | subsubdevice：仅将第二级子设备报告为 OpenMP 设备，使用 subdevice 子句时程序中止。</td>
+</tr>
+<tr>
+<td>LIBOMPTARGET_DEVICETYPE</td>
+<td>GPU</td>
+<td>选择 target 区域卸载到的设备类型。可能的值：<br>• GPU | gpu：使用 GPU 设备。<br>• CPU | cpu：使用 CPU 设备。<br>卸载插件对设备类型的支持：<br>• Level Zero 卸载插件仅支持 GPU 类型。<br>• OpenCL™ 卸载插件同时支持 GPU 和 CPU 类型。<br>• X86_64 卸载插件忽略此变量。</td>
+</tr>
+<tr>
+<td>LIBOMPTARGET_DYNAMIC_MEMORY_SIZE</td>
+<td>1</td>
+<td>设置预分配内存的大小（以 MB 为单位），用于满足设备上的内核内（in-kernel）malloc 调用。<br>可能的值：非负整数。</td>
+</tr>
+<tr>
+<td>LIBOMPTARGET_INFO</td>
+<td>0</td>
+<td>控制是否显示来自卸载运行时的基本卸载信息。可能的值：<br>• 0：禁用。<br>• 1：在进入 OpenMP 设备内核时打印所有数据参数。<br>• 2：指示映射地址何时已存在于设备映射表中。<br>• 4：如果目标卸载失败，转储设备指针映射的内容。<br>• 8：指示设备映射表中的条目何时被更改。<br>• 32：指示数据何时被复制到设备或从设备复制。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 635 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>环境变量</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LIBOMPTARGET_LEVEL_ZERO_COMMAND_MODE</td>
+<td>async</td>
+<td>当通过设置 LIBOMPTARGET_LEVEL_ZERO_USE_IMMEDIATE_COMMAND_LIST=all 完全启用立即命令列表（immediate command list）时，确定 target 区域中每个命令的执行方式。<br>此变量对集成设备（integrated device）没有影响。<br>可能的值：<br>• sync：主机等待当前提交的命令完成。<br>• async：主机不等待命令完成，同步在需要时稍后进行。<br>• async_ordered：与 async 相同，但命令执行是有序的。</td>
+</tr>
+<tr>
+<td>LIBOMPTARGET_LEVEL_ZERO_COMPILATION_OPTIONS</td>
+<td>n/a</td>
+<td>在构建原生 target 程序二进制文件时传递额外的构建选项。<br>可能的值：有效的 Level Zero 模块构建选项。</td>
+</tr>
+<tr>
+<td>LIBOMPTARGET_LEVEL_ZERO_DEFAULT_TARGET_MEM</td>
+<td>DEVICE</td>
+<td>选择 omp_target_alloc 例程返回的内存类型。可能的值：<br>• DEVICE | device：返回的内存类型为设备类型。设备拥有内存，数据移动是显式的。<br>• SHARED | shared：返回的内存类型为共享类型。主机和设备共享内存所有权，数据移动是隐式的。<br>• HOST | host：返回的内存类型为主机类型。主机拥有内存，数据移动是隐式的。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 636 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>环境变量</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LIBOMPTARGET_LEVEL_ZERO_MEMORY_POOL</td>
+<td>相当于 device,1,4,256,host,1,4,256,shared,8,4,256</td>
+<td>控制内存池配置。可能的值：<br>• 0：禁用内存池的使用。<br>• <code>&lt;PoolInfoList&gt;=&lt;PoolInfo&gt;[,&lt;PoolInfoList&gt;]</code><br>• <code>&lt;PoolInfo&gt;=&lt;MemType&gt;[,&lt;AllocMax&gt;[,&lt;Capacity&gt;[,&lt;PoolSize&gt;]]]</code><br>• <MemType> 为 all、device、host 或 shared<br>• <AllocMax> 为正整数或空<br>• <Capacity> 为正整数或空<br>• <PoolSize> 为正整数或空<br><PoolInfoList> 控制可复用内存池的配置方式。内存池是一系列内存块的列表，可以从单个块中提供至少 <Capacity> 次、大小不超过 <AllocMax> 的分配，总大小不超过 <PoolSize>。<br>当 <PoolInfoList> 仅包含 {device, host, shared} 配置的子集时，未指定的内存类型使用默认配置，并且可以通过为该内存类型的 <AllocMax> 指定 0 来禁用特定内存类型的内存池。<br>示例：<br>• <code>all,2,8,1024</code>：为所有内存类型启用内存池，可从从 Level Zero 分配的单个块中分配最多八个 2MB 块，允许的总池大小为 1GB。<br>• <code>device,1,4,512</code>：为设备内存类型启用内存池，可从从 Level Zero 分配的单个块中分配最多四个 1MB 块，允许的总池大小为 512MB。默认配置控制其他内存类型的分配。</td>
+</tr>
+<tr>
+<td>LIBOMPTARGET_LEVEL_ZERO_STAGING_BUFFER_SIZE</td>
+<td>16</td>
+<td>设置暂存缓冲区（staging buffer）大小（以 KB 为单位）。暂存缓冲区用于主机与设备之间的复制操作，作为两步复制操作的临时存储。该缓冲区仅用于独立设备（discrete device）。<br>可能的值：非负整数，其中 0 禁用暂存缓冲区的使用。</td>
+</tr>
+<tr>
+<td>LIBOMPTARGET_LEVEL_ZERO_USE_COPY_ENGINE</td>
+<td>all</td>
+<td>控制如果设备支持复制引擎（copy engine），如何使用复制引擎进行数据传输。可能的值：<br>• 0 | F | f：禁用复制引擎的使用。<br>• main：仅启用主复制引擎（如果设备支持）。<br>• link：仅启用链路复制引擎（如果设备支持）。<br>• all：启用所有复制引擎（如果设备支持）。</td>
+</tr>
+<tr>
+<td>LIBOMPTARGET_LEVEL_ZERO_USE_IMMEDIATE_COMMAND_LIST</td>
+<td>Xe HPC 设备：all<br>所有其他情况：0</td>
+<td>启用或禁用使用立即命令列表进行计算和/或内存复制操作。可能的值：<br>• 0 | F | f：禁用。<br>• compute：仅对计算启用。<br>• copy：仅对复制操作启用。<br>• all：对计算和复制操作都启用。</td>
+</tr>
+<tr>
+<td>LIBOMPTARGET_OPENCL_COMPILATION_OPTIONS</td>
+<td>n/a</td>
+<td>在从 SPIR-V* target 映像编译 target 程序时传递额外的编译选项。<br>可能的值：有效的 OpenCL™ 编译选项。</td>
+</tr>
+<tr>
+<td>LIBOMPTARGET_OPENCL_LINKING_OPTIONS</td>
+<td>n/a</td>
+<td>在链接 target 程序时传递额外的链接选项。<br>可能的值：有效的 OpenCL™ 链接选项。</td>
+</tr>
+<tr>
+<td>LIBOMPTARGET_PLUGIN</td>
+<td>LEVEL_ZERO</td>
+<td>指定卸载 target 区域时使用哪个卸载插件。可能的值：<br>• LEVEL_ZERO | LEVEL0 | level_zero | level0：使用 Intel® oneAPI Level Zero（Level Zero）卸载插件。<br>• OPENCL | opencl：使用 OpenCL™ 卸载插件。<br>• X86_64 | x86_64：使用 X86_64 插件。</td>
+</tr>
+<tr>
+<td>LIBOMPTARGET_PLUGIN_PROFILE</td>
+<td>Disabled（禁用）</td>
+<td>启用基本插件性能分析（profiling），并在程序结束时显示结果。<br>语法：<code>&lt;Value&gt;[,usec]</code>，其中 <code>&lt;Value&gt;=1 \| T \| t</code><br>如果附加了 ,usec，报告时间的单位为微秒；否则为毫秒。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 637 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>环境变量</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OCL_ICD_ENABLE_TRACE</td>
+<td>FALSE</td>
+<td>启用（TRUE）或禁用（FALSE）OpenCL™ Installable Client Driver（ICD）加载器中的跟踪机制。可能的值有：<br>• <code>OCL_ICD_ENABLE_TRACE=T</code><br>• <code>OCL_ICD_ENABLE_TRACE=1</code><br>• <code>OCL_ICD_ENABLE_TRACE=True</code></td>
+</tr>
+<tr>
+<td>OMP_AFFINITY_FORMAT</td>
+<td>'OMP: pid %P tid %i thread %n bound to OS proc set {%A}'</td>
+<td>定义显示 OpenMP 线程亲和性信息时的格式。可能的值是包含以下可用格式字段的任何字符串：<br>• %t 或 %{team_num}：omp_get_team_num() 返回的值<br>• %T 或 %{num_teams}：omp_get_num_teams() 返回的值<br>• %L 或 %{nesting_level}：omp_get_level() 返回的值<br>• %n 或 %{thread_num}：omp_get_thread_num() 返回的值<br>• %a 或 %{ancestor_tnum}：omp_get_ancestor_thread_num(omp_get_level() – 1) 返回的值<br>• %H 或 %{host}：主机设备名称<br>• %P 或 %{process_id}：进程 ID<br>• %i 或 %{native_thread_id}：平台上的原生线程 ID<br>• %A 或 %{thread_affinity}：线程可能执行的处理器 ID 列表</td>
+</tr>
+<tr>
+<td>OMP_ALLOCATOR</td>
+<td>omp_default_mem_alloc</td>
+<td>指定未指定分配器（allocator）的分配调用、指令和子句的默认分配器。<br>语法：<code>&lt;PredefinedMemAllocator&gt; \| &lt;PredefinedMemSpace&gt; \| &lt;PredefinedMemSpace&gt;:&lt;Traits&gt;</code><br><PredefinedMemAllocator> 和 <PredefinedMemSpace> 支持的值：<br>• omp_default_mem_alloc<br>• omp_default_mem_space<br>如果 libmemkind 可用且系统支持它，则支持其他值：<br>• omp_high_bw_mem_alloc<br>• omp_high_bw_mem_space<br>• omp_large_cap_mem_alloc<br>• omp_large_cap_mem_space<br>更多信息请参阅 OpenMP 规范。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 638 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>环境变量</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OMP_CANCELLATION</td>
+<td>FALSE</td>
+<td>激活指定类型的最内层封闭区域的取消（cancellation）。如果设置为 TRUE，则启用 cancel 结构和取消点的效果并激活取消。如果设置为 FALSE，则禁用取消，cancel 结构和取消点将被有效忽略。<br><strong>注意：</strong> 内部屏障（barrier）代码的工作方式会根据是否启用取消而有所不同。屏障代码应反复检查全局标志以确定取消是否已被触发。如果线程观察到取消，它应提前离开屏障并返回 1（可能唤醒其他线程）。否则，它应以返回值 0 离开屏障。<br>启用（TRUE）或禁用（FALSE）指定类型的最内层封闭区域的取消。<br>示例：OMP_CANCELLATION=TRUE</td>
+</tr>
+<tr>
+<td>OMP_DEBUG</td>
+<td>DISABLED</td>
+<td>控制 OpenMP 运行时是否收集 OMPD 库支持工具可能需要的信息。<br>可能的值：ENABLED 或 DISABLED。<br><strong>注意：</strong> 仅支持主机 OpenMP 运行时。</td>
+</tr>
+<tr>
+<td>OMP_DEFAULT_DEVICE</td>
+<td>n/a</td>
+<td>设置将在 target 区域中使用的设备。OpenMP 例程 omp_set_default_device 或 target pragma 中的 device 子句可以覆盖此变量。<br>如果不存在具有指定设备编号的设备，则代码在主机上执行。如果未设置此环境变量，则使用设备编号 0。</td>
+</tr>
+<tr>
+<td>OMP_DISPLAY_AFFINITY</td>
+<td>FALSE</td>
+<td>指示运行时在进入第一个并行区域时以及 OMP_AFFINITY_FORMAT 条目中列出的格式说明符可访问的信息发生任何变化时，显示并行区域中所有 OpenMP 线程的格式化亲和性信息。<br>可能的值：TRUE 或 FALSE</td>
+</tr>
+<tr>
+<td>OMP_DISPLAY_ENV</td>
+<td>FALSE</td>
+<td>启用（TRUE）或禁用（FALSE）向 stderr 打印 OpenMP 版本号以及与 OpenMP 环境变量关联的值。<br>可能的值是 TRUE、FALSE 或 VERBOSE。<br>示例：OMP_DISPLAY_ENV=TRUE</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 639 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>环境变量</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OMP_DYNAMIC</td>
+<td>环境变量 TCM_ENABLE=1 且 Thread Composability Manager 库可用时：TRUE<br>所有其他情况：FALSE</td>
+<td>启用（TRUE）或禁用（FALSE）线程数的动态调整。<br>示例：OMP_DYNAMIC=TRUE</td>
+</tr>
+<tr>
+<td>OMP_MAX_ACTIVE_LEVELS</td>
+<td>1</td>
+<td>程序的最大并行嵌套级别数。<br>可能的值：非负整数。</td>
+</tr>
+<tr>
+<td>OMP_MAX_TASK_PRIORITY</td>
+<td>0</td>
+<td>通过设置初始值来控制任务优先级的使用。<br>可能的值：非负整数。</td>
+</tr>
+<tr>
+<td>OMP_NESTED</td>
+<td>n/a</td>
+<td>已弃用；请改用 OMP_MAX_ACTIVE_LEVELS。</td>
+</tr>
+<tr>
+<td>OMP_NUM_TEAMS</td>
+<td>1</td>
+<td>通过设置 nteams-var ICV 来设置 teams 结构创建的团队最大数量。<br>可能的值：正整数。</td>
+</tr>
+<tr>
+<td>OMP_NUM_THREADS</td>
+<td>程序执行所在操作系统可见的处理器数量。</td>
+<td>如果应用程序中未指定其他值，则设置 OpenMP 并行区域使用的最大线程数。<br>该值可以是单个整数或数字抽象名称，在这种情况下，它为所有并行区域指定线程数。该值也可以是正整数和/或数字抽象名称的逗号分隔列表，在这种情况下，每个值指定嵌套级别上某个并行区域的线程数。<br>列表中的第一个位置表示最外层的并行嵌套级别，第二个位置表示下一个内层并行嵌套级别，依此类推。任何级别的值都可以从列表中省略。如果某个嵌套级别没有值，则应使用逗号分隔。如果省略列表中的第一个值，则表示在最外层使用线程的正常默认值。如果省略任何其他级别的值，则该级别的线程数继承自上一级别。<br>有关数字抽象名称的进一步信息，请参阅 OMP_PLACES 中的注意（NOTE）。<br>此环境变量适用于 [q 或 Q]openmp 选项。<br>语法：<code>OMP_NUM_THREADS=value[,value]*</code></td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 640 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>环境变量</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OMP_PLACES</td>
+<td>n/a</td>
+<td>指定显式有序的位置（place）列表，可以是描述一组位置的抽象名称，也可以是由非负整数描述的显式位置列表。也可以使用排除运算符 "!" 来排除紧随运算符之后的数字或位置。<br>对于显式列表，每个非负整数对应一个由操作系统定义的唯一逻辑处理器编号。在 Intel® 架构处理器上，这些非负整数对应唯一的硬件线程。可以将这些非负整数的集合视为操作系统亲和性掩码。<br>可以使用 <code>&lt;lower-bound&gt; : &lt;length&gt; : &lt;stride&gt;</code> 表示法指定区间，以表示以下数字列表：<br><code>"&lt;lower-bound&gt;, &lt;lower-bound&gt; + &lt;stride&gt;, ..., &lt;lower-bound&gt; +(&lt;length&gt;-1)*&lt;stride&gt;."</code><br>省略 <stride> 时，假定步长为 1（unit stride）。区间可以指定位置内的数字和位置序列。<br><strong># EXPLICIT LIST EXAMPLE（显式列表示例）</strong><br><code>setenv OMP_PLACES "{0,1,2,3},{4,5,6,7},{8,9,10,11},{12,13,14,15}"</code><br><code>setenv OMP_PLACES "{0:4},{4:4},{8:4},{12:4}"</code><br><code>setenv OMP_PLACES "{0:4}:4:4"</code><br>对于基于显式列表的值，如果所有数值对平台均无效，则忽略 OMP_PLACES 的值，并将其设置为表示初始线程可用所有硬件资源的单个位置。如果只有部分数值无效而部分有效，则忽略无效值并使用有效值。<br>运行时环境可识别下面列出的抽象名称：<br>• threads：每个位置对应目标机器上的单个硬件线程。<br>• cores：每个位置对应目标机器上的单个核心（具有一个或多个硬件线程）。<br>• ll_caches：每个位置对应设备上共享最后一级缓存的一组核心。<br>• numa_domains：每个位置对应一组核心，这些核心在设备上最近的内存是相同的内存，且与核心的距离相似。<br>• sockets：每个位置对应目标机器上的单个插槽（由一个或多个核心组成）。<br>根据运行时环境和机器拓扑，以下抽象名称也可能提供某些拓扑层：<br>• dice：每个位置对应目标机器上的单个裸片（die，由一个或多个核心组成）。<br>• modules：每个位置对应目标机器上的单个模块（由一个或多个核心组成）。<br>• tiles：每个位置对应目标机器上的单个瓦片（tile，由一个或多个核心组成）。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 641 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>环境变量</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OMP_PLACES</td>
+<td>n/a</td>
+<td>• l1_caches：每个位置对应目标机器上的单个 L1 缓存（由一个或多个核心组成）。<br>• l2_caches：每个位置对应目标机器上的单个 L2 缓存（由一个或多个核心组成）。<br>• l3_caches：每个位置对应目标机器上的单个 L3 缓存（由一个或多个核心组成）。<br>如果机器拓扑中可用 Intel® Hybrid Technology，则以下抽象名称也可能提供带属性的某些拓扑层：<br>• cores:&lt;attribute&gt;：其中 &lt;attribute&gt; 可以是以下之一：<br>　• 核心类型（Core type）：intel_atom 或 intel_core<br>　• 核心效率（Core efficiency）：指定为 effnum，其中 num 是 0 到机器拓扑中检测到的核心效率数减一之间的数字。示例：<br>　<code>OMP_PLACES=cores:intel_core</code><br>　<code>OMP_PLACES=cores:eff1</code><br>对于基于抽象名称的值，机器上的资源会排序，使连续资源（例如连续的核心）彼此靠近。当请求的位置数 N 少于可用数量时，运行时使用有序资源列表中的前 N 个位置。例如，在可用核心更多时请求 4 个核心，则使用前 4 个核心。当请求的位置数多于可用数量时，将使用所有位置。<br>抽象名称可以附加括号中的正数，以表示要创建的位置列表的长度，即 abstract_name(num-places)。此外，可以指定可选的 stride 参数，通过 abstract_name(num-places:stride) 生成带步长的列表。<br><strong># ABSTRACT NAMES EXAMPLE（抽象名称示例）</strong><br># Set to list of all available threads.<br><code>setenv OMP_PLACES threads</code><br># Set to list of first four threads.<br><code>setenv OMP_PLACES threads(4)</code><br># Set to list of four threads, beginning with the first thread and then skipping every other thread.<br><code>setenv OMP_PLACES threads(4:2)</code><br><strong>注意：</strong> 可以通过在上述抽象名称之一前面加上 n_ 来为某些其他 OpenMP 环境变量的值构成数字抽象名称。例如，有效的数字抽象名称是 n_cores 或 n_sockets。<br>在其他 OpenMP 环境变量中指定时，数字抽象名称会被替换为指定资源的数量。例如，如果机器上检测到 8 个核心，则 n_cores 将被替换为值 8。<br>这仅适用于明确提及支持数字抽象名称的 OpenMP 环境变量。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 642 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>环境变量</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OMP_PROC_BIND</td>
+<td>FALSE</td>
+<td>设置在相应嵌套级别的并行区域使用的线程亲和性策略。启用（TRUE）或禁用（FALSE）线程到处理器上下文的绑定。如果启用，这与指定 KMP_AFFINITY=scatter 相同。如果禁用，这与指定 KMP_AFFINITY=none 相同。<br>可能的值：<br>• TRUE<br>• FALSE<br>• 逗号分隔的列表，每个元素是以下值之一：<br>　• PRIMARY<br>　• MASTER（已弃用）<br>　• CLOSE<br>　• SPREAD<br>如果设置为 FALSE，执行环境可以在 OpenMP 位置之间移动 OpenMP 线程，线程亲和性被禁用，并行结构上的 proc_bind 子句被忽略。否则，执行环境不应在 OpenMP 位置之间移动 OpenMP 线程，线程亲和性被启用，初始线程绑定到 OpenMP 位置列表中的第一个位置。<br>如果设置为 PRIMARY，所有线程都绑定到与主线程相同的位置。如果设置为 CLOSE，线程绑定到连续的位置，靠近主线程绑定的位置。如果设置为 SPREAD，主线程的分区被细分，线程绑定到单个位置的连续子分区。<br><strong>注意：</strong><br>KMP_AFFINITY 优先于 GOMP_CPU_AFFINITY 和 OMP_PROC_BIND。<br>GOMP_CPU_AFFINITY 优先于 OMP_PROC_BIND。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 643 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>环境变量</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OMP_SCHEDULE</td>
+<td>static，未指定块大小（chunk size）</td>
+<td>设置运行时调度类型和可选的块大小。<br>示例语法：<code>OMP_SCHEDULE="[modifier:]kind[,chunk_size]"</code>，其中<br>• modifier 是 monotonic 或 nonmonotonic 之一<br>• kind 是 static、dynamic、guided 或 auto 之一<br>• chunk_size 是正整数</td>
+</tr>
+<tr>
+<td>OMP_STACKSIZE</td>
+<td>4M</td>
+<td>设置为每个 OpenMP 线程分配的字节数，用作该线程的私有栈。推荐大小为 16M。<br>使用可选后缀指定字节单位：<br>• B（bytes，字节）<br>• G（Gigabytes，千兆字节）<br>• K（Kilobytes，千字节）<br>• M（Megabytes，兆字节）<br>• T（Terabytes，太字节）<br>如果指定的值不带后缀，则假定字节单位为 K（千字节）。<br>此变量不影响用户程序创建的原生操作系统线程，也不影响执行 OpenMP 程序顺序部分的线程。<br>kmp_{set,get}_stacksize_s() 例程设置/获取该值。<br>必须在创建第一个并行区域之前从顺序部分调用 kmp_set_stacksize_s() 例程。否则，调用 kmp_set_stacksize_s() 将没有效果。<br>相关环境变量：KMP_STACKSIZE（覆盖 OMP_STACKSIZE）。<br>语法：<code>OMP_STACKSIZE=value</code></td>
+</tr>
+<tr>
+<td>OMP_TARGET_OFFLOAD</td>
+<td>DEFAULT</td>
+<td>控制卸载 target 区域时的程序行为。<br>可能的值：<br>• MANDATORY：如果遇到设备结构或设备内存例程且设备不可用或不支持，则终止程序执行。<br>• DISABLED：禁用向设备的 target 卸载，执行在主机上进行。<br>• DEFAULT：如果设备可用且受支持，则启用 target 卸载。</td>
+</tr>
+<tr>
+<td>OMP_TEAMS_THREAD_LIMIT</td>
+<td>&lt;NumberOfProcessors&gt; / &lt;nteams-var ICV&gt;</td>
+<td>设置 teams 结构创建的每个团队中使用的 OpenMP 线程最大数量。<br>可能的值：正整数或数字抽象名称。有关数字抽象名称的进一步信息，请参阅 OMP_PLACES 中的注意（NOTE）。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 644 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>环境变量</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OMP_THREAD_LIMIT</td>
+<td>无强制限制</td>
+<td>限制 OpenMP 争用组（contention group）中同时执行的线程数。该值可以是正整数或数字抽象名称。有关数字抽象名称的进一步信息，请参阅 OMP_PLACES 中的注意（NOTE）。<br>如果达到此限制，且另一个原生操作系统线程遇到 OpenMP API 调用或结构，程序可能会以错误消息中止。如果在 OpenMP 并行区域开始时达到此限制，可能会生成一次性警告消息，指示团队（team）中的线程数已减少，但程序将继续执行。<br>此环境变量仅用于使用 [q 或 Q]openmp 选项编译的程序。<br>omp_get_thread_limit() 例程返回该限制的值。<br>相关环境变量：KMP_ALL_THREADS（覆盖 OMP_THREAD_LIMIT）。<br>示例语法：OMP_THREAD_LIMIT=value</td>
+</tr>
+<tr>
+<td>OMP_TOOL_ENABLED</td>
+<td>—</td>
+<td>控制 OpenMP 运行时是否尝试注册使用 OpenMP 工具（OMPT）接口的第一方工具（first-party tool）。<br>可能的值：ENABLED 或 DISABLED。<br><strong>注意：</strong> 仅支持主机 OpenMP 运行时。</td>
+</tr>
+<tr>
+<td>OMP_TOOL_LIBRARIES</td>
+<td>空（Empty）</td>
+<td>设置使用 OMPT 接口的第一方工具位置的列表。该列表使用操作系统特定的路径分隔符列举可动态加载库的名称。<br><strong>注意：</strong> 仅支持主机 OpenMP 运行时。</td>
+</tr>
+<tr>
+<td>OMP_TOOL_VERBOSE_INIT</td>
+<td>DISABLED</td>
+<td>控制 OpenMP 运行时是否详细记录使用 OMPT 接口的工具的注册过程。<br>可能的值：<br>• DISABLED：不记录注册过程。<br>• STDOUT：将注册过程记录到 stdout。<br>• STDERR：将注册过程记录到 stderr。<br>• File_Name：将注册过程记录到 File_Name 指定的位置。<br><strong>注意：</strong> 仅支持主机 OpenMP 运行时。</td>
+</tr>
+<tr>
+<td>OMP_WAIT_POLICY</td>
+<td>PASSIVE</td>
+<td>决定线程在等待时是自旋（spin，ACTIVE）还是让出（yield，PASSIVE）。<br>OMP_WAIT_POLICY=ACTIVE 是 KMP_LIBRARY=turnaround 的别名，OMP_WAIT_POLICY=PASSIVE 是 KMP_LIBRARY=throughput 的别名。<br>语法：OMP_WAIT_POLICY=value</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 645 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>环境变量</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ONEAPI_DEVICE_SELECTOR</td>
+<td>参见 ONEAPI_DEVICE_SELECTOR</td>
+<td>此设备选择环境变量可用于限制运行使用 SYCL 的应用程序时可用的设备选择。它可用于将设备限制为特定类型（如 GPU 或加速器）或特定后端（如 Level Zero 或 OpenCL™）。此设备选择机制正在取代 SYCL_DEVICE_FILTER。ONEAPI_DEVICE_SELECTOR 语法与 OpenMP 共享，并且还允许选择子设备。</td>
+</tr>
+<tr>
+<td>SYCL_CACHE_DIR</td>
+<td>路径（Path）</td>
+<td>持久缓存根目录的路径。默认值为 Linux 上的 $XDG_CACHE_HOME/libsycl_cache 和 Windows 上的 %AppData%\libsycl_cache。<br>如果未设置 XDG_CACHE_HOME，则为 $HOME/.cache/libsycl_cache。<br>当这些环境变量均未设置时，SYCL 持久缓存被禁用。</td>
+</tr>
+<tr>
+<td>SYCL_CACHE_DISABLE_PERSISTENT（已弃用）</td>
+<td>Any(*)</td>
+<td>无效果。</td>
+</tr>
+<tr>
+<td>SYCL_CACHE_EVICTION_DISABLE</td>
+<td>Any(*)</td>
+<td>设置该变量时关闭缓存逐出（cache eviction）。</td>
+</tr>
+<tr>
+<td>SYCL_CACHE_IN_MEM</td>
+<td>1</td>
+<td>启用（1）或禁用（0）设备编译代码的内存内缓存。启用缓存时，SYCL 运行时尝试缓存并重用即时（JIT）编译的二进制文件。默认值为 1。</td>
+</tr>
+<tr>
+<td>SYCL_CACHE_MAX_DEVICE_IMAGE_SIZE</td>
+<td>1GB</td>
+<td>缓存的设备映像的最大大小（以字节为单位）。过大的内核（kernel）可能会过快占满磁盘。默认值为 1 GB。</td>
+</tr>
+<tr>
+<td>SYCL_CACHE_MAX_SIZE</td>
+<td>正整数</td>
+<td>当缓存映像的总大小超过该值（以兆字节为单位，默认值为 8 192，即 8 GB）时触发缓存逐出。设置为 0 可禁用基于大小的缓存逐出。</td>
+</tr>
+<tr>
+<td>SYCL_CACHE_MIN_DEVICE_IMAGE_SIZE</td>
+<td>0</td>
+<td>适合缓存在磁盘上的设备代码映像的最小大小（以字节为单位），因为磁盘访问操作可能比对其执行 JIT 编译花费更多时间。默认值为 0，即缓存所有映像。</td>
+</tr>
+<tr>
+<td>SYCL_CACHE_PERSISTENT</td>
+<td>Off</td>
+<td>控制持久设备编译代码缓存。设置为 1 时启用，设置为 0 时关闭。启用缓存时，SYCL 运行时将尝试缓存并重用 JIT 编译的二进制文件。默认关闭。</td>
+</tr>
+<tr>
+<td>SYCL_CACHE_THRESHOLD</td>
+<td>正整数</td>
+<td>缓存逐出阈值（以天为单位，默认值为 7，即 1 周）。设置为 0 可禁用基于时间的缓存逐出。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 646 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>环境变量</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SYCL_DEVICE_ALLOWLIST</td>
+<td>参见 SYCL_DEVICE_ALLOWLIST</td>
+<td>过滤掉与指定模式不匹配的设备。<br>• BackendName 接受 host、opencl、level_zero 或 cuda。<br>• DeviceType 接受 host、cpu、gpu 或 acc。<br>• DeviceVendorId 接受十六进制形式的 uint32_t（0xXYZW）。<br>• DriverVersion、PlatformVersion、DeviceName 和 PlatformName 接受正则表达式。<br>特殊字符（如括号）必须转义。DPC++ 运行时仅选择满足上述值和正则表达式（RegEx）的设备。可以使用管道符号（|）指定多个设备。</td>
+</tr>
+<tr>
+<td>SYCL_DEVICE_FILTER（已弃用）</td>
+<td>backend:device_type:device_num</td>
+<td>请改用 ONEAPI_DEVICE_SELECTOR 环境变量。</td>
+</tr>
+<tr>
+<td>SYCL_DISABLE_PARALLEL_FOR_RANGE_ROUNDING</td>
+<td>Any(*)</td>
+<td>禁用 parallel_for 调用范围自动向上取整。</td>
+</tr>
+<tr>
+<td>SYCL_EAGER_INIT</td>
+<td>0</td>
+<td>通过指定非零值启用。告诉 SYCL 运行时在对象构造时尽可能多地完成初始化，而不是在运行时进行惰性初始化（lazy initialization）。这可能意味着在预热阶段做一些冗余工作，但可确保在后续的热路径（hot）和可报告路径（reportable）上实现尽可能快的执行。它还指示 PI 插件执行相同的操作。默认值为 0。</td>
+</tr>
+<tr>
+<td>SYCL_ENABLE_DEFAULT_CONTEXTS</td>
+<td>1 或 0</td>
+<td>启用（1）或禁用（0）在 SYCL 运行时中创建默认平台上下文（context）。每个平台的默认上下文包含该平台中的所有设备。更多信息请参阅 Platform Default Contexts 扩展。在 Linux 上默认启用，在 Windows 上默认禁用。</td>
+</tr>
+<tr>
+<td>SYCL_ENABLE_FUSION_CACHING</td>
+<td>1</td>
+<td>启用（1）或禁用（0）内核融合（kernel fusion）的 JIT 编译缓存。缓存可避免在相同的内核序列被多次融合时重复运行 JIT 编译管线。默认值为 1。</td>
+</tr>
+<tr>
+<td>SYCL_ENABLE_PCI</td>
+<td>1</td>
+<td>设置为 1 时，使用 Level Zero 后端时可获取 GPU PCI 地址。保留此选项是为了兼容性原因，并立即被弃用。默认值为 1。</td>
+</tr>
+<tr>
+<td>SYCL_PI_LEVEL_ZERO_DISABLE_USM_ALLOCATOR</td>
+<td>Any(*)</td>
+<td>在 Level Zero 插件中禁用 USM 分配器（每次内存请求将直接发送到 Level Zero 运行时）。</td>
+</tr>
+<tr>
+<td>SYCL_PI_LEVEL_ZERO_TRACK_INDIRECT_ACCESS_MEMORY</td>
+<td>Any(*)</td>
+<td>在 Level Zero 插件中启用对具有间接访问的内核的支持以及相应的内存分配延迟释放。</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 647 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>环境变量</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SYCL_REDUCTION_PREFERRED_WORKGROUP_SIZE</td>
+<td>参见 SYCL_REDUCTION_PREFERRED_WORKGROUP_SIZE</td>
+<td>控制归约（reduction）的首选工作组大小。</td>
+</tr>
+<tr>
+<td>SYCL_RT_WARNING_LEVEL</td>
+<td>0</td>
+<td>警告级别越高，运行时库可能打印的警告和性能提示越多。默认值为 0，表示不允许运行时库输出任何警告/提示消息。值 1 启用来自设备运行时/代码生成（codegen）的性能警告。大于 1 的值保留供将来使用。</td>
+</tr>
+<tr>
+<td>SYCL_UR_USE_LEVEL_ZERO_V2</td>
+<td>整数</td>
+<td>启用（1）或禁用（0）使用 Level Zero 适配器的预览版本，该版本具有重新设计的架构，旨在针对不同的队列模式（立即/批处理、有序/无序）优化性能。此版本有望降低运行时开销，目前仅支持立即、有序模式。</td>
+</tr>
+<tr>
+<td>SYCL_USM_HOSTPTR_IMPORT</td>
+<td>整数</td>
+<td>通过指定非零值启用。使用主机指针创建的缓冲区将导致主机数据提升到 USM，从而提高数据传输性能。要使用此功能，还需设置 SYCL_HOST_UNIFIED_MEMORY=1。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>注意：</strong> Any(*) 表示该环境变量在设置为任何非空值（non-null value）时生效。</p>
+<p><strong>注意：</strong> 某些环境变量同时适用于 Intel® 微处理器和非 Intel 微处理器，但在 Intel® 微处理器上执行的可能优化可能多于非 Intel 微处理器。</p>
+<p>另请参阅
+- qopenmp、Qopenmp 编译器选项
+- 线程亲和性接口（Thread Affinity Interface）</p>
+<h2 id="pass-options-to-the-linker">向链接器传递选项（Pass Options to the Linker）<a class="headerlink" href="#pass-options-to-the-linker" title="Permanent link">&para;</a></h2>
+<h3 id="specify-linker-options">指定链接器选项（Specify Linker Options）<a class="headerlink" href="#specify-linker-options" title="Permanent link">&para;</a></h3>
+<p>本主题介绍可让你控制和定制使用工具与库进行链接，并定义链接器输出的选项。</p>
+<p><strong>注意：</strong> 从 2024.0 版本开始，使用 Clang -mllvm 标志指定的选项不再传递给链接器选项处理。请改用 -Wl 选项向链接器传递选项。例如，要将 -lto-debug-options 选项传递给链接器，请使用：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>-Wl,-plugin-opt,-lto-debug-options
+</code></pre></div>
+<div class="page-marker">—— 第 648 页 ——</div>
+
+<p><strong>Linux</strong></p>
+<p>本节介绍在编译时指定、在链接时生效以定义 ld 链接器输出的选项。有关链接器的更多信息，请参阅 ld 手册页。</p>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-Ldirectory</td>
+<td>指示链接器在 directory 中搜索库。</td>
+</tr>
+<tr>
+<td>-Qoption,tool,list</td>
+<td>将参数列表传递给编译序列中的另一个程序，例如汇编器或链接器。</td>
+</tr>
+<tr>
+<td>-shared</td>
+<td>指示编译器构建动态共享对象（Dynamic Shared Object，DSO）而不是可执行文件。</td>
+</tr>
+<tr>
+<td>-shared-libgcc</td>
+<td>-shared-libgcc 与 -static-libgcc 的效果相反。使用该选项时，GNU 标准库以动态方式链接，允许用户在使用 -static 选项时覆盖静态链接行为。<br><strong>注意：</strong> 默认情况下，所有 C++ 标准库和支持库都以动态方式链接。</td>
+</tr>
+<tr>
+<td>-shared-intel</td>
+<td>指定所有 Intel 提供的库都应动态链接。</td>
+</tr>
+<tr>
+<td>-static</td>
+<td>使可执行文件将所有库以静态方式链接，而不是动态链接。<br>不使用 -static 时：<br>• 链接 /lib/ld-linux.so.2<br>• 所有其他库以动态方式链接<br>使用 -static 时：<br>• 不链接 /lib/ld-linux.so.2<br>• 所有其他库以静态方式链接</td>
+</tr>
+<tr>
+<td>-static-libgcc</td>
+<td>此选项使 GNU 标准库以静态方式链接。</td>
+</tr>
+<tr>
+<td>-static-intel</td>
+<td>此选项使 Intel 提供的库以静态方式链接。它是 -shared-intel 的反义选项。</td>
+</tr>
+<tr>
+<td>-Wl,optlist</td>
+<td>此选项将逗号分隔的选项列表（optlist）传递给链接器。</td>
+</tr>
+<tr>
+<td>-Xlinker val</td>
+<td>此选项将值（val）直接传递给链接器，例如链接器选项、对象或库。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Windows</strong></p>
+<p>本节介绍在编译时指定、在链接时生效的选项。</p>
+<div class="page-marker">—— 第 649 页 ——</div>
+
+<p><strong>注意：</strong> 链接器选项对 SYCL 内核（kernel）无效，但对主机代码有效（包括用于链接器选项的 pragma）。</p>
+<p>你可以在编译时使用 link 选项将选项专门传递给链接器。例如：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>icx a.cpp libfoo.lib /link -delayload:comct132.dll
+</code></pre></div>
+<p>编译器能识别 libfoo.lib 是应与 a.cpp 一起链接的库，因此它不需要跟在命令行的 link 选项之后。</p>
+<p>但是，编译器不能识别 -delayload:comct132.dll，因此使用 link 选项将该选项导向链接阶段：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>#pragma comment(linker, &quot;/defaultlib:mylib.lib&quot;)
+</code></pre></div>
+<p>在 C++ 中，你可以使用 Qoption 选项将选项传递给各种工具，包括链接器。你也可以使用 #pragma comment 向链接器传递选项。例如：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>#pragma comment(lib, &quot;mylib.lib&quot;)
+</code></pre></div>
+<p>请注意，上面两个 #pragma 示例都指示编译器在链接时链接 mylib.lib。</p>
+<h2 id="specify-alternate-tools">指定替代工具（Specify Alternate Tools）<a class="headerlink" href="#specify-alternate-tools" title="Permanent link">&para;</a></h2>
+<p>本节内容不适用于 SYCL。</p>
+<p>使用 Qoption 选项将由 optlist 指定的选项传递给某个工具，其中 optlist 是以逗号分隔的选项列表。此命令的语法为：</p>
+<p><strong>Linux</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>-Qoption,tool,optlist
+</code></pre></div>
+<p><strong>Windows</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>/Qoption,tool,optlist
+</code></pre></div>
+<p>其中</p>
+<ul>
+<li>tool 指定哪个编译工具接收 optlist</li>
+<li>optlist 指示指定程序的一个或多个有效参数字符串。如果参数是命令行选项，则必须包含连字符。如果参数包含空格或制表符，则整个参数必须用引号字符（""）括起来。多个参数用逗号分隔。</li>
+</ul>
+<h2 id="use-configuration-files">使用配置文件（Use Configuration Files）<a class="headerlink" href="#use-configuration-files" title="Permanent link">&para;</a></h2>
+<p>你可以通过使用配置文件自动输入命令行条目，减少输入命令行选项所花费的时间。每次运行 Intel® oneAPI DPC++/C++ 编译器时，都会自动处理配置文件。你可以将任何有效的命令行选项插入配置文件中。编译器按出现顺序处理配置文件中的选项，然后是调用编译器时指定的命令行选项。</p>
+<p><strong>注意：</strong> 每次运行编译器时都会执行配置文件中的选项。如果不同项目对选项有不同的要求，请使用响应文件（Using Response Files）。</p>
+<div class="page-marker">—— 第 650 页 ——</div>
+
+<h3 id="sample-configuration-files">配置文件示例（Sample Configuration Files）<a class="headerlink" href="#sample-configuration-files" title="Permanent link">&para;</a></h3>
+<p>默认配置文件 icx.cfg 和 icpx.cfg（Linux）或 icx.cfg（Windows）位于与编译器可执行文件相同的目录中。如果你想使用不同于默认的配置文件，可以使用 ICCCFG/ICPCCFG 环境变量（Linux）或 ICLCFG 环境变量（Windows）来指定另一个配置文件的位置。</p>
+<p><strong>注意：</strong> 每次你指示编译器使用不同的配置文件时，默认配置文件将被忽略。</p>
+<p>以下示例说明了基本的配置文件。</p>
+<p><strong>Linux</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>## Sample icpx.cfg file
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>  -I/my_headers 
+</code></pre></div>
+<p><strong>Windows</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>## Sample icx.cfg file
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>  /Ic:\my_headers 
+</code></pre></div>
+<p>在这些示例中，编译器读取配置文件，并在每次运行编译器时调用 I 选项，以及命令行上指定的任何选项。</p>
+<p>另请参阅
+- 受支持的环境变量（Supported Environment Variables）</p>
+<h2 id="use-response-files">使用响应文件（Use Response Files）<a class="headerlink" href="#use-response-files" title="Permanent link">&para;</a></h2>
+<p>你可以使用响应文件来：</p>
+<ul>
+<li>指定在特定编译或项目中使用的选项。</li>
+<li>将此信息保存在单独的文件中。</li>
+</ul>
+<p>你可以将响应文件作为命令行选项调用。与每次运行编译器时自动处理的配置文件不同，响应文件必须作为命令行选项调用。如果你创建了响应文件但未在命令行中指定它，则它不会被调用。</p>
+<h3 id="sample-response-files">响应文件示例（Sample Response Files）<a class="headerlink" href="#sample-response-files" title="Permanent link">&para;</a></h3>
+<p><strong>Linux</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>vi response1.txt 
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>  -fp-model=precise  
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>vi response2.txt 
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>  -O0
+</code></pre></div>
+<p><strong>Windows</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>notepad response1.txt
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>  /fp:precise 
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>notepad response2.txt 
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>  /O0 
+</code></pre></div>
+<p>你可以使用响应文件来减少输入命令行选项所花费的时间，并通过自动输入命令行条目来确保一致性。使用单独的响应文件来维护特定项目的选项。</p>
+<div class="page-marker">—— 第 651 页 ——</div>
+
+<p>选项或文件名可以放在响应文件的一行中。同一命令行中可以引用多个响应文件。以下示例显示如何在命令行中指定响应文件：</p>
+<p><strong>Linux</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>  icpx @response1.txt prog1.cpp @response2.txt prog2.cpp
+</code></pre></div>
+<p><strong>Windows</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>  icx @response1.txt prog1.cpp @response2.txt prog2.cpp
+</code></pre></div>
+<p><strong>注意：</strong> 响应文件的名称前面必须加上 at 符号（@）。</p>
+<p>另请参阅
+- 使用配置文件（Using Configuration Files）</p>
+<h2 id="linux-global-symbols-and-visibility-attributes-for-linux">Linux<em> 的全局符号与可见性属性（Global Symbols and Visibility Attributes for Linux</em>）<a class="headerlink" href="#linux-global-symbols-and-visibility-attributes-for-linux" title="Permanent link">&para;</a></h2>
+<p>全局符号（global symbol）是在声明它的编译单元（单个源文件及其包含文件）外部可见的符号。在 C/C++ 中，这意味着任何在文件级别声明而没有 static 关键字的符号。例如：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w">        </span><span class="c1">// global data definition </span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="k">extern</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="p">;</span><span class="w">     </span><span class="c1">// global data reference </span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="kt">int</span><span class="w"> </span><span class="nf">five</span><span class="p">()</span><span class="w">        </span><span class="c1">// global function definition </span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="k">extern</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">four</span><span class="p">();</span><span class="w"> </span><span class="c1">// global function reference</span>
+</code></pre></div>
+<p>一个完整的程序由一个主程序文件以及可能的一个或多个可共享对象（.so）文件组成，这些文件包含主程序引用的数据或函数的定义。类似地，可共享对象可能引用在其他可共享对象中定义的数据或函数。可共享对象之所以如此命名，是因为如果多个同时执行的进程将该可共享对象映射到其虚拟内存中，则对象的只读部分在物理内存中只有一个副本。主程序文件及其引用的任何可共享对象统称为程序的组件。</p>
+<p>编译单元中的每个全局符号定义或引用都具有一个可见性属性（visibility attribute），用于控制如何（或是否）从定义它的组件外部引用它。可见性属性接受以下五个关键字值之一：</p>
+<ul>
+<li>external：编译器必须将该符号视为在另一个组件中定义。对于定义来说，这意味着编译器必须假定该符号将被另一个组件中的同名定义覆盖（抢占，preempted）。请参阅符号抢占（Symbol Preemption）。如果函数符号具有 external 可见性，编译器知道必须间接调用它，并且可以内联间接调用存根（stub）。</li>
+<li>default：其他组件可以引用该符号。此外，该符号定义可以被另一个组件中的同名定义覆盖（抢占）。</li>
+<li>protected：其他组件可以引用该符号，但不能被另一个组件中的同名定义抢占。</li>
+<li>hidden：其他组件不能直接引用该符号。但是，它的地址可能会被间接传递给其他组件（例如，作为对另一个组件中函数的调用的参数，或者通过将其地址存储在另一个组件中的函数引用的数据项中）。</li>
+<li>internal：该符号不能在其定义组件外部被引用，无论是直接还是间接。</li>
+</ul>
+<p>静态局部符号（在 C/C++ 中，在文件作用域或其他地方用 static 关键字声明）通常具有 hidden 可见性——它们不能被其他组件直接引用（同样，也不能被同一组件中的其他编译单元直接引用），但可能被间接引用。</p>
+<div class="page-marker">—— 第 652 页 ——</div>
+
+<p><strong>注意：</strong> 可见性同时适用于引用和定义。符号引用的可见性属性是对应定义将具有该可见性的断言。</p>
+<h3 id="specify-symbol-visibility-explicitly">显式指定符号可见性（Specify Symbol Visibility Explicitly）<a class="headerlink" href="#specify-symbol-visibility-explicitly" title="Permanent link">&para;</a></h3>
+<p>你可以使用数据或函数声明上的可见性属性显式设置单个符号的可见性。例如：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="n">__attribute__</span><span class="w"> </span><span class="p">((</span><span class="n">visibility</span><span class="p">(</span><span class="s">&quot;default&quot;</span><span class="p">)));</span><span class="w"> </span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="kt">void</span><span class="w"> </span><span class="n">__attribute__</span><span class="w"> </span><span class="p">((</span><span class="n">visibility</span><span class="p">(</span><span class="s">&quot;hidden&quot;</span><span class="p">)))</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{...}</span><span class="w"> </span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="k">extern</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">y</span><span class="p">()</span><span class="w"> </span><span class="n">__attribute__</span><span class="w"> </span><span class="p">((</span><span class="n">visibility</span><span class="p">(</span><span class="s">&quot;protected&quot;</span><span class="p">)));</span>
+</code></pre></div>
+<p>可见性声明属性的值会覆盖 -fpic 或 -fno-common 选项设置的默认值。</p>
+<h2 id="save-compiler-information-in-your-executable">在可执行文件中保存编译器信息（Save Compiler Information in Your Executable）<a class="headerlink" href="#save-compiler-information-in-your-executable" title="Permanent link">&para;</a></h2>
+<p><strong>Linux</strong></p>
+<p>要查看存储在目标文件中的信息，请使用 objdump 命令。例如：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>objdump -sj comment a.out
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>strings -a a.out | grep comment:
+</code></pre></div>
+<p><strong>Windows</strong></p>
+<p>要查看以字符串格式存储在目标文件中的链接器指令，请使用 link 命令。例如：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>link /dump /directives filename.obj
+</code></pre></div>
+<p>在输出中，?-comment 链接器指令显示编译器版本信息。要搜索可执行文件中的编译器信息，请使用 findstr 命令。例如，要搜索包含子字符串 "Compiler" 的任何字符串：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>findstr &quot;Compiler&quot; filename.exe
+</code></pre></div>
+<h2 id="link-debug-information">链接调试信息（Link Debug Information）<a class="headerlink" href="#link-debug-information" title="Permanent link">&para;</a></h2>
+<p><strong>Linux</strong></p>
+<p>在编译时使用 g 选项告诉编译器在目标文件中生成符号化调试信息。</p>
+<p>使用 gsplit-dwarf 选项创建一个包含 DWARF 调试信息的单独目标文件。由于链接器不使用 DWARF 目标文件，因此这减少了链接器必须处理的调试信息量，并产生更小的可执行文件。详细信息请参阅 gsplit-dwarf。</p>
+<p><strong>Windows</strong></p>
+<p>在编译时使用 Z7 选项或在链接时使用 debug 选项告诉编译器在目标文件中生成符号化调试信息。或者，在链接时使用 Zi 选项生成在 .pdb 文件中包含调试信息的可执行文件。</p>
+<div class="page-marker">—— 第 653 页 ——</div>
+
+<h2 id="ahead-of-time-compilation">提前编译（Ahead of Time Compilation）<a class="headerlink" href="#ahead-of-time-compilation" title="Permanent link">&para;</a></h2>
+<p>提前编译（Ahead of Time，AOT）是开发周期或分发阶段的有用功能。当你在应用程序执行时预先知道目标设备是什么时，AOT 功能提供以下好处：</p>
+<ul>
+<li>运行应用程序时无需额外的编译时间。</li>
+<li>不会遇到由于针对目标进行编译而导致的即时（JIT）编译错误。任何错误都应在 AOT 期间发现并解决。</li>
+<li>在交付给最终用户之前，可以在目标设备上按原样测试最终代码。</li>
+</ul>
+<p>为特定目标设备使用 AOT 编译构建的程序将无法在不同的设备上运行。你必须在运行时检测正确的目标设备，并在目标设备不存在时报告错误。建议使用带异步异常处理程序的异常处理。</p>
+<p>SYCL 支持以下目标的 AOT 编译：Intel® CPU 和 Intel® 处理器显卡（Intel® Processor Graphics）。</p>
+<p>OpenMP 支持以下目标的 AOT 编译：Intel® 处理器显卡。</p>
+<p>有关更多信息，请观看两个视频以快速了解如何应用 JIT 和 AOT 编译选项：</p>
+<ul>
+<li>Debug Just-in-Time and Ahead-of-Time GPU Code with Intel® Distribution for GDB*</li>
+<li>Compilation Options and Debugging: Just-in-Time and Ahead-of-Time GPU Code with Intel® Distribution for GDB*</li>
+</ul>
+<h3 id="prerequisites">先决条件（Prerequisites）<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h3>
+<p>要将 GPU 作为 AOT 功能的目标，你必须安装 OpenCL™ 离线编译器（OpenCL™ Offline Compiler，OCLOC）工具。OCLOC 可以生成使用 OpenCL™（仅限 SYCL）或 Intel® oneAPI Level Zero（Level Zero）后端的二进制文件。</p>
+<p>OCLOC 不与编译器一起打包，必须单独安装。要安装 OCLOC，你需要安装 GPU 驱动程序（无论你的系统上是否有 Intel GPU）。安装说明请参阅 Installing GPU drivers。</p>
+<h3 id="requirements-for-accelerators">加速器要求（Requirements for Accelerators）<a class="headerlink" href="#requirements-for-accelerators" title="Permanent link">&para;</a></h3>
+<p>GPU：</p>
+<ul>
+<li>Intel® UDH Graphics for 11th generation Intel processors or newer（第 11 代及更新 Intel 处理器的 Intel® UDH Graphics）</li>
+<li>Intel® Iris® Xe graphics</li>
+<li>Intel® Arc™ graphics</li>
+<li>Intel® Data Center GPU Flex Series</li>
+<li>Intel® Data Center GPU Max Series</li>
+</ul>
+<h3 id="openmp-aot-aot-compilation-supported-options-for-openmp">OpenMP 支持的 AOT 编译选项（AOT Compilation Supported Options for OpenMP）<a class="headerlink" href="#openmp-aot-aot-compilation-supported-options-for-openmp" title="Permanent link">&para;</a></h3>
+<p>使用以下选项为 OpenMP 的 AOT 编译指定特定设备为目标：</p>
+<ul>
+<li>-fopenmp-target 指定设备目标</li>
+<li>-Xopenmp-target-backend 向后端工具传递选项</li>
+</ul>
+<p>选项 -Xopenmp-target-backend 是一个通用设备目标选项。如果需要多个目标（例如：-fopenmp-targets=spir64,spir64_gen），则使用 -Xopenmp-target-backend 指定的选项适用于所有目标。</p>
+<p>对于多个目标，你可以通过使用例如 Xopenmp-target-backend=spir64_gen <option> 来增加特异性。</p>
+<p>使用提前编译（AOT）时，通过 -Xopenmp-target-backend 传递的选项不是编译器选项，而是要传递给 OCLOC 的选项。</p>
+<div class="page-marker">—— 第 654 页 ——</div>
+
+<p>要在使用 AOT 时查看可以通过 -Xopenmp-target-backend 传递的选项列表，请在命令行中指定 -fsycl-help=gen。</p>
+<h3 id="sycl-aot-aot-compilation-supported-options-for-sycl">SYCL 支持的 AOT 编译选项（AOT Compilation Supported Options for SYCL）<a class="headerlink" href="#sycl-aot-aot-compilation-supported-options-for-sycl" title="Permanent link">&para;</a></h3>
+<p>使用以下选项为 SYCL 的 AOT 编译指定特定设备为目标：</p>
+<ul>
+<li>-fsycl-target 指定设备目标</li>
+<li>-Xsycl-target-backend 向后端工具传递选项</li>
+</ul>
+<p>选项 -Xsycl-target-backend 是一个通用设备目标选项。如果需要多个目标（例如：-fopenmp-targets=spir64_gen,spir64_x86_64），则使用 -Xsycl-target-backend 指定的选项适用于所有目标。</p>
+<p>对于多个目标，你可以通过使用例如 Xsycl-target-backend=spir64_gen <option> 来增加特异性。</p>
+<p>使用提前编译（AOT）时，通过 -Xsycl-target-backend 传递的选项不是编译器选项。</p>
+<p>要在使用 AOT 时查看可以通过 -Xsycl-target-backend 传递的选项列表，请在命令行中指定 -fsycl-help=gen 或 -fsycl-help=x86_64。</p>
+<h3 id="aotintel-cpu">为目标设备使用 AOT（Intel® CPU）<a class="headerlink" href="#aotintel-cpu" title="Permanent link">&para;</a></h3>
+<p><strong>注意：</strong> SYCL 编译仅适用于 C/C++ 编译器。但是，你可以使用 Fortran 编译器链接 SYCL 生成的对象。在 ifx 中使用 -fsycl 允许这样做，尽管它仅限于 spir64、spir64_gen 和 spir64_x86_64）。</p>
+<p>使用以下选项参数将 Intel® CPU 指定为 AOT 编译的目标设备：</p>
+<ul>
+<li>-fsycl-targets=spir64_x86_64</li>
+<li>-Xsycl-target-backend "-march=<arch>"，其中 <arch> 是以下之一：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>开关（Switch）</th>
+<th>显示名称（Display Name）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>avx</td>
+<td>Intel® 高级矢量扩展（Intel® Advanced Vector Extensions，Intel® AVX）</td>
+</tr>
+<tr>
+<td>avx2</td>
+<td>Intel® 高级矢量扩展 2（Intel® Advanced Vector Extensions 2，Intel® AVX2）</td>
+</tr>
+<tr>
+<td>avx512</td>
+<td>Intel® 高级矢量扩展 512（Intel® Advanced Vector Extensions 512，Intel® AVX-512）</td>
+</tr>
+<tr>
+<td>sse4.2</td>
+<td>Intel® 流式 SIMD 扩展 4.2（Intel® Streaming SIMD Extensions 4.2，Intel® SSE4.2）</td>
+</tr>
+</tbody>
+</table>
+<p>以下示例告诉编译器生成使用 Intel® AVX2 指令的代码：</p>
+<p><strong>Linux*</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>icpx -fsycl -fsycl-targets=spir64_x86_64 -Xsycl-target-backend  &quot;-march=avx2&quot; main.cpp
+</code></pre></div>
+<p><strong>Windows*</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>icx -fsycl /EHsc -fsycl-targets=spir64_x86_64 -Xsycl-target-backend  &quot;-march=avx2&quot; main.cpp
+</code></pre></div>
+<h3 id="cpu-build-an-application-with-multiple-source-files-for-cpu-targeting">构建包含多个源文件的 CPU 目标应用程序（Build an Application with Multiple Source Files for CPU Targeting）<a class="headerlink" href="#cpu-build-an-application-with-multiple-source-files-for-cpu-targeting" title="Permanent link">&para;</a></h3>
+<div class="page-marker">—— 第 655 页 ——</div>
+
+<p><strong>注意：</strong> 本节仅适用于 SYCL。</p>
+<p>编译你的普通文件（不含 SYCL 内核）以创建主机对象。然后编译包含内核代码的文件，并将其与应用程序的其余部分链接。</p>
+<p><strong>Linux</strong></p>
+<p>以下显示了一个 Linux 编译代码示例：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>icpx -c main.cpp      // This creates the host object that is used below
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>icpx -c -fsycl-targets=spir64_x86_64 -Xsycl-target-backend &quot;-march=mavx2&quot; mandel.cpp
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>icpx -fsycl-targets=spir64_x86_64 -Xsycl-target-backend &quot;-march=mavx2&quot; mandel.o main.o
+</code></pre></div>
+<p><strong>Windows</strong></p>
+<p>以下显示了一个 Windows 编译代码示例：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>icx /EHsc -c main.cpp
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>icx /EHsc -c -fsycl-targets=spir64_x86_64 -Xsycl-target-backend &quot;-march=mavx2&quot; mandel.cpp
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>icx -fsycl-targets=spir64_x86_64 -Xsycl-target-backend &quot;-march=mavx2&quot; mandel.obj main.obj
+</code></pre></div>
+<h3 id="aotintel-gpu">为集成显卡使用 AOT（Intel® GPU）<a class="headerlink" href="#aotintel-gpu" title="Permanent link">&para;</a></h3>
+<p>使用以下选项参数将 Intel® GPU 指定为 AOT 编译的目标设备：</p>
+<p><strong>OpenMP</strong></p>
+<p>选项 -Xopenmp-target-backend 是一个通用选项，使用 -Xopenmp-target-backend 提供的任何参数将应用于所有离线编译调用。这些是相关的选项和参数：</p>
+<ul>
+<li>-Xopenmp-target-backend "-device <arch>"，其中 <arch> 是目标设备</li>
+<li>-fopenmp-targets=spir64_gen</li>
+<li>-fopenmp-device-code-split=<value> 执行 OpenMP 设备代码拆分。<value> 为：</li>
+<li>per_kernel，为每个 OpenMP 内核创建一个设备代码模块</li>
+</ul>
+<p><strong>SYCL</strong></p>
+<p>选项 -Xsycl-target-backend 是一个通用选项，使用 -Xsycl-target-backend 提供的任何参数将应用于所有离线编译调用。这些是相关的选项和参数：</p>
+<ul>
+<li>-Xsycl-target-backend "-device <arch>"，其中 <arch> 是目标设备</li>
+<li>-fsycl-targets=spir64_gen</li>
+<li>-fsycl-device-code-split=<value> 选项执行 SYCL 设备代码拆分。<value> 可以是：</li>
+<li>per_kernel，为每个 SYCL 内核创建一个设备代码模块</li>
+<li>per_source，为每个源（翻译单元）创建一个设备代码模块</li>
+<li>off，禁用设备代码拆分</li>
+<li>auto，告诉编译器使用启发式方法选择最佳的设备代码拆分方式</li>
+</ul>
+<p>这是默认值，与指定不带 <value> 的 -fsycl-device-code-split 相同。</p>
+<p>要查看所安装的 OCLOC 版本支持的完整目标设备类型列表，请运行：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>ocloc compile --help
+</code></pre></div>
+<p>要查找支持的设备，请在网上帮助中查找 -device <device_type>。</p>
+<p>如果编译命令中列出了多个目标设备，编译器将为每个目标编译并创建一个 fat-binary，其中包含以这种方式生成的所有设备二进制文件。</p>
+<div class="page-marker">—— 第 656 页 ——</div>
+
+<p>受支持的 -device 模式示例：</p>
+<p><strong>Linux 的 OpenMP</strong></p>
+<ul>
+<li>要为单个目标编译，以 skl 为例，请使用：
+  <div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>icpx -fiopenmp -fopenmp-targets=spir64_gen -Xopenmp-target-backend &quot;-device skl&quot; vector-add.cpp
+</code></pre></div></li>
+<li>要为两个目标编译，以 skl 和 icllp 为例，请使用：
+  <div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>icpx -fiopenmp -fopenmp-targets=spir64_gen -Xopenmp-target-backend &quot;-device skl,icllp&quot; vector-add.cpp
+</code></pre></div></li>
+<li>要为 OCLOC 已知的所有目标编译，请使用：
+  <div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>icpx -fiopenmp -fopenmp-targets=spir64_gen -Xopenmp-target-backend &quot;-device *&quot; vector-add.cpp
+</code></pre></div>
+  或
+  <div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>icpx -fiopenmp -fopenmp-targets=spir64_gen -Xopenmp-target-backend=spir64_gen &quot;-device *&quot; vector-add.cpp
+</code></pre></div></li>
+</ul>
+<p><strong>Linux 的 SYCL</strong></p>
+<ul>
+<li>要为单个目标编译，以 skl 为例，请使用：
+  <div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>icpx -fsycl -fsycl-targets=spir64_gen -Xsycl-target-backend &quot;-device skl&quot; vector-add.cpp
+</code></pre></div></li>
+<li>要为两个目标编译，以 skl 和 icllp 为例，请使用：
+  <div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>icpx -fsycl -fsycl-targets=spir64_gen -Xsycl-target-backend &quot;-device skl,icllp&quot; vector-add.cpp
+</code></pre></div></li>
+<li>要为 OCLOC 已知的所有目标编译，请使用：
+  <div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>icpx -fsycl -fsycl-targets=spir64_gen -Xsycl-target-backend &quot;-device *&quot; vector-add.cpp
+</code></pre></div></li>
+<li>要传递多个选项以使用 OCLOC，请使用：</li>
+<li>-Xs 选项：
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>icpx -fsycl -fsycl-targets=spir64_gen -Xs &quot;-device tgllp --format zebin -options &lt;-user-option1&gt; -options &lt;-user-option2&gt;&quot; vector-add.cpp
+</code></pre></div></li>
+<li>-Xsycl-target-backend 选项：
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>icpx -fsycl -fsycl-targets=spir64_gen -Xsycl-target-backend=spir64_gen &quot;-device tgllp --format zebin -options &lt;-user-option1&gt; -options &lt;-user-option2&gt;&quot; vector-add.cpp 
+</code></pre></div></li>
+</ul>
+<p><strong>Windows 的 SYCL</strong></p>
+<ul>
+<li>要为单个目标编译，以 skl 为例，请使用：
+  <div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>icx -fsycl /EHsc -fsycl-targets=spir64_gen -Xsycl-target-backend &quot;-device skl&quot; vector-add.cpp
+</code></pre></div></li>
+<li>要为两个目标编译，以 skl 和 icllp 为例，请使用：
+  <div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>icx -fsycl /EHsc -fsycl-targets=spir64_gen -Xsycl-target-backend &quot;-device skl,icllp&quot; vector-add.cpp
+</code></pre></div></li>
+<li>要为 OCLOC 已知的所有目标编译，请使用：
+  <div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>icx -fsycl /EHsc -fsycl-targets=spir64_gen -Xsycl-target-backend &quot;-device *&quot; vector-add.cpp
+</code></pre></div>
+  或
+  <div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>icx -fsycl /EHsc -fsycl-targets=spir64_gen -Xsycl-target-backend=spir64_gen &quot;-device *&quot; vector-add.cpp
+</code></pre></div></li>
+</ul>
+<h3 id="gpu-build-an-application-with-multiple-source-files-for-gpu-targeting">构建包含多个源文件的 GPU 目标应用程序（Build an Application with Multiple Source Files for GPU Targeting）<a class="headerlink" href="#gpu-build-an-application-with-multiple-source-files-for-gpu-targeting" title="Permanent link">&para;</a></h3>
+<p>编译你的普通文件（不含 SYCL 内核）以创建主机对象。然后编译包含内核代码的文件，并将其与应用程序的其余部分链接。</p>
+<div class="page-marker">—— 第 657 页 ——</div>
+
+<p><strong>Linux</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>icpx -c main.cpp
+<a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a>icpx -fsycl -fsycl-targets=spir64_gen -Xsycl-target-backend=spir64_gen &quot;-device *&quot; mandel.o 
+<a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a>main.o
+</code></pre></div>
+<p><strong>Windows</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>icx /c main.cpp
+<a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>icx -fsycl /EHsc -fsycl-targets=spir64_gen -Xsycl-target-backend=spir64_gen &quot;-device *&quot; 
+<a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a>mandel.cpp main.obj
+</code></pre></div>
+<h3 id="microsoft-visual-studio-aotuse-aot-in-microsoft-visual-studio">在 Microsoft Visual Studio 中使用 AOT（Use AOT in Microsoft Visual Studio）<a class="headerlink" href="#microsoft-visual-studio-aotuse-aot-in-microsoft-visual-studio" title="Permanent link">&para;</a></h3>
+<p><strong>注意：</strong> 本节仅适用于 SYCL。</p>
+<p>你可以使用 Microsoft Visual Studio 进行编译和链接。设置以下标志以对 CPU 或 GPU 使用 AOT 编译：</p>
+<p>CPU：</p>
+<ul>
+<li>要编译，请在对话框中选择：Configuration Properties &gt; DPC++ &gt; General &gt; Specify SYCL offloading targets for AOT compilation。</li>
+<li>要链接，请在对话框中选择：Configuration Properties &gt; Linker &gt; General &gt; Specify CPU Target Device for AOT compilation。</li>
+</ul>
+<p>GPU：</p>
+<ul>
+<li>要编译，请在对话框中选择：Configuration Properties &gt; DPC++ &gt; General &gt; Specify SYCL offloading targets for AOT compilation。</li>
+<li>要链接，请在对话框中选择：Configuration Properties &gt; Linker &gt; General &gt; Specify GPU Target Device for AOT compilation。</li>
+</ul>
+<h3 id="gpu-available-gpu-platforms">可用 GPU 平台（Available GPU Platforms）<a class="headerlink" href="#gpu-available-gpu-platforms" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>GPU 型号（GPU Model Name）</th>
+<th>垂直细分（Vertical Segment）</th>
+<th>产品代码名称（Product Code Name）</th>
+<th>AOT 编译设备名称（AOT Compilation Device Name）</th>
+<th>兼容目标（Compatible Targets）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intel® Arc™ 140T GPU（集成于 Intel® Core™ Ultra 9 Processor 285H、Intel® Core™ Ultra 7 Processor 265H、Intel® Core™ Ultra 5 Processor 235H）</td>
+<td>移动端（Mobile）</td>
+<td>Arrow Lake-H</td>
+<td>arl-h</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 658 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>GPU 型号（GPU Model Name）</th>
+<th>垂直细分（Vertical Segment）</th>
+<th>产品代码名称（Product Code Name）</th>
+<th>AOT 编译设备名称（AOT Compilation Device Name）</th>
+<th>兼容目标（Compatible Targets）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intel® Graphics（集成于 Intel® Core™ Ultra 9 Processor 285T、Intel® Core™ Ultra 9 Processor 285K、Intel® Core™ Ultra 9 Processor 285HX、Intel® Core™ Ultra 9 Processor 285、Intel® Core™ Ultra 7 Processor 265T、Intel® Core™ Ultra 7 Processor 265K、Intel® Core™ Ultra 7 Processor 265HX、Intel® Core™ Ultra 7 Processor 265、Intel® Core™ Ultra 5 Processor 245T、Intel® Core™ Ultra 5 Processor 245K、Intel® Core™ Ultra 5 Processor 245HX、Intel® Core™ Ultra 5 Processor 245、Intel® Core™ Ultra 5 Processor 235T、Intel® Core™ Ultra 5 Processor 235）</td>
+<td>台式机/移动端（Desktop/Mobile）</td>
+<td>Arrow Lake-S</td>
+<td>mtl-u（或 arl-u、arl-s）</td>
+<td>mtl</td>
+</tr>
+<tr>
+<td>Intel® Graphics（集成于 Intel® Core™ Ultra 7 Processor 265U、Intel® Core™ Ultra 5 Processor 235U）</td>
+<td>移动端（Mobile）</td>
+<td>Arrow Lake-U</td>
+<td>mtl-u（或 arl-u、arl-s）</td>
+<td>mtl</td>
+</tr>
+<tr>
+<td>Intel® Arc™ B580 Graphics、Intel® Arc™ B570 Graphics</td>
+<td>台式机（Desktop）</td>
+<td>Battlemage</td>
+<td>bmg-g21</td>
+<td>bmg</td>
+</tr>
+<tr>
+<td>Intel® Arc™ graphics 140V（集成于 Intel® Core™ Ultra 9 Processor 288V、Intel® Core™ Ultra 7 Processor 268V、Intel® Core™ Ultra 7 Processor 266V、Intel® Core™ Ultra 7 Processor 258V、Intel® Core™ Ultra 7 Processor 256V）</td>
+<td>移动端（Mobile）</td>
+<td>Lunar Lake</td>
+<td>lnl-m</td>
+<td>bmg</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 659 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>GPU 型号（GPU Model Name）</th>
+<th>垂直细分（Vertical Segment）</th>
+<th>产品代码名称（Product Code Name）</th>
+<th>AOT 编译设备名称（AOT Compilation Device Name）</th>
+<th>兼容目标（Compatible Targets）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intel® Arc™ graphics 130V（集成于 Intel® Core™ Ultra 5 Processor 238V、Intel® Core™ Ultra 5 Processor 236V、Intel® Core™ Ultra 5 Processor 228V、Intel® Core™ Ultra 5 Processor 226V）</td>
+<td>移动端（Mobile）</td>
+<td>Lunar Lake</td>
+<td>lnl-m</td>
+<td>bmg</td>
+</tr>
+<tr>
+<td>Intel® Arc™ graphics（集成于 Intel® Core™ Ultra 9 Processor 185H、Intel® Core™ Ultra 7 Processor 165H、Intel® Core™ Ultra 7 Processor 155H、Intel® Core™ Ultra 5 Processor 135H、Intel® Core™ Ultra 5 Processor 125H）</td>
+<td>移动端（Mobile）</td>
+<td>Meteor Lake-H</td>
+<td>mtl-h</td>
+<td>mtl</td>
+</tr>
+<tr>
+<td>Intel® Arc™ graphics（集成于 Intel® Core™ Ultra 7 Processor 165HL、Intel® Core™ Ultra 7 Processor 155HL、Intel® Core™ Ultra 5 Processor 135HL、Intel® Core™ Ultra 5 Processor 125HL）</td>
+<td>嵌入式（Embedded）</td>
+<td>Meteor Lake-H</td>
+<td>mtl-h</td>
+<td>mtl</td>
+</tr>
+<tr>
+<td>Intel® Graphics（集成于 Intel® Core™ Ultra 7 Processor 165U、Intel® Core™ Ultra 7 Processor 164U、Intel® Core™ Ultra 7 Processor 155U、Intel® Core™ Ultra 5 Processor 135U、Intel® Core™ Ultra 5 Processor 134U、Intel® Core™ Ultra 5 Processor 125U）</td>
+<td>移动端（Mobile）</td>
+<td>Meteor Lake-U</td>
+<td>mtl-u（或 arl-u、arl-s）</td>
+<td>mtl</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 660 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>GPU 型号（GPU Model Name）</th>
+<th>垂直细分（Vertical Segment）</th>
+<th>产品代码名称（Product Code Name）</th>
+<th>AOT 编译设备名称（AOT Compilation Device Name）</th>
+<th>兼容目标（Compatible Targets）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intel® Graphics（集成于 Intel® Core™ Ultra 7 Processor 165UL、Intel® Core™ Ultra 7 Processor 155UL、Intel® Core™ Ultra 5 Processor 135UL、Intel® Core™ Ultra 5 Processor 125UL、Intel® Core™ Ultra 3 Processor 105UL）</td>
+<td>嵌入式（Embedded）</td>
+<td>Meteor Lake-U</td>
+<td>mtl-u（或 arl-u、arl-s）</td>
+<td>mtl</td>
+</tr>
+<tr>
+<td>Intel® MAX® 1550、Intel® MAX® 1100</td>
+<td>数据中心（Data Center）</td>
+<td>Ponte Vecchio</td>
+<td>pvc</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Intel® Flex 170</td>
+<td>数据中心（Data Center）</td>
+<td>Arctic Sound</td>
+<td>ats-m150</td>
+<td>dg2</td>
+</tr>
+<tr>
+<td>Intel® Flex 140</td>
+<td>数据中心（Data Center）</td>
+<td>Arctic Sound</td>
+<td>ats-m75</td>
+<td>dg2</td>
+</tr>
+<tr>
+<td>Intel® Arc™ A770、Intel® Arc™ A750、Intel® Arc™ A580</td>
+<td>台式机（Desktop）</td>
+<td>Alchemist</td>
+<td>acm-g10（或 dg2-g10、ats-m150）</td>
+<td>dg2</td>
+</tr>
+<tr>
+<td>Intel® Arc™ A770M、Intel® Arc™ A730M、Intel® Arc™ A550M</td>
+<td>移动端（Mobile）</td>
+<td>Alchemist</td>
+<td>acm-g10（或 dg2-g10、ats-m150）</td>
+<td>dg2</td>
+</tr>
+<tr>
+<td>Intel® Arc™ A380、Intel® Arc™ A310、Intel® Arc™ Pro A40/A50</td>
+<td>台式机（Desktop）</td>
+<td>Alchemist</td>
+<td>acm-g11（或 dg2-g11、ats-m75）</td>
+<td>dg2</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 661 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>GPU 型号（GPU Model Name）</th>
+<th>垂直细分（Vertical Segment）</th>
+<th>产品代码名称（Product Code Name）</th>
+<th>AOT 编译设备名称（AOT Compilation Device Name）</th>
+<th>兼容目标（Compatible Targets）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intel® Arc™ A370M、Intel® Arc™ A350M、Intel® Arc™ Pro A30M</td>
+<td>移动端（Mobile）</td>
+<td>Alchemist</td>
+<td>acm-g11（或 dg2-g11、ats-m75）</td>
+<td>dg2</td>
+</tr>
+<tr>
+<td>Intel® Arc™ A380E、Intel® Arc™ A370E、Intel® Arc™ A350E、Intel® Arc™ A310E</td>
+<td>嵌入式（Embedded）</td>
+<td>Alchemist</td>
+<td>acm-g11（或 dg2-g11、ats-m75）</td>
+<td>dg2</td>
+</tr>
+<tr>
+<td>Intel® UHD Graphics</td>
+<td>移动端（Mobile）</td>
+<td>Alder Lake-N</td>
+<td>adl-n</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Intel® UHD Graphics、Intel® Iris® Xe graphics</td>
+<td>移动端（Mobile）</td>
+<td>Alder Lake-P</td>
+<td>adl-p</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Intel® UHD Graphics 770/730/710</td>
+<td>移动端（Mobile）</td>
+<td>Alder Lake-S</td>
+<td>adl-s</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Intel® UHD Graphics 617/615</td>
+<td>移动端（Mobile）</td>
+<td>Amber Lake</td>
+<td>aml</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Intel® HD Graphics、Intel® HD Graphics 505/500</td>
+<td>移动端（Mobile）</td>
+<td>Apollo Lake、Broxton</td>
+<td>apl（或 bxt）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Intel® Iris® Plus graphics 655/645、Intel® UHD Graphics 630/610/P630</td>
+<td>移动端（Mobile）</td>
+<td>Coffee Lake</td>
+<td>cfl</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Intel® UHD Graphics</td>
+<td>移动端（Mobile）</td>
+<td>Comet Lake</td>
+<td>cml</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Intel® Iris® Xe MAX graphics、Intel® Iris® Xe graphics、Intel® Iris® Xe MAX 100、Intel® Server GPU SG-18M</td>
+<td>移动端/服务器端（Mobile/Server）</td>
+<td>DG1</td>
+<td>dg1</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Intel® UHD Graphics</td>
+<td>移动端（Mobile）</td>
+<td>Elkhart Lake、Jasper Lake</td>
+<td>ehl jsl</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Intel® UHD Graphics 605/600</td>
+<td>移动端（Mobile）</td>
+<td>Gemini Lake</td>
+<td>glk</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 662 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>GPU 型号（GPU Model Name）</th>
+<th>垂直细分（Vertical Segment）</th>
+<th>产品代码名称（Product Code Name）</th>
+<th>AOT 编译设备名称（AOT Compilation Device Name）</th>
+<th>兼容目标（Compatible Targets）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intel® HD Graphics、Intel® UHD Graphics、Intel® Iris® Plus Graphics</td>
+<td>移动端（Mobile）</td>
+<td>Ice Lake</td>
+<td>icllp</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Intel® HD Graphics 635、Intel® Iris® Plus Graphics 650/640、Intel® HD Graphics 630/620/P630/615/610、Intel® UHD Graphics 617/615</td>
+<td>移动端（Mobile）</td>
+<td>Kaby Lake</td>
+<td>kbl</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Intel® UHD Graphics 750/730/P750</td>
+<td>移动端（Mobile）</td>
+<td>Rocket Lake</td>
+<td>rkl</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Intel® Iris® Xe Graphics、Intel® UHD Graphics</td>
+<td>移动端（Mobile）</td>
+<td>Raptor Lake-P</td>
+<td>rpl-p</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Intel® UHD Graphics 770/730/710</td>
+<td>移动端（Mobile）</td>
+<td>Raptor Lake-S</td>
+<td>rpl-s</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Intel® HD Graphics 535/530/520/515/510/P530、Intel® Iris® Pro Graphics 580/P580、Intel® Iris® Graphics 555/550/540/P555</td>
+<td>移动端（Mobile）</td>
+<td>Intel® microarchitecture code name Skylake</td>
+<td>skl</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Intel® UHD Graphics、Intel® Iris® Xe Graphics</td>
+<td>移动端（Mobile）</td>
+<td>Tiger Lake</td>
+<td>tgllp</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Intel® UHD Graphics、Intel® UHD Graphics 620</td>
+<td>移动端（Mobile）</td>
+<td>Whiskey Lake</td>
+<td>whl</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>1 Intel、Intel 标识和 Arc 是 Intel Corporation 或其子公司的商标。</p>
+<div class="page-marker">—— 第 663 页 ——</div>
+
+<h3 id="intel-gpu-aotuse-aot-with-non-intel-gpus">与非 Intel GPU 一起使用 AOT（Use AOT with Non-Intel GPUs）<a class="headerlink" href="#intel-gpu-aotuse-aot-with-non-intel-gpus" title="Permanent link">&para;</a></h3>
+<p><strong>SYCL</strong></p>
+<p>除了以 Intel GPU 为目标外，SYCL 应用程序还可以编译一次并在各种硬件上运行，包括 AMD<em> 和 NVIDIA</em> GPU。你可以创建包含设备代码的单个二进制文件，该代码能够在 AMD GPU、NVIDIA GPU 或任何支持 SPIR-V* 的设备（包括 Intel GPU）上运行。</p>
+<p>要查看环境设置：</p>
+<ul>
+<li>参阅 Set Up Your Environment for compiling with AMD GPUs（使用 AMD GPU 编译的环境设置）。</li>
+<li>参阅 Set Up Your Environment for compiling with NVIDIA GPUs（使用 NVIDIA GPU 编译的环境设置）。</li>
+</ul>
+<p><strong>Linux 上用于 NVIDIA GPU 的 SYCL</strong></p>
+<p>要为 NVIDIA GPU 编译和运行 SYCL，以 NVIDIA sm_80 GPU 架构为例：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>icpx -fsycl -fsycl-targets=nvptx64-nvidia-cuda -Xsycl-target-backend=nvptx64-nvidia-cuda --offload-arch=sm_80 -o sycl-app sycl-app.cpp
+</code></pre></div>
+<ul>
+<li>-Xsycl-target-backend=nvptx64-nvidia-cuda 告诉标志解析器，以下标志应仅传递给 nvptx64-nvidia-cuda 目标的编译器后端。</li>
+<li>--offload-arch=sm_80 为 AOT 编译指定 NVIDIA GPU 架构（计算能力）sm_80。</li>
+</ul>
+<p><strong>注意：</strong> 此处使用的 --offload-arch=<arch> 语法与 -device <intel-arch> 语法不同，后者是用于 Intel 目标的编译器工具链所必需的。</p>
+<p><strong>Linux 上用于 AMD GPU 的 SYCL</strong></p>
+<p>要为 AMD GPU 编译和运行 SYCL，以 AMD GPU gfx90a 架构为例：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>icpx -fsycl -fsycl-targets=amdgcn-amd-amdhsa -Xsycl-target-backend=amdgcn-amd-amdhsa --offload-arch=gfx90a -o sycl-app sycl-app.cpp
+</code></pre></div>
+<ul>
+<li>-Xsycl-target-backend=amdgcn-amd-amdhsa 告诉标志解析器，以下标志应仅传递给 amdgcn-amd-amdhsa 目标的编译器后端。</li>
+<li>--offload-arch=gfx90a 为 AOT 编译指定 AMD GPU 架构 gfx90a。</li>
+</ul>
+<h3 id="using-alias-targets">使用别名目标（Using Alias Targets）<a class="headerlink" href="#using-alias-targets" title="Permanent link">&para;</a></h3>
+<p>编译器驱动程序为每个目标和架构对提供别名目标，使命令行更短、更易读。使用别名时可以省略 -Xsycl-target-backend 标志。以下示例显示如何输出包含设备代码的单个二进制文件，该代码无需任何 JIT 编译即可直接在 AMD GPU、NVIDIA GPU 和 Ponte Vecchio Intel GPU 上运行，或在任何支持 SPIR-V 且进行 JIT 编译的设备（例如 Intel 集成 GPU）上运行。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>icpx -fsycl -fsycl-targets=intel_gpu_pvc,amd_gpu_gfx90a,nvidia_gpu_sm_80 \ 
+<a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>      -o sycl-app sycl-app.cpp 
+</code></pre></div>
+<p>上面的命令等效于：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>icpx -fsycl -fsycl-targets=spir64_gen,amdgcn-amd-amdhsa,nvptx64-nvidia-cuda \ 
+<a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a>-Xsycl-target-backend=spir64_gen &#39;-device pvc&#39; \  
+<a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a>-Xsycl-target-backend=amdgcn-amd-amdhsa --offload-arch=gfx90a \ 
+<a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a>-Xsycl-target-backend=nvptx64-nvidia-cuda --offload-arch=sm_80 \ 
+<a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a>-o sycl-app sycl-app.cpp 
+</code></pre></div>
+<p>另请参阅
+- fopenmp-targets 编译器选项
+- fsycl-targets 编译器选项
+- Xsycl-target 编译器选项</p>
+<div class="page-marker">—— 第 664 页 ——</div>
+
+<ul>
+<li>Xopenmp-target 编译器选项</li>
+<li>Xs 编译器选项</li>
+</ul>
+<h2 id="device-offload-compilation-considerations">设备卸载编译注意事项（Device Offload Compilation Considerations）<a class="headerlink" href="#device-offload-compilation-considerations" title="Permanent link">&para;</a></h2>
+<p>SYCL 编译会为单个源文件生成主机和目标二进制文件。SYCL 编译流程会生成从设备编译到主机编译的文件依赖关系。这些依赖文件被视为集成文件（integration files），包含在主机端编译中。</p>
+<p>在编译原始源文件之前，会在其末尾添加一个名为集成页脚（integration footer）的文件。为实现此过程，会生成一个新的临时源文件，并将其视为编译的主机源文件。该文件是一个新的源依赖项，可能会破坏在编译期间跟踪生成文件的构建环境。这些构建环境需要在 SYCL 空间中进行配置，使额外的中间文件成为编译流程的一部分。</p>
+<p>附加文件的位置生成在公共临时文件位置，由 TMP 然后是 TEMP 环境变量指定。</p>
+<h2 id="sycl-use-a-third-party-compiler-as-a-host-compiler-for-sycl-code">使用第三方编译器作为 SYCL 代码的主机编译器（Use a Third-Party Compiler as a Host Compiler for SYCL Code）<a class="headerlink" href="#sycl-use-a-third-party-compiler-as-a-host-compiler-for-sycl-code" title="Permanent link">&para;</a></h2>
+<p>要将多种不同的编译器与 Intel® oneAPI DPC++/C++ 编译器一起使用来编译 SYCL* 代码，有三个基本规则：</p>
+<ol>
+<li>主机代码可以用任何编译器编译。</li>
+<li>包含设备代码的源文件必须使用 Intel® oneAPI DPC++/C++ 编译器编译。</li>
+<li>最终程序的链接必须使用 Intel® oneAPI DPC++/C++ 编译器完成。</li>
+</ol>
+<p>以下示例显示了将编译器与 Intel® oneAPI DPC++/C++ 编译器混合使用时这些规则的应用：</p>
+<ol>
+<li>michigan.cpp 可能包含主机和设备代码：
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>icpx -fsycl -c michigan.cpp
+</code></pre></div></li>
+<li>erie.cpp 仅包含主机代码：
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>g++ -c erie.cpp
+</code></pre></div></li>
+<li>ontario.cpp 仅包含主机代码：
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a>ifx -c ontario.f90
+</code></pre></div></li>
+<li>huron.cpp 仅包含主机代码：
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>icx -c huron.cpp
+</code></pre></div></li>
+<li>superior.cpp 可能包含主机和设备代码：
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a>icpx -fsycl -c superior.cpp
+</code></pre></div></li>
+<li>使用 Intel® oneAPI DPC++/C++ 编译器完成最终链接：
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a>icpx -fsycl -o greatlakes.out michigan.o superior.o huron.o erio.o ontario.o
+</code></pre></div></li>
+</ol>
+<p>当前不支持将另一个 SYCL* 编译器与 Intel® oneAPI DPC++/C++ 编译器混合使用。</p>
+<h3 id="external-compiler-options">外部编译器选项（External Compiler Options）<a class="headerlink" href="#external-compiler-options" title="Permanent link">&para;</a></h3>
+<p>编译器有两个选项，可让你使用外部编译器执行主机端编译。这些选项是：</p>
+<ul>
+<li>fsycl-host-compiler：告诉编译器对执行的卸载编译使用指定的编译器进行主机编译。</li>
+<li>fsycl-host-compiler-options：将选项传递给由 fsycl-host-compiler 选项指定的编译器。</li>
+</ul>
+<div class="page-marker">—— 第 665 页 ——</div>
+
+<p>以下示例显示了如何使用主机编译器生成主机对象并执行最终链接。该示例使用 GNU C++ 编译器（g++）编译主机代码，并使用 Intel® oneAPI DPC++/C++ 编译器（icpx -fsycl）编译 SYCL 代码。在示例中：</p>
+<ul>
+<li>a.cpp 包含 SYCL 代码</li>
+<li>b.cpp 包含 SYCL 代码</li>
+<li>
+<p>main.cpp 包含 C++ 代码</p>
+</li>
+<li>
+<p>按照 Build and Run a Sample Project Using the Command Line（使用命令行构建和运行示例项目）指南设置构建环境：
+   <strong>注意：</strong> 构建环境要求安装并可使用 GCC 版本 5.1 或更高版本。</p>
+</li>
+</ul>
+<p>组件目录布局：
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a>source /opt/intel/oneapi/setvars.sh
+</code></pre></div>
+   统一目录布局：
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a>source /opt/intel/oneapi/&lt;toolkit_version&gt;/oneapi-vars.sh
+</code></pre></div>
+2. 设置 SYCL 头文件位置：
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a>export INCLUDEDIR=&lt;Location of SYCL headers&gt;
+</code></pre></div>
+3. 使用 -fsycl-host-compiler 告诉编译器使用第三方编译器执行主机编译。设备编译将使用 Intel® oneAPI DPC++/C++ 编译器执行。此步骤将创建包含设备和主机代码的 fat 对象（fat objects）：
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a>icpx -fsycl -fsycl-host-compiler=g++ a.cpp -o a.o
+<a id="__codelineno-51-2" name="__codelineno-51-2" href="#__codelineno-51-2"></a>icpx -fsycl -fsycl-host-compiler=g++ b.cpp -o b.o
+</code></pre></div>
+4. 使用 G++ 编译其他 C++ 代码（或非 SYCL 代码）：
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a>g++ -std=c++17 main.cpp -c -fPIC -I$INCLUDEDIR
+</code></pre></div>
+5. 执行最终链接以创建可执行文件：
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a>icpx -fsycl main.o a.o b.o -o finalexe.exe
+</code></pre></div></p>
+<p>另请参阅
+- fsycl-host-compiler
+- fsycl-host-compiler-options</p>
+<h2 id="ccache">Ccache*<a class="headerlink" href="#ccache" title="Permanent link">&para;</a></h2>
+<p>Ccache* 是一个编译器缓存工具。它通过缓存以前的编译并在检测到正在重复进行相同的编译时加速重新编译。一个常见的使用场景是 CI/CD 系统。访问 Ccache 下载页面获取最新版本。</p>
+<h3 id="usage">用法（Usage）<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h3>
+<p>Ccache 可以在 Linux* 上与 Intel 编译器一起使用。它也可以用于使用 icpx 编译 SYCL 代码。</p>
+<h3 id="examples">示例（Examples）<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h3>
+<p>对于直接编译，请在编译命令前加上 Ccache：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a>ccache icx -c test.c
+<a id="__codelineno-54-2" name="__codelineno-54-2" href="#__codelineno-54-2"></a>ccache icpx -fsycl -c sycl_test.cpp
+</code></pre></div>
+<p>使用 CMake 时，将 CMAKE_CXX_COMPILER_LAUNCHER 设置为 Ccache：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a>cmake -DCMAKE_CXX_COMPILER=icpx -DCMAKE_CXX_COMPILER_LAUNCHER=ccache ..
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "navigation.sections", "navigation.expand", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

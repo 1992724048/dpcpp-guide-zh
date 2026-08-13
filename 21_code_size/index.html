@@ -1,0 +1,1563 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Intel oneAPI DPC++/C++ Compiler Developer Guide and Reference 2025.2 中文翻译">
+      
+      
+      
+        <link rel="canonical" href="https://1992724048.github.io/dpcpp-guide-zh/21_code_size/">
+      
+      
+        <link rel="prev" href="../20_ipo/">
+      
+      
+        <link rel="next" href="../22_opt_reports/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>21. 代码大小 - Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#function-preemptionlinux" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href=".." title="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" class="md-header__button md-logo" aria-label="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              21. 代码大小
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到暗色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到暗色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到亮色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到亮色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" class="md-nav__button md-logo" aria-label="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 简介
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_compiler_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. 编译器设置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_calling_conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. 调用约定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_compiler_options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. 编译器选项
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_floating_point/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. 浮点运算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_attributes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. 属性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07_intrinsics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 内建函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08_libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09_macros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 宏
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10_pragmas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. 编译指令
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11_errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. 错误与诊断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12_compilation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. 编译
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13_openmp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. OpenMP* 支持
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14_sycl_support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. SYCL* 支持
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15_sanitizers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 消毒器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16_level_zero/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Level Zero
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17_vectorization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. 向量化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../18_pgo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. 配置文件引导优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../19_high_level_opt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. 高级优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20_ipo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. 过程间优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. 代码大小
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. 代码大小
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#function-preemptionlinux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        内联与函数抢占（Function Preemption）（Linux）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        开发者指定的用户函数内联展开
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        另请参阅
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#methods-to-optimize-code-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        优化代码大小的方法（Methods to Optimize Code Size）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="优化代码大小的方法（Methods to Optimize Code Size）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#disable-or-decrease-the-amount-of-inlining" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        禁用或减少内联数量（Disable or Decrease the Amount of Inlining）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#strip-symbols-from-your-binaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        从二进制文件中剥离符号（Strip Symbols from Your Binaries）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-dynamically-link-intel-provided-libraries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        动态链接 Intel 提供的库（Dynamically Link Intel-provided Libraries）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exclude-unused-code-and-data-from-the-executable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        从可执行文件中排除未使用的代码和数据（Exclude Unused Code and Data from the Executable）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#disable-recognition-and-expansion-of-intrinsic-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        禁用内建函数的识别与展开（Disable Recognition and Expansion of Intrinsic Functions）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optimize-exception-handling-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        优化异常处理数据（Optimize Exception Handling Data）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#disable-loop-unrolling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        禁用循环展开（Disable Loop Unrolling）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#disable-automatic-vectorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        禁用自动向量化（Disable Automatic Vectorization）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../22_opt_reports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. 优化报告
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../23_math_library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. 数学库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../24_sycl_device_library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. SYCL* 设备库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../25_compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. 兼容性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../26_notices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. 声明与免责条款
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../26_index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#function-preemptionlinux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        内联与函数抢占（Function Preemption）（Linux）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        开发者指定的用户函数内联展开
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        另请参阅
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#methods-to-optimize-code-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        优化代码大小的方法（Methods to Optimize Code Size）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="优化代码大小的方法（Methods to Optimize Code Size）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#disable-or-decrease-the-amount-of-inlining" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        禁用或减少内联数量（Disable or Decrease the Amount of Inlining）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#strip-symbols-from-your-binaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        从二进制文件中剥离符号（Strip Symbols from Your Binaries）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-dynamically-link-intel-provided-libraries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        动态链接 Intel 提供的库（Dynamically Link Intel-provided Libraries）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exclude-unused-code-and-data-from-the-executable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        从可执行文件中排除未使用的代码和数据（Exclude Unused Code and Data from the Executable）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#disable-recognition-and-expansion-of-intrinsic-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        禁用内建函数的识别与展开（Disable Recognition and Expansion of Intrinsic Functions）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optimize-exception-handling-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        优化异常处理数据（Optimize Exception Handling Data）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#disable-loop-unrolling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        禁用循环展开（Disable Loop Unrolling）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#disable-automatic-vectorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        禁用自动向量化（Disable Automatic Vectorization）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>21. 代码大小</h1>
+
+<div class="page-marker">—— 第 809 页 ——</div>
+
+<p>代码大小（Code Size）</p>
+<p><code>-fno-builtin</code>（Linux<em>）或 <code>/Qno-builtin-&lt;name&gt;</code> 与 <code>/Oi-</code>（Windows</em>）选项会禁用内建函数（intrinsics）的内联展开，并禁用对内建函数的按名识别支持以及由此产生的优化。<code>/Qno-builtin-&lt;name&gt;</code> 选项能够禁用内建函数的内联展开，对 <code>/Oi-</code> 选项的功能进行细粒度调整——<code>/Oi-</code> 选项一旦使用会禁用几乎所有内建函数。如果你用自己实现的版本重定义了标准库例程，且你的版本与标准库例程同名，请使用这些选项。</p>
+<h3 id="function-preemptionlinux">内联与函数抢占（Function Preemption）（Linux）<a class="headerlink" href="#function-preemptionlinux" title="Permanent link">&para;</a></h3>
+<p>必须指定 <code>fpic</code> 才能使用函数抢占。默认情况下，编译器不会生成抢占所需的位置无关代码（position-independent code）。</p>
+<h3 id="_1">开发者指定的用户函数内联展开<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<p>除了支持编译器控制的内联展开的选项之外，编译器还提供了编译器选项和编译指令（pragma），允许你更精确地控制内联函数展开应在何时发生以及是否发生。</p>
+<p>编译器以中间语言单元的抽象值来衡量例程的相对大小，该抽象值近似等于将要生成的指令数量。编译器使用中间语言单元的估算值将例程和函数分类为相对较小、中等或较大的函数。随后编译器使用这些估算值决定何时内联某个函数；如果满足内联的最低标准且其他条件相同，编译器倾向于内联相对较小的函数，而不内联相对较大的函数。</p>
+<p>通常，编译器以内联为目标选择函数的依据如下：</p>
+<ul>
+<li>内联关键字：告知编译器内联指定函数。例如，<code>__inline</code>、<code>__forceinline</code>。</li>
+<li>针对过程的内联编译指令（pragma）：告知编译器在合法的情况下，内联目标过程中的调用。例如，<code>#pragma inline</code> 或 <code>#pragma forceinline</code>。</li>
+<li>用于内联的 GCC 函数属性：即使未指定任何优化级别，也告知编译器内联该函数。例如，<code>__attribute__((always_inline))</code>。</li>
+</ul>
+<h3 id="_2">另请参阅<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>debug（Linux）编译器选项</li>
+<li>debug（Windows）编译器选项</li>
+<li>fbuiltin、Oi 编译器选项</li>
+<li>fpic 编译器选项</li>
+<li>ipo、Qipo 编译器选项</li>
+<li>Zi、Z7、Zl 编译器选项</li>
+</ul>
+<h2 id="methods-to-optimize-code-size">优化代码大小的方法（Methods to Optimize Code Size）<a class="headerlink" href="#methods-to-optimize-code-size" title="Permanent link">&para;</a></h2>
+<p>本节就如何在使用 Intel 编译器的优化功能时获得更小的目标文件和更小的可执行文件提供一些指导。</p>
+<p>有两个编译器选项专门设计用于优先考虑代码大小而非性能：</p>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>结果</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Os</td>
+<td>优先考虑大小而非速度</td>
+<td>该选项启用的优化不会增大代码大小；与选项 O2 相比，它能产生更小的代码。选项 Os 会禁用一些可能以微小速度收益为代价而增大代码大小的优化。</td>
+</tr>
+<tr>
+<td>O1</td>
+<td>最小化代码大小</td>
+<td>与选项 Os 相比，选项 O1 会禁用更多通常已知会增大代码大小的优化。指定选项 O1 隐含指定选项 Os。作为减小代码大小的中间步骤，可以在指定选项 O1 之前，先用选项 O2 替换选项 O3。对于代码体量非常大、分支众多且执行时间不由循环内代码主导的应用程序，选项 O1 可能会改善其性能。</td>
+</tr>
+</tbody>
+</table>
+<p>有关本主题中提及的编译器选项的更多信息，请参阅编译器参考（Compiler Reference）中的完整说明。</p>
+<p>本主题的其余部分简要讨论其他方法，这些方法即使与选项 Os 和 O1 的默认行为相比，也可能帮助你进一步改善代码大小。</p>
+<p>需要记住的事项：</p>
+<ul>
+<li>指定选项 Os 和 O1 时，其中一些方法可能已经默认应用。本主题中提及的所有方法都可以在更高的优化级别下应用。</li>
+<li>本主题中提及的部分选项不一定会带来代码大小的缩减，它们可能根据目标代码的特性产生不同的结果（好、坏或中性）。尽管如此，这些仍是推荐尝试的方法，看看它们是否能在保持可接受性能的同时让你的二进制文件变得更小。</li>
+</ul>
+<h3 id="disable-or-decrease-the-amount-of-inlining">禁用或减少内联数量（Disable or Decrease the Amount of Inlining）<a class="headerlink" href="#disable-or-decrease-the-amount-of-inlining" title="Permanent link">&para;</a></h3>
+<p>内联（inlining）用函数体替换对函数的调用。这让编译器能够在调用方的上下文中优化被内联的代码，通常会产生更专一、性能更好的代码。这也消除了运行时调用函数的开销。</p>
+<p>然而，用函数代码替换对函数的调用通常会增大代码大小，且增大幅度可能相当可观。为了消除这种代码大小的增长，可以以牺牲内联可能带来的性能提升为代价，禁用内联。</p>
+<ul>
+<li>优点：禁用或减少此优化可以减小代码大小。</li>
+<li>缺点：禁用或减少内联很可能会牺牲性能，尤其是对于包含许多小函数的应用程序。</li>
+</ul>
+<p>使用的选项：</p>
+<p>Linux：<code>fno-inline</code></p>
+<p>Windows：<code>Ob0</code></p>
+<div class="page-marker">—— 第 810 页 ——</div>
+
+<h3 id="strip-symbols-from-your-binaries">从二进制文件中剥离符号（Strip Symbols from Your Binaries）<a class="headerlink" href="#strip-symbols-from-your-binaries" title="Permanent link">&para;</a></h3>
+<p>你可以指定一个编译器选项，在不妨碍可执行文件可用性的前提下，省略其中的调试信息和符号信息。</p>
+<ul>
+<li>优点：此方法显著减小二进制文件的大小。</li>
+<li>缺点：调试剥离后的应用程序可能非常困难。</li>
+</ul>
+<p>Linux：使用选项 <code>Wl,--strip-all</code></p>
+<p>Windows：无</p>
+<h3 id="intel-dynamically-link-intel-provided-libraries">动态链接 Intel 提供的库（Dynamically Link Intel-provided Libraries）<a class="headerlink" href="#intel-dynamically-link-intel-provided-libraries" title="Permanent link">&para;</a></h3>
+<p>默认情况下，部分 Intel 支持和性能库会静态链接到可执行文件中。因此，库代码会被链接到每一个正在构建的可执行文件中，这意味着代码被重复复制。动态链接它们可能更有利。</p>
+<ul>
+<li>优点：生成的可执行文件的性能通常不会受到显著影响。使用此选项时，原本会静态链接进每个可执行文件的库代码不会计入每个可执行文件的代码大小。这些代码将在所有使用它们的可执行文件之间共享，并且独立于这些可执行文件而可用。</li>
+<li>缺点：生成的可执行文件所依赖的库必须随可执行文件一起重新分发，才能正常工作。静态链接库时，只有实际使用到的库内容才会被链接进可执行文件。而动态库包含全部库内容。因此，如果你只需要构建和/或分发单个可执行文件，使用此选项可能并无益处。动态链接的可执行文件本身可能比静态链接的可执行文件小得多。然而，可执行文件加上共享库或 DLL 的总大小可能远大于静态链接的可执行文件的大小。</li>
+</ul>
+<p>Linux：使用选项 <code>shared-intel</code></p>
+<p>Windows：使用选项 <code>MD</code></p>
+<p>注意：选项 <code>MD</code> 会影响所有库，而不仅仅是 Intel 提供的库。</p>
+<h3 id="exclude-unused-code-and-data-from-the-executable">从可执行文件中排除未使用的代码和数据（Exclude Unused Code and Data from the Executable）<a class="headerlink" href="#exclude-unused-code-and-data-from-the-executable" title="Permanent link">&para;</a></h3>
+<p>程序中通常包含在其执行过程中从未使用到的死代码（dead code）或数据。即使编译时没有进行昂贵的整个程序的过程间分析（inter-procedural analysis）来识别死代码，也有一些编译器选项可以在链接时消除未使用的函数和数据。</p>
+<p>这种方法通常被称为函数级或数据级链接。</p>
+<ul>
+<li>优点：只有被引用的代码会保留在可执行文件中。死函数和数据会从可执行文件中剥离。对于传递给链接器的选项，它们还使链接器能够为其他可能的优化重新排列段（section）。</li>
+<li>缺点：由于每个函数或数据项都被放入单独的段中，目标代码可能会略微变大。这部分开销会在链接阶段消除。此方法需要链接器支持剥离未使用的段，并且可能会增加链接时间。</li>
+</ul>
+<p>Linux：使用选项 <code>-fdata-sections -ffunction-sections -Wl,--gc-sections</code></p>
+<p>Windows：使用选项 <code>/Gw /Gy /link /OPT:REF</code></p>
+<p>注意：选项 <code>MD</code> 会影响所有库，而不仅仅是 Intel 提供的库。</p>
+<div class="page-marker">—— 第 811 页 ——</div>
+
+<p>上面「使用的选项」示例中的这些选项会被传递给链接器：</p>
+<p>Linux：<code>Wl,--gc-sections</code></p>
+<p>Windows：<code>link /OPT:REF</code></p>
+<h3 id="disable-recognition-and-expansion-of-intrinsic-functions">禁用内建函数的识别与展开（Disable Recognition and Expansion of Intrinsic Functions）<a class="headerlink" href="#disable-recognition-and-expansion-of-intrinsic-functions" title="Permanent link">&para;</a></h3>
+<p>内建函数被识别后，可能会被展开为内联代码，或者假定使用库中更快的实现并将其链接进来。默认情况下，内建函数的内联展开是启用的。</p>
+<p>在某些情况下，禁用此行为可能会显著改善生成的目标文件或二进制文件的大小。</p>
+<ul>
+<li>优点：目标文件的大小以及引入可执行文件的库代码的大小都可以减小。</li>
+<li>缺点：此方法可能阻止各种性能优化的发生。将使用较慢的标准库实现。当原本内联的内建函数从库中静态引入的代码很大时，最终可执行文件的大小可能会增大。</li>
+</ul>
+<p>Linux：使用选项 <code>fno-builtin</code></p>
+<p>Windows：使用选项 <code>Oi-</code></p>
+<p>附加信息：</p>
+<ul>
+<li>如果你指定选项 O1，此选项已经是默认行为。</li>
+<li>对于 C++，你可以指定 Linux 选项 <code>nolib-inline</code> 来禁用标准库或内建函数的内联展开。</li>
+<li>根据代码特性，此选项有时可能会增大二进制文件的大小。</li>
+</ul>
+<h3 id="optimize-exception-handling-data">优化异常处理数据（Optimize Exception Handling Data）<a class="headerlink" href="#optimize-exception-handling-data" title="Permanent link">&para;</a></h3>
+<p>对于 SYCL，主机编译支持启用和禁用异常处理。</p>
+<p>如果程序需要异常处理支持，编译器会创建一个包含 DWARF 指令的特殊段，Linux 运行时使用这些指令来展开（unwind）并捕获异常。</p>
+<p>这些信息位于 <code>.eh_frame</code> 段中，可以使用下面列出的编译器选项进行压缩。</p>
+<ul>
+<li>优点：这些选项可以使目标文件或二进制文件的大小缩小最多 15%，但缩减量取决于目标平台。这些选项控制展开信息是在指令边界处精确还是在调用边界处精确。例如，对于可能仅抛出或捕获异常的程序，可以使用选项 <code>-fno-asynchronous-unwind-tables</code>。</li>
+</ul>
+<div class="page-marker">—— 第 812 页 ——</div>
+
+<ul>
+<li>缺点：这两个选项都可能改变程序的行为。对于需要为标准 C++ 处理带析构函数的类对象提供支持的程序，不要使用选项 <code>-fno-exceptions</code>。对于使用选项 <code>-fexceptions</code> 编译且包含对可能抛出异常的其他函数的调用的函数，或者对于声明了带析构函数对象的 C++ 函数，不要使用选项 <code>-fno-asynchronous-unwind-tables</code>。</li>
+</ul>
+<p>Linux：使用选项 <code>-fno-exceptions</code> 或 <code>-fno-asynchronous-unwind-tables</code></p>
+<p>Windows：无</p>
+<p>附加信息：</p>
+<p>请阅读编译器选项的说明，其中解释了每个目标平台的默认值和行为。</p>
+<h3 id="disable-loop-unrolling">禁用循环展开（Disable Loop Unrolling）<a class="headerlink" href="#disable-loop-unrolling" title="Permanent link">&para;</a></h3>
+<p>展开循环会使循环的大小随展开因子成比例增大。</p>
+<p>禁用（或限制）此优化可能有助于减小代码大小，但以牺牲性能为代价。</p>
+<ul>
+<li>优点：代码大小减小。</li>
+<li>缺点：原本会被展开的循环的性能可能会明显下降，因为这限制了其他可能的循环优化。</li>
+</ul>
+<p>Linux：使用选项 <code>unroll=0</code></p>
+<p>Windows：使用选项 <code>Qunroll:0</code></p>
+<p>注意：此 Windows 选项不适用于 SYCL。</p>
+<p>附加信息：</p>
+<p>如果你指定选项 Os 或选项 O1，此选项已经是默认行为。</p>
+<h3 id="disable-automatic-vectorization">禁用自动向量化（Disable Automatic Vectorization）<a class="headerlink" href="#disable-automatic-vectorization" title="Permanent link">&para;</a></h3>
+<p>编译器会寻找使用 SIMD（Intel® 流式 SIMD 扩展（Intel® SSE）/ Intel® 高级矢量扩展（Intel® AVX））指令来提高应用程序性能的机会。这种优化称为自动向量化（automatic vectorization）。</p>
+<p>在大多数情况下，这种优化涉及循环的变换，会增大代码大小，某些情况下增幅显著。</p>
+<p>禁用此优化可能有助于减小代码大小，但以牺牲性能为代价。</p>
+<ul>
+<li>优点：编译时间也显著改善。</li>
+<li>缺点：原本会被向量化的循环的性能可能会受到严重影响。如果你在意应用程序的性能，应有选择地使用此选项，仅对除性能关键部分之外的所有代码抑制向量化。</li>
+</ul>
+<p>Linux：使用选项 <code>no-vec</code></p>
+<p>Windows：使用选项 <code>Qvec-</code></p>
+<div class="page-marker">—— 第 813 页 ——</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "navigation.sections", "navigation.expand", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

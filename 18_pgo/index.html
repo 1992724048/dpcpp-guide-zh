@@ -1,0 +1,1452 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Intel oneAPI DPC++/C++ Compiler Developer Guide and Reference 2025.2 中文翻译">
+      
+      
+      
+        <link rel="canonical" href="https://1992724048.github.io/dpcpp-guide-zh/18_pgo/">
+      
+      
+        <link rel="prev" href="../17_vectorization/">
+      
+      
+        <link rel="next" href="../19_high_level_opt/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>18. 配置文件引导优化 - Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href=".." title="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" class="md-header__button md-logo" aria-label="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              18. 配置文件引导优化
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到暗色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到暗色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到亮色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到亮色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" class="md-nav__button md-logo" aria-label="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 简介
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_compiler_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. 编译器设置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_calling_conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. 调用约定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_compiler_options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. 编译器选项
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_floating_point/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. 浮点运算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_attributes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. 属性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07_intrinsics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 内建函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08_libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09_macros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 宏
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10_pragmas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. 编译指令
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11_errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. 错误与诊断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12_compilation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. 编译
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13_openmp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. OpenMP* 支持
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14_sycl_support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. SYCL* 支持
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15_sanitizers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 消毒器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16_level_zero/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Level Zero
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17_vectorization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. 向量化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. 配置文件引导优化
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. 配置文件引导优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        限制
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ipgo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        插桩式配置文件引导优化（IPGO）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="插桩式配置文件引导优化（IPGO）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用法
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hwpgo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        硬件配置文件引导优化（HWPGO）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="硬件配置文件引导优化（HWPGO）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        执行频率反馈
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        执行频率与分支预测错误反馈
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../19_high_level_opt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. 高级优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20_ipo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. 过程间优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../21_code_size/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. 代码大小
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../22_opt_reports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. 优化报告
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../23_math_library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. 数学库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../24_sycl_device_library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. SYCL* 设备库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../25_compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. 兼容性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../26_notices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. 声明与免责条款
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../26_index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        限制
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ipgo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        插桩式配置文件引导优化（IPGO）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="插桩式配置文件引导优化（IPGO）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用法
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hwpgo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        硬件配置文件引导优化（HWPGO）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="硬件配置文件引导优化（HWPGO）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        执行频率反馈
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        执行频率与分支预测错误反馈
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<div class="page-marker">—— 第 799 页 ——</div>
+
+<p>配置文件引导优化（Profile-Guided Optimization）</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">sycl</span><span class="o">::</span><span class="n">sub_group</span><span class="w"> </span><span class="n">sg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">it</span><span class="p">.</span><span class="n">get_sub_group</span><span class="p">();</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kt">float</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...;</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kt">float</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...;</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1">// Invoke SIMD function:</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1">// `x` values from each work-item are grouped into a simd&lt;float, N&gt;.</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1">// `n` is passed as a uniform scalar.</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1">// The vector result simd&lt;float, N&gt; is split into N scalar elements,</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1">// then assigned to each `y` of each corresponding N work-items.</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="kt">float</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">seoe</span><span class="o">::</span><span class="n">invoke_simd</span><span class="p">(</span><span class="n">sg</span><span class="p">,</span><span class="w"> </span><span class="n">esimd_scale</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">seoe</span><span class="o">::</span><span class="n">uniform</span><span class="p">(</span><span class="n">n</span><span class="p">));</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">});</span>
+</code></pre></div>
+目前，编译带有 invoke_simd 调用的程序需要一些额外的编译选项。此外，运行此类程序可能需要对 GPU 驱动程序设置附加参数：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># compile: pass -fsycl-allow-func-ptr because by default the function pointers</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># are not allowed in SYCL/ESIMD programs;</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># also pass -fno-sycl-device-code-split-esimd to keep invoke_simd() caller</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># and callee in the same module.</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>clang++<span class="w"> </span>-fsycl<span class="w"> </span>-fno-sycl-device-code-split-esimd<span class="w"> </span>-Xclang<span class="w"> </span>-fsycl-allow-func-ptr<span class="w"> </span>-o<span class="w"> </span>invoke_simd
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1"># run the program:</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nv">IGC_VCSaveStackCallLinkage</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">IGC_VCDirectCallsOnly</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>./invoke_simd
+</code></pre></div>
+<h2 id="_1">限制<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>本节列出了使用 ESIMD 扩展时的主要限制。</p>
+<p>注意：编译器不会强制实施某些扩展，这可能导致未定义的程序行为。</p>
+<ul>
+<li>ESIMD 不支持的功能：</li>
+<li>C 和 C++ 标准库支持。</li>
+<li>设备库扩展。</li>
+<li>主机设备（host device）。</li>
+<li>不支持的标准 SYCL API：</li>
+<li>2D 和 3D 访问器（accessor）。</li>
+<li>常量访问器。</li>
+<li><code>sycl::accessor::get_pointer()</code> 和 <code>sycl::accessor::operator[]</code> 仅在指定 <code>-fsycl-esimd-force-stateless-mem</code> 时才受支持。否则，通过访问器进行的所有内存访问都通过显式 API 完成，例如：<code>sycl::ext::intel::esimd::block_store(acc, offset)</code></li>
+<li>指定了偏移量和/或访问范围的访问器。</li>
+<li><code>sycl::sampler</code> 和 <code>sycl::stream</code> 类。</li>
+<li>其他限制：</li>
+<li>仅支持 Intel GPU 设备。</li>
+<li>常规 SYCL 与 ESIMD 内核（kernel）之间的互操作性仅支持单向。常规 SYCL 内核可以调用 ESIMD 函数，反之则不行。</li>
+</ul>
+<h1 id="ipgo">插桩式配置文件引导优化（IPGO）<a class="headerlink" href="#ipgo" title="Permanent link">&para;</a></h1>
+<p>本节介绍传统的插桩式配置文件引导优化（Instrumented Profile-Guided Optimization，IPGO）。使用此方法时，配置文件收集通过软件完成，且步骤在所有平台上基本相同。</p>
+<div class="page-marker">—— 第 800 页 ——</div>
+
+<p>插桩具有显著的开销，这可能限制可执行配置文件收集的场景。</p>
+<p>当配置文件收集开销成为问题，或需要基于性能监控单元（Performance Monitoring Unit，PMU）的反馈时，硬件配置文件引导优化（HWPGO）可能是更好的替代方案。</p>
+<p>有关更多详细信息以及其他软件反馈机制，请参阅 LLVM 项目的 Clang 编译器用户手册。</p>
+<h2 id="_2">用法<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ol>
+<li>使用优化选项加上 <code>-fprofile-generate=app.profraw</code> 进行编译。</li>
+</ol>
+<p>此选项会生成跟踪可执行文件执行配置文件的附加代码。这种插桩预计会显著降低执行速度：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>icx<span class="w"> </span>-xCORE-AVX512<span class="w"> </span>-Ofast<span class="w"> </span>-fprofile-generate<span class="o">=</span>app.profraw<span class="w"> </span>app.c<span class="w"> </span>-o<span class="w"> </span>app
+</code></pre></div>
+<p>对链接器没有特定要求：在 Linux 上，如果直接调用链接器，则必须将 <code>libclang_rt.profile.a</code> 库作为输入文件添加，并指定 <code>-u__llvm_profile_runtime</code> 作为命令行标志：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>./app
+</code></pre></div>
+<ol>
+<li>通过执行插桩后的可执行文件来创建配置文件。</li>
+</ol>
+<p>根据 <code>-fprofile-generate</code> 选项，这会在磁盘上留下原始配置文件数据。可以通过设置 <code>LLVM_PROFILE_FILE</code> 环境变量来覆盖 <code>app.profraw</code> 文件名。</p>
+<p>注意：此选项支持特殊说明符，例如 <code>%m</code>（有关说明符和 <code>%m</code> 的更多信息，请参阅「使用插桩进行性能分析」（Profiling with Instrumentation）），这有助于在多个进程使用同一文件系统时确保文件或目录名称唯一。此外还有一个 icx 特有的扩展 <code>%e</code>。<code>%e</code> 表示自纪元（Epoch，1970-01-01 00:00:00 +0000 (UTC)）以来的秒数时间戳值。</p>
+<ol>
+<li>使用原始插桩配置文件创建 LLVM 配置文件：</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>llvm-profdata<span class="w"> </span>merge<span class="w"> </span>app.profraw<span class="w"> </span>--output<span class="w"> </span>app.prof
+</code></pre></div>
+<p>如果涉及进程的多次调用，可以指定多个 profraw 文件。</p>
+<p>注意：此合并操作还会将原始配置文件转换为编译器可识别的格式，因此即使只有一个 profraw 文件，此步骤也是必需的。</p>
+<ol>
+<li>重新编译，并向编译器指定配置文件信息：</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>icx<span class="w"> </span>-xCORE-AVX512<span class="w"> </span>-Ofast<span class="w"> </span>-fprofile-use<span class="o">=</span>app.prof<span class="w"> </span>-o<span class="w"> </span>app
+</code></pre></div>
+<h1 id="hwpgo">硬件配置文件引导优化（HWPGO）<a class="headerlink" href="#hwpgo" title="Permanent link">&para;</a></h1>
+<p>硬件配置文件引导优化（Hardware Profile-Guided Optimization，HWPGO）是传统插桩式配置文件引导优化（IPGO）的替代方案。</p>
+<p>传统 IPGO 需要第一个编译阶段来生成带有插桩的二进制文件，以便基于训练运行跟踪执行计数。</p>
+<p>使用 HWPGO 则不需要这种插桩。取而代之的是，使用 Linux perf 或 SEP 等工具，基于性能监控单元（PMU）事件对优化后的二进制文件的执行进行采样，并根据基于 PMU 的数据和调试信息生成配置文件。</p>
+<p>HWPGO 相对于 IPGO 的一个主要优势在于，用于训练的二进制文件可以进行高度优化，并且可以在生产环境中进行收集。</p>
+<div class="page-marker">—— 第 801 页 ——</div>
+
+<p>另一个优势是 PMU 可以提供软件插桩无法实现的硬件内省（hardware introspection）新类型。例如，2024.0 编译器支持不可预测分支配置文件。编译器有时可以利用此类配置文件，优先使用条件移动指令（Conditional Move，CMOV）而不是条件分支。</p>
+<h2 id="_3">执行频率反馈<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ol>
+<li>使用完整优化加上 <code>-fprofile-sample-generate</code> 进行编译。</li>
+</ol>
+<p>虽然 HWPGO 不需要插桩，但它在 Linux 和 Windows 上都需要 DWARF 调试信息。在 Windows 上必须特别小心，才能生成带有可用 DWARF 调试信息的二进制文件。具体而言，编译必须包含 DWARF 行号信息，并且必须使用带启用 DWARF 标志的 <code>lld-link</code> 链接器来保留这些信息。在 Linux 和 Windows 上，<code>-fprofile-sample-generate</code> 还会启用额外的调试信息，这可以提高配置文件质量。为简化此过程，建议使用 <code>-fprofile-sample-generate</code>。</p>
+<p>在本示例中，<code>-fprofile-sample-generate</code> 被添加到应用程序现有的优化标志 <code>-xCORE-AVX512 -Ofast</code> 中：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>icx<span class="w"> </span>-xCORE-AVX512<span class="w"> </span>-Ofast<span class="w"> </span>-fprofile-sample-generate<span class="w"> </span>app.c<span class="w"> </span>-o<span class="w"> </span>app
+</code></pre></div>
+<p>默认情况下，<code>-fprofile-sample-generate</code> 不影响优化，也不应影响执行速度。更多详细信息请参阅 <code>-fprofile-sample-generate</code>。</p>
+<p>默认情况下，调试信息嵌入在目标文件/可执行文件中。要将调试信息从这些文件中分离出来，可以将 <code>-fprofile-sample-generate</code> 与 <code>-gsplit-dwarf fprofile-dwo-dir=&lt;dir&gt;</code> 一起使用，以指定分离出的 <code>.dwo</code> 文件的存储位置。</p>
+<p>在 Windows 上，必须使用 lld 链接器。指定 <code>-fprofile-sample-generate</code> 时，icx 驱动程序会确保这一点。直接调用链接器时，请使用 <code>lld-link /profile-sample-generate</code>。</p>
+<ol>
+<li>使用 SEP 或 Perf 创建基于 PMU 的配置文件。</li>
+</ol>
+<p>Linux：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>perf<span class="w"> </span>record<span class="w"> </span>-o<span class="w"> </span>app.perf.data<span class="w"> </span>-b<span class="w"> </span>-c<span class="w"> </span><span class="m">1000003</span><span class="w"> </span>-e<span class="w"> </span>br_inst_retired.near_taken:uppp<span class="w"> </span>--<span class="w"> </span>./app
+</code></pre></div>
+<p>Windows：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sep<span class="w"> </span>-start<span class="w"> </span>-out<span class="w"> </span>app.tb7<span class="w"> </span>-ec<span class="w"> </span>BR_INST_RETIRED.NEAR_TAKEN:PRECISE<span class="o">=</span>YES:SA<span class="o">=</span><span class="m">1000003</span>:pdir:lbr:USR<span class="o">=</span>YES<span class="w"> </span>-lbr<span class="w"> </span>no_filter:usr<span class="w"> </span>-perf-script<span class="w"> </span>ip,brstack<span class="w"> </span>-app<span class="w"> </span>.<span class="se">\a</span>pp.exe
+</code></pre></div>
+<p>注意：sep 工具在 <code>-perf-script</code> 输出中只包含由 <code>-app</code> 直接启动的可执行文件的样本。这意味着，例如，通过包装脚本或批处理文件调用 app.exe 将不会包含 app.exe 的样本。此问题将在未来改进。</p>
+<p>基于 PMU 的配置文件数据现在位于 <code>app.perf.data</code> 或 <code>app.tb7</code> 中；在 Windows 上，还可以通过 <code>app.perf.data.script</code> 获得部分文本表示形式。</p>
+<p>上面显示的采样周期（1000003）可能需要根据应用程序的特征和执行时长进行调整。必须使用 <code>--sample-period</code> 选项将每种事件类型所选择的周期指定给 llvm-profgen。</p>
+<ol>
+<li>使用 PMU 配置文件创建 LLVM 配置文件。该配置文件描述的是源代码级代码位置被观察到执行的频率。</li>
+</ol>
+<p>Linux：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>llvm-profgen<span class="w"> </span>--perfdata<span class="w"> </span>app.perf.data<span class="w"> </span>--binary<span class="w"> </span>app<span class="w"> </span>--output<span class="w"> </span>app.freq.prof
+</code></pre></div>
+<p>Windows 上的过程相同，只是要使用文本形式的 <code>app.perf.data.script</code> 配置文件：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>llvm-profgen<span class="w"> </span>--perfscript<span class="w"> </span>app.perf.data.script<span class="w"> </span>--binary<span class="w"> </span>app.exe<span class="w"> </span>--output<span class="w"> </span>app.freq.prof
+</code></pre></div>
+<div class="page-marker">—— 第 802 页 ——</div>
+
+<ol>
+<li>
+<p>如果步骤 2-3 执行了多次，请使用类似以下命令合并配置文件：<code>llvm-profdata merge --sample run1.freq.prof run2.freq.prof run3.freq.prof --output app.freq.prof</code>。这对于针对多个数据集进行训练很有用。</p>
+</li>
+<li>
+<p>重新编译，并向编译器指定配置文件信息：</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>icx<span class="w"> </span>-xCORE-AVX512<span class="w"> </span>-Ofast<span class="w"> </span>app.c<span class="w"> </span>-o<span class="w"> </span>app<span class="w"> </span>-fprofile-sample-use<span class="o">=</span>app.freq.prof
+</code></pre></div>
+<p>如果需要额外的反馈迭代，可以在上述命令中添加 <code>-fprofile-sample-generate</code>。</p>
+<ol>
+<li>可选：跳回步骤 2 重复执行。</li>
+</ol>
+<h2 id="_4">执行频率与分支预测错误反馈<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ol>
+<li>使用完整优化加上 <code>-fprofile-sample-generate</code> 进行编译：</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>icx<span class="w"> </span>-xCORE-AVX512<span class="w"> </span>-Ofast<span class="w"> </span>-fprofile-sample-generate<span class="w"> </span>app.c<span class="w"> </span>-o<span class="w"> </span>app
+</code></pre></div>
+<ol>
+<li>使用 SEP 或 Perf 创建基于 PMU 的配置文件。</li>
+</ol>
+<p>编译器可以利用指令执行配置文件和分支预测错误配置文件。这两种配置文件可以同时收集。</p>
+<p>Linux：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>perf<span class="w"> </span>record<span class="w"> </span>-o<span class="w"> </span>app.perf.data<span class="w"> </span>-b<span class="w"> </span>-c<span class="w"> </span><span class="m">1000003</span><span class="w"> </span>-e<span class="w"> </span>br_inst_retired.near_taken:uppp,br_misp_retired.all_branches:upp<span class="w"> </span>--<span class="w"> </span>./app
+</code></pre></div>
+<p>Windows：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>sep<span class="w"> </span>-start<span class="w"> </span>-out<span class="w"> </span>app.tb7<span class="w"> </span>-ec<span class="w"> </span>BR_INST_RETIRED.NEAR_TAKEN:PRECISE<span class="o">=</span>YES:SA<span class="o">=</span><span class="m">1000003</span>:pdir:lbr:USR<span class="o">=</span>YES,BR_MISP_RETIRED.ALL_BRANCHES:PRECISE<span class="o">=</span>YES:SA<span class="o">=</span><span class="m">1000003</span>:lbr:USR<span class="o">=</span>YES<span class="w"> </span>-lbr<span class="w"> </span>no_filter:usr<span class="w"> </span>-perf-script<span class="w"> </span>event,ip,brstack<span class="w"> </span>-app<span class="w"> </span>.<span class="se">\a</span>pp.exe
+</code></pre></div>
+<p>基于 PMU 的配置文件数据现在位于 <code>app.perf.data</code> 或 <code>app.tb7</code> 中；在 Windows 上，还可以通过 <code>app.perf.data.script</code> 获得部分文本表示形式。</p>
+<p>注意：要求 sep 提供额外的事件字段——此事件名称字段是必需的，以便 llvm-profgen 能够区分不同的 PMU 事件。</p>
+<ol>
+<li>使用单个 PMU 配置文件创建两种类型的 LLVM 配置文件。一种是传统的执行频率配置文件，另一种是预测错误分支的配置文件。</li>
+</ol>
+<p>Linux：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>llvm-profgen<span class="w"> </span>--perfdata<span class="w"> </span>app.perf.data<span class="w"> </span>--binary<span class="w"> </span>app<span class="w"> </span>--output<span class="w"> </span>app.freq.prof<span class="w"> </span>--sample-period<span class="w"> </span><span class="m">1000003</span><span class="w"> </span>--perf-event<span class="w"> </span>br_inst_retired.near_taken:uppp
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>llvm-profgen<span class="w"> </span>--perfdata<span class="w"> </span>app.perf.data<span class="w"> </span>--binary<span class="w"> </span>app<span class="w"> </span>--output<span class="w"> </span>app.misp.prof<span class="w"> </span>--sample-period<span class="w"> </span><span class="m">1000003</span><span class="w"> </span>--perf-event<span class="w"> </span>mr_misp_retired.all_branches:upp<span class="w"> </span>--leading-ip-only
+</code></pre></div>
+<p>Windows 上的过程相同，只是要使用 SEP 事件名称和文本形式的 <code>app.perf.data.script</code> 配置文件：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>llvm-profgen<span class="w"> </span>--perfscript<span class="w"> </span>app.perf.data.script<span class="w"> </span>--binary<span class="w"> </span>app.exe<span class="w"> </span>--output<span class="w"> </span>app.freq.prof<span class="w"> </span>--sample-period<span class="w"> </span><span class="m">1000003</span><span class="w"> </span>--perf-event<span class="w"> </span>BR_INST_RETIRED.NEAR_TAKEN:pdir
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>llvm-profgen<span class="w"> </span>--perfscript<span class="w"> </span>app.perf.data.script<span class="w"> </span>--binary<span class="w"> </span>app.exe<span class="w"> </span>--output<span class="w"> </span>app.misp.prof<span class="w"> </span>--sample-period<span class="w"> </span><span class="m">1000003</span><span class="w"> </span>--perf-event<span class="w"> </span>BR_MISP_RETIRED.ALL_BRANCHES<span class="w"> </span>--leading-ip-only
+</code></pre></div>
+<p>现在您应该拥有两个源代码级配置文件：<code>app.freq.prof</code> 和 <code>app.misp.prof</code>。</p>
+<ol>
+<li>如果步骤 2-3 执行了多次，请使用类似以下命令合并配置文件：<code>llvm-profdata merge --sample run1.freq.prof run2.freq.prof run3.freq.prof --output app.freq.prof</code>。这对于针对多个数据集进行训练很有用。</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "navigation.sections", "navigation.expand", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

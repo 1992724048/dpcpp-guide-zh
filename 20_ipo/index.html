@@ -1,0 +1,1824 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Intel oneAPI DPC++/C++ Compiler Developer Guide and Reference 2025.2 中文翻译">
+      
+      
+      
+        <link rel="canonical" href="https://1992724048.github.io/dpcpp-guide-zh/20_ipo/">
+      
+      
+        <link rel="prev" href="../19_high_level_opt/">
+      
+      
+        <link rel="next" href="../21_code_size/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>20. 过程间优化 - Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#interprocedural-optimizationipo" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href=".." title="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" class="md-header__button md-logo" aria-label="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              20. 过程间优化
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到暗色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到暗色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到亮色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到亮色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" class="md-nav__button md-logo" aria-label="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 简介
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_compiler_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. 编译器设置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_calling_conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. 调用约定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_compiler_options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. 编译器选项
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_floating_point/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. 浮点运算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_attributes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. 属性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07_intrinsics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 内建函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08_libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09_macros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 宏
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10_pragmas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. 编译指令
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11_errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. 错误与诊断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12_compilation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. 编译
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13_openmp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. OpenMP* 支持
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14_sycl_support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. SYCL* 支持
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15_sanitizers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 消毒器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16_level_zero/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Level Zero
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17_vectorization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. 向量化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../18_pgo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. 配置文件引导优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../19_high_level_opt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. 高级优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. 过程间优化
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. 过程间优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ipo-compile-with-ipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用 IPO 编译（Compile with IPO）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ipo-link-with-ipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用 IPO 链接（Link with IPO）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#whole-program-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        全程序分析（Whole Program Analysis）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="全程序分析（Whole Program Analysis）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#object-reader-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        对象读取器方法（Object Reader Method）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#table-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        表方法（Table Method）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interprocedural-optimization-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        过程间优化选项（Interprocedural Optimization Options）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#use-interprocedural-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用过程间优化（Use Interprocedural Optimization）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="使用过程间优化（Use Interprocedural Optimization）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ipo-compile-and-link-using-ipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用 IPO 编译和链接（Compile and Link Using IPO）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="使用 IPO 编译和链接（Compile and Link Using IPO）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#performance-considerations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        性能注意事项（Performance Considerations）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="性能注意事项（Performance Considerations）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ipo-ipo-related-performance-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IPO 相关性能问题（IPO-Related Performance Issues）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ipo-create-a-library-from-ipo-objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        从 IPO 对象创建库（Create a Library from IPO Objects）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="从 IPO 对象创建库（Create a Library from IPO Objects）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linux_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#windows_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inline-expansion-of-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        函数的内联展开（Inline Expansion of Functions）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="函数的内联展开（Inline Expansion of Functions）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#select-routines-for-inlining" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        选择要内联的例程（Select Routines for Inlining）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ipo-pgo-use-ipo-with-pgo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        将 IPO 与 PGO 一起使用（Use IPO with PGO）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inline-expansion-of-library-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        库函数的内联展开（Inline Expansion of Library Functions）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../21_code_size/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. 代码大小
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../22_opt_reports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. 优化报告
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../23_math_library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. 数学库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../24_sycl_device_library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. SYCL* 设备库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../25_compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. 兼容性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../26_notices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. 声明与免责条款
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../26_index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ipo-compile-with-ipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用 IPO 编译（Compile with IPO）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ipo-link-with-ipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用 IPO 链接（Link with IPO）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#whole-program-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        全程序分析（Whole Program Analysis）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="全程序分析（Whole Program Analysis）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#object-reader-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        对象读取器方法（Object Reader Method）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#table-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        表方法（Table Method）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interprocedural-optimization-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        过程间优化选项（Interprocedural Optimization Options）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#use-interprocedural-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用过程间优化（Use Interprocedural Optimization）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="使用过程间优化（Use Interprocedural Optimization）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ipo-compile-and-link-using-ipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用 IPO 编译和链接（Compile and Link Using IPO）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="使用 IPO 编译和链接（Compile and Link Using IPO）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#performance-considerations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        性能注意事项（Performance Considerations）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="性能注意事项（Performance Considerations）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ipo-ipo-related-performance-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IPO 相关性能问题（IPO-Related Performance Issues）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ipo-create-a-library-from-ipo-objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        从 IPO 对象创建库（Create a Library from IPO Objects）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="从 IPO 对象创建库（Create a Library from IPO Objects）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linux_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#windows_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inline-expansion-of-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        函数的内联展开（Inline Expansion of Functions）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="函数的内联展开（Inline Expansion of Functions）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#select-routines-for-inlining" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        选择要内联的例程（Select Routines for Inlining）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ipo-pgo-use-ipo-with-pgo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        将 IPO 与 PGO 一起使用（Use IPO with PGO）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inline-expansion-of-library-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        库函数的内联展开（Inline Expansion of Library Functions）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<div class="page-marker">—— 第 804 页 ——</div>
+
+<p>过程间优化（Interprocedural Optimization）</p>
+<ul>
+<li>循环反转（Loop Reversal）</li>
+<li>配置文件引导的循环展开（Profile-Guided Loop Unrolling）</li>
+<li>循环剥离（Loop Peeling）</li>
+<li>数据变换：Malloc 合并与 Memset 合并、内存布局更改（Data Transformation: Malloc Combining and Memset Combining, Memory Layout Change）</li>
+<li>循环重新滚合（Loop Rerolling）</li>
+<li>Memset 与 Memcpy 识别（Memset and Memcpy Recognition）</li>
+<li>语句下沉以创建完美循环嵌套（Statement Sinking for Creating Perfect Loopnests）</li>
+<li>多版本化（Multiversioning）：检查包括内存引用依赖和循环次数（Trip Counts）</li>
+<li>循环折叠（Loop Collapsing）</li>
+</ul>
+<h1 id="interprocedural-optimizationipo">过程间优化（Interprocedural Optimization，IPO）<a class="headerlink" href="#interprocedural-optimizationipo" title="Permanent link">&para;</a></h1>
+<p>过程间优化（IPO）是一个自动化的多步骤过程，它使编译器能够分析你的代码，以确定可以从哪些特定优化中受益。</p>
+<p>编译器可能会应用以下优化：</p>
+<ul>
+<li>别名分析（Alias analysis）</li>
+<li>自动数组转置（Automatic array transposition）</li>
+<li>C++ 类层次分析（C++ class hierarchy analysis）</li>
+<li>常量传播（Constant propagation）</li>
+<li>死调用删除（Dead call deletion）</li>
+<li>死形参消除（Dead formal argument elimination）</li>
+<li>死函数消除（Dead function elimination）</li>
+<li>前向替换（Forward substitution）</li>
+<li>间接调用转换（Indirect call conversion）</li>
+<li>内联（Inlining）</li>
+<li>修改/引用分析（Mod/ref analysis）</li>
+<li>在寄存器中传递参数以优化调用与寄存器使用（Passing arguments in registers to optimize calls and register usage）</li>
+<li>指向分析（Points-to analysis）</li>
+<li>例程关键属性传播（Routine key-attribute propagation）</li>
+<li>特化（Specialization）</li>
+<li>结构拆分与字段重排（Structure splitting and field reordering）</li>
+<li>全程序分析（Whole program analysis）</li>
+</ul>
+<h2 id="ipo-compile-with-ipo">使用 IPO 编译（Compile with IPO）<a class="headerlink" href="#ipo-compile-with-ipo" title="Permanent link">&para;</a></h2>
+<p>在使用 IPO 编译每个源文件时，编译器会将源代码的中间表示（IR，Intermediate Representation）存储在模拟目标文件（mock object file）中。模拟目标文件包含的是 IR，而不是正常的目标代码。在 IPO 编译阶段，只有模拟目标文件是可见的。</p>
+<h2 id="ipo-link-with-ipo">使用 IPO 链接（Link with IPO）<a class="headerlink" href="#ipo-link-with-ipo" title="Permanent link">&para;</a></h2>
+<p>当你使用 -flto 或 /Qipo 编译器选项进行链接时，编译器会被最后一次调用。编译器会对所有模拟目标文件执行 IPO。模拟目标文件必须由编译器链接，或使用 LLVM 链接工具进行链接。使用 IPO 链接时，编译器和其他链接工具会编译模拟目标文件，同时调用目标平台上提供的真实目标文件链接器。</p>
+<p>注意：从 2024.0 版本开始，通过 Clang -mllvm 标志指定的选项不再传递到链接器选项处理中。请改用 -Wl 选项将选项传递给链接器。例如，要将 -lto-debug-options 选项传递给链接器，请使用：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>-Wl,-plugin-opt,-lto-debug-options
+</code></pre></div>
+<div class="page-marker">—— 第 805 页 ——</div>
+
+<h2 id="whole-program-analysis">全程序分析（Whole Program Analysis）<a class="headerlink" href="#whole-program-analysis" title="Permanent link">&para;</a></h2>
+<p>编译器支持大量的 IPO 优化，当满足全程序条件时，这些优化可以被应用，或其有效性可以大幅提高。</p>
+<p>在分析过程中，编译器会读取模拟文件、目标文件和库文件中的所有中间表示（IR），以确定所有引用是否都已解析，以及给定符号是否定义在模拟目标文件中。对于数据和函数而言，模拟目标文件中 IR 所包含的符号都是基于全程序分析结果进行操作的候选对象。</p>
+<p>全程序分析有两种类型：对象读取器方法和表方法。如果任一类型的全程序分析确定存在全程序条件，就可以应用大多数优化；然而，某些优化需要对象读取器方法的结果，而某些优化需要表方法的结果。</p>
+<h3 id="object-reader-method">对象读取器方法（Object Reader Method）<a class="headerlink" href="#object-reader-method" title="Permanent link">&para;</a></h3>
+<p>在对象读取器方法中，对象读取器模拟原生链接器的行为，尝试解析应用程序中的符号。如果所有符号都被解析，则满足全程序条件。这种类型的全程序分析更有可能检测到全程序条件。</p>
+<h3 id="table-method">表方法（Table Method）<a class="headerlink" href="#table-method" title="Permanent link">&para;</a></h3>
+<p>在表方法中，编译器分析模拟目标文件并生成调用图（call-graph）。</p>
+<p>编译器包含关于所有重要语言专用库（如 libc）中所有函数的详细表。在第二种方法中，编译器为应用程序构建调用图。然后编译器将函数表与应用程序调用图进行比较。对于调用图中每个未解析的函数，编译器会尝试在编译器表中为每个未解析函数查找条目来解析这些调用。如果编译器能够解析这些函数调用，则存在全程序条件。</p>
+<p>另请参阅</p>
+<ul>
+<li>过程间优化选项（Interprocedural Optimization Options）</li>
+</ul>
+<h2 id="interprocedural-optimization-options">过程间优化选项（Interprocedural Optimization Options）<a class="headerlink" href="#interprocedural-optimization-options" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ipo, Qipo</li>
+<li>O</li>
+</ul>
+<h2 id="use-interprocedural-optimization">使用过程间优化（Use Interprocedural Optimization）<a class="headerlink" href="#use-interprocedural-optimization" title="Permanent link">&para;</a></h2>
+<p>本主题讨论如何从命令行使用 IPO。</p>
+<h3 id="ipo-compile-and-link-using-ipo">使用 IPO 编译和链接（Compile and Link Using IPO）<a class="headerlink" href="#ipo-compile-and-link-using-ipo" title="Permanent link">&para;</a></h3>
+<p>要启用 IPO，你首先需要编译每个源文件，然后链接生成的目标文件。</p>
+<h4 id="linux">Linux<a class="headerlink" href="#linux" title="Permanent link">&para;</a></h4>
+<ol>
+<li>使用 ipo 编译器选项编译源文件：</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>icpx<span class="w"> </span>-ipo<span class="w"> </span>-c<span class="w"> </span>a.cpp<span class="w"> </span>b.cpp<span class="w"> </span>c.cpp
+</code></pre></div>
+<p>该命令生成 a.o、b.o 和 c.o 目标文件。</p>
+<p>使用 -c 编译器选项可以在生成 .o 目标文件后停止编译。输出文件包含与已编译源文件对应的编译器中间表示（IR）。</p>
+<ol>
+<li>链接生成的文件。以下示例命令将生成名为 app 的可执行文件：</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>icpx<span class="w"> </span>-ipo<span class="w"> </span>-o<span class="w"> </span>app<span class="w"> </span>a.o<span class="w"> </span>b.o<span class="w"> </span>c.o
+</code></pre></div>
+<p>该命令会对包含 IR 的对象调用编译器，并创建一组新的待链接对象列表。</p>
+<div class="page-marker">—— 第 806 页 ——</div>
+
+<p>可以将前面步骤中单独的编译和链接命令合并为一条命令，例如：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>icpx<span class="w"> </span>-ipo<span class="w"> </span>-o<span class="w"> </span>app<span class="w"> </span>a.cpp<span class="w"> </span>b.cpp<span class="w"> </span>c.cpp
+</code></pre></div>
+<p>示例中所示的 icpx 命令会调用 GCC ld 来链接指定的目标文件并生成可执行应用程序，该应用程序由 -o 选项指定。</p>
+<p>虽然 Linux 的默认链接器是标准的伯克利软件发行版（Berkeley Free Distribution），你也可以通过 -fuse-ld=lld 在命令行上指定 LLVM 项目的链接器 LLD。</p>
+<h4 id="windows">Windows<a class="headerlink" href="#windows" title="Permanent link">&para;</a></h4>
+<ol>
+<li>使用 /Qipo 编译器选项编译源文件：</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>icx<span class="w"> </span>/Qipo<span class="w"> </span>/c<span class="w"> </span>a.cpp<span class="w"> </span>b.cpp<span class="w"> </span>c.cpp
+</code></pre></div>
+<p>该命令生成 a.obj、b.obj 和 c.obj 目标文件。</p>
+<p>使用 /c 编译器选项可以在生成 .obj 文件后停止编译。输出文件包含与已编译源文件对应的编译器中间表示（IR）。</p>
+<ol>
+<li>链接生成的文件。以下示例命令将生成名为 app 的可执行文件：</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>icx<span class="w"> </span>/Qipo<span class="w"> </span>/Feapp<span class="w"> </span>a.obj<span class="w"> </span>b.obj<span class="w"> </span>c.obj
+</code></pre></div>
+<p>该命令会对包含 IR 的对象调用编译器，并创建一组新的待链接对象列表。</p>
+<p>可以将前面步骤中单独的编译和链接命令合并为一条命令，例如：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>icx<span class="w"> </span>/Qipo<span class="w"> </span>/Feapp<span class="w"> </span>a.cpp<span class="w"> </span>b.cpp<span class="w"> </span>c.cpp
+</code></pre></div>
+<p>示例中所示的 icx 命令会调用 link.exe 来链接指定的目标文件并生成可执行应用程序，该应用程序由 /Fe 选项指定。</p>
+<p>对于 Windows，唯一可用的链接器是 LLD；如果你使用 /Qipo，则默认指定该链接器。</p>
+<p>注意：Linux：使用 icpx 可以让编译器自动使用标准 C++ 库；icx 则不会自动使用标准 C++ 库。</p>
+<p>Intel 链接工具会模拟以 -O0（Linux）和 /Od（Windows）选项编译时的行为。</p>
+<p>如果对一系列目标文件应用多文件 IPO，而这些目标文件中没有一个是模拟目标文件，则不会执行多文件 IPO。这些目标文件只是简单地用链接器进行链接。</p>
+<p>注意：从 2024.0 版本开始，通过 Clang -mllvm 标志指定的选项不再传递到链接器选项处理中。请改用 -Wl 选项将选项传递给链接器。例如，要将 -lto-debug-options 选项传递给链接器，请使用：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>-Wl,-plugin-opt,-lto-debug-options
+</code></pre></div>
+<p>另请参阅</p>
+<ul>
+<li>c 编译器选项</li>
+<li>o 编译器选项</li>
+<li>Fe 编译器选项</li>
+<li>ipo, Qipo 编译器选项</li>
+</ul>
+<div class="page-marker">—— 第 807 页 ——</div>
+
+<ul>
+<li>O 编译器选项</li>
+</ul>
+<h2 id="performance-considerations">性能注意事项（Performance Considerations）<a class="headerlink" href="#performance-considerations" title="Permanent link">&para;</a></h2>
+<h3 id="ipo-ipo-related-performance-issues">IPO 相关性能问题（IPO-Related Performance Issues）<a class="headerlink" href="#ipo-ipo-related-performance-issues" title="Permanent link">&para;</a></h3>
+<p>使用 IPO 时，有一些通用的优化指导原则需要牢记：</p>
+<ul>
+<li>对非常大的程序使用 IPO 可能会触发其他编译器优化阶段的内部限制。</li>
+<li>编译器没有足够的中间表示（IR）覆盖范围来进行全程序分析的应用程序，其性能可能不如 IR 信息完整的应用程序。</li>
+</ul>
+<p>除了这些通用指导原则外，使用 IPO 时还应避免一些做法。以下列表总结了应避免的操作：</p>
+<ul>
+<li>不要将其他编译器为你的应用程序生成的模拟目标文件用于 IPO 编译的链接阶段。Intel 编译器无法检查其他编译器生成的模拟目标文件以寻找优化机会。</li>
+<li>在脚本中使用 IPO 时，请确保更新 make 文件以调用 LLVM 链接器。你可以使用 -fuse-ld=lld 选项告诉编译器使用 lld 链接器。</li>
+</ul>
+<p>另请参阅</p>
+<ul>
+<li>ipo, Qipo 编译器选项</li>
+<li>O 编译器选项</li>
+</ul>
+<h2 id="ipo-create-a-library-from-ipo-objects">从 IPO 对象创建库（Create a Library from IPO Objects）<a class="headerlink" href="#ipo-create-a-library-from-ipo-objects" title="Permanent link">&para;</a></h2>
+<p>库通常使用库管理器创建，例如 Linux 上的 llvm-ar 或 Windows 上的 llvm-lib。给定一组对象，库管理器会将这些对象插入到命名库中，以供后续链接步骤使用。</p>
+<h3 id="linux_1">Linux<a class="headerlink" href="#linux_1" title="Permanent link">&para;</a></h3>
+<p>使用 llvm-ar 从一组对象创建库。例如，以下命令创建名为 user.a 的库，其中包含 a.o 和 b.o 对象：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>llvm-ar<span class="w"> </span>cru<span class="w"> </span>user.a<span class="w"> </span>a.o<span class="w"> </span>b.o
+</code></pre></div>
+<h3 id="windows_1">Windows<a class="headerlink" href="#windows_1" title="Permanent link">&para;</a></h3>
+<p>使用 llvm-lib 创建 IPO 模拟目标文件的库，并在命令行上链接它们。</p>
+<p>例如：</p>
+<ol>
+<li>假设你使用类似以下的命令创建三个模拟目标文件：</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>icx<span class="w"> </span>/c<span class="w"> </span>/Qipo<span class="w"> </span>a.cpp<span class="w"> </span>b.cpp<span class="w"> </span>c.cpp
+</code></pre></div>
+<ol>
+<li>进一步假设 a.obj 包含 main 子程序。使用类似以下的命令创建库：</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>llvm-lib<span class="w"> </span>-out:main.lib<span class="w"> </span>b.obj<span class="w"> </span>c.obj
+</code></pre></div>
+<ol>
+<li>使用类似以下的命令链接库和主程序目标文件：</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>icx<span class="w"> </span>-fuse-ld<span class="o">=</span>lld<span class="w"> </span>a.obj<span class="w"> </span>main.lib<span class="w"> </span>-o<span class="w"> </span>result.exe
+</code></pre></div>
+<p>另请参阅</p>
+<ul>
+<li>static 编译器选项</li>
+</ul>
+<div class="page-marker">—— 第 808 页 ——</div>
+
+<h2 id="inline-expansion-of-functions">函数的内联展开（Inline Expansion of Functions）<a class="headerlink" href="#inline-expansion-of-functions" title="Permanent link">&para;</a></h2>
+<p>内联函数展开不要求应用程序满足 IPO 通常要求的全程序分析条件；因此，这种优化是过程间优化（IPO）中最重要的优化之一。对于编译器认为执行频繁的函数调用，编译器通常会决定用函数本身的代码替换调用指令。</p>
+<p>在编译器中，内联函数展开更频繁地应用于相对较小的用户函数，而不是相对较大的函数。这种优化通过执行以下操作来提高应用程序性能：</p>
+<ul>
+<li>消除为函数调用设置参数的需要。</li>
+<li>消除函数调用分支。</li>
+<li>传播常量。</li>
+</ul>
+<p>函数内联可以通过消除函数调用的运行时开销来缩短执行时间；然而，函数内联会增加代码大小、代码复杂度和编译时间。一般来说，当你指示编译器执行函数内联时，编译器可以在更大的上下文中检查源代码，并找到更多应用优化的机会。</p>
+<p>指定 [Q]ip 编译器选项（单文件 IPO）会使编译器对当前源文件内定义的过程的调用执行内联函数展开；相反，指定 [Q]ipo 编译器选项（多文件 IPO）会使编译器对其他文件中定义的过程的调用执行内联函数展开。</p>
+<p>警告：在某些情况下，使用 [Q]ip 和 [Q]ipo 的 Windows 选项会显著增加编译时间和代码大小。</p>
+<h3 id="select-routines-for-inlining">选择要内联的例程（Select Routines for Inlining）<a class="headerlink" href="#select-routines-for-inlining" title="Permanent link">&para;</a></h3>
+<p>编译器会尝试选择内联展开对程序性能带来最大益处的例程。该选择使用默认启发式算法完成。如果你使用 [Q]prof-use 编译器选项，编译器使用的内联启发式算法会有所不同。</p>
+<p>当你将 PGO 与 [Q]ip 或 [Q]ipo 一起使用时，编译器会遵循以下指导原则应用启发式算法：</p>
+<ul>
+<li>默认启发式算法根据为程序收集的配置文件信息，专注于执行最频繁的调用点。</li>
+<li>默认启发式算法始终内联满足最小内联标准的非常小的函数。</li>
+</ul>
+<h3 id="ipo-pgo-use-ipo-with-pgo">将 IPO 与 PGO 一起使用（Use IPO with PGO）<a class="headerlink" href="#ipo-pgo-use-ipo-with-pgo" title="Permanent link">&para;</a></h3>
+<p>将 IPO 与 PGO 结合使用通常比单独使用 IPO 产生更好的结果。PGO 生成的动态分析信息通常可以提供比 IPO 中使用的静态分析信息更好的优化机会。</p>
+<p>编译器使用源代码的特征来估计哪些函数调用执行得最频繁。它会将这些估计应用于上述基于 PGO 的指导原则。基于源代码静态特征的频率估计并不总是准确的。</p>
+<h3 id="inline-expansion-of-library-functions">库函数的内联展开（Inline Expansion of Library Functions）<a class="headerlink" href="#inline-expansion-of-library-functions" title="Permanent link">&para;</a></h3>
+<p>默认情况下，编译器会在调用点自动内联（展开）许多标准库和数学库函数，这通常会带来更快的计算速度。</p>
+<p>libirc、libm 或 svml 库中的许多例程，针对 Intel 微处理器进行了比针对非 Intel 微处理器更高度优化的实现。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "navigation.sections", "navigation.expand", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

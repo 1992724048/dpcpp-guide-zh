@@ -1,0 +1,1689 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Intel oneAPI DPC++/C++ Compiler Developer Guide and Reference 2025.2 中文翻译">
+      
+      
+      
+        <link rel="canonical" href="https://1992724048.github.io/dpcpp-guide-zh/14_sycl_support/">
+      
+      
+        <link rel="prev" href="../13_openmp/">
+      
+      
+        <link rel="next" href="../15_sanitizers/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>14. SYCL* 支持 - Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sycl" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href=".." title="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" class="md-header__button md-logo" aria-label="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              14. SYCL* 支持
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到暗色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到暗色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到亮色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到亮色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" class="md-nav__button md-logo" aria-label="Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 简介
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_compiler_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. 编译器设置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_calling_conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. 调用约定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_compiler_options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. 编译器选项
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_floating_point/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. 浮点运算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_attributes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. 属性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07_intrinsics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 内建函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08_libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09_macros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 宏
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10_pragmas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. 编译指令
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11_errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. 错误与诊断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12_compilation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. 编译
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13_openmp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. OpenMP* 支持
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. SYCL* 支持
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. SYCL* 支持
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sycl_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYCL 扩展
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sycl_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        重新分发您的 SYCL* 应用程序
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="重新分发您的 SYCL* 应用程序">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sycl_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        重新分发 SYCL 应用程序时需要包含的文件
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        链接
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cuda-sycl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        从 CUDA 迁移到 SYCL
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15_sanitizers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 消毒器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16_level_zero/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Level Zero
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17_vectorization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. 向量化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../18_pgo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. 配置文件引导优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../19_high_level_opt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. 高级优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20_ipo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. 过程间优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../21_code_size/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. 代码大小
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../22_opt_reports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. 优化报告
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../23_math_library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. 数学库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../24_sycl_device_library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. SYCL* 设备库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../25_compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. 兼容性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../26_notices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. 声明与免责条款
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../26_index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sycl_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYCL 扩展
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sycl_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        重新分发您的 SYCL* 应用程序
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="重新分发您的 SYCL* 应用程序">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sycl_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        重新分发 SYCL 应用程序时需要包含的文件
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        链接
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cuda-sycl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        从 CUDA 迁移到 SYCL
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<div class="page-marker">—— 第 734 页 ——</div>
+
+<h1 id="sycl">SYCL 支持<a class="headerlink" href="#sycl" title="Permanent link">&para;</a></h1>
+<p>Intel® oneAPI DPC++/C++ 编译器可编译 C++ 和 SYCL* 源文件，生成同时面向 CPU 和广泛计算加速器的代码。</p>
+<h2 id="sycl_1">SYCL 扩展<a class="headerlink" href="#sycl_1" title="Permanent link">&para;</a></h2>
+<p>Intel® oneAPI DPC++/C++ 编译器支持 SYCL* 语言。除核心 SYCL 功能外，编译器还实现了一些扩展。下表记录了这些扩展的规范。需要注意的几点：</p>
+<ul>
+<li>实验性：这些扩展中的 API 不稳定。它们可能在编译器的后续版本中被更改甚至移除，恕不另行通知。因此，不建议在生产代码中使用。</li>
+<li>支持：受支持扩展中的 API 在编译器的未来版本中通常保持稳定，并与应用程序代码保持向后兼容。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>扩展名称</th>
+<th>状态（支持/实验性）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C and C++ Standard Libraries Support</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_codeplay_enqueue_native_command</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_codeplay_max_registers_per_work_group_query</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_intel_buffer_location</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_intel_cache_config</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_intel_cslice</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_intel_data_flow_pipes_properties</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_intel_dataflow_pipes</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_intel_device_info</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_intel_esimd</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_intel_esimd_functions</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_intel_fp_control</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_intel_fpga_device_selector</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_intel_fpga_lsu</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_intel_fpga_reg</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_intel_fpga_task_sequence</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_intel_grf_size</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_intel_kernel_args_restrict</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_intel_legacy_image</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_intel_matrix</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_intel_mem_channel_property</td>
+<td>支持</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 735 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>扩展名称</th>
+<th>状态（支持/实验性）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sycl_ext_intel_queue_immediate_command_list</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_intel_queue_index</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_intel_usm_address_spaces</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_accessor_properties</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_annotated_arg</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_annotated_ptr</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_assert</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_auto_local_range</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_backend_level_zero</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_bfloat16</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_bfloat16_math_functions</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_bindless_images</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_complex</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_composite_device</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_copy_optimize</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_cuda_async_barrier</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_cuda_tex_cache_read</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_default_context</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_device_architecture</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_device_global</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_discard_queue_events</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_dot_accumulate</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_enqueue_barrier</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_enqueue_functions</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_filter_selector</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_free_function_queries</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_graph</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_group_load_store</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_group_sort</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_in_order_queue_events</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_invoke_simd</td>
+<td>实验性</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 736 页 ——</div>
+
+<table>
+<thead>
+<tr>
+<th>扩展名称</th>
+<th>状态（支持/实验性）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sycl_ext_oneapi_kernel_arg_properties</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_kernel_compiler</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_kernel_compiler_opencl</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_kernel_compiler_spirv</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_kernel_properties</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_local_memory</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_matrix</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_max_work_group_query</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_memcpy2d</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_native_math</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_non_uniform_groups</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_peer_access</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_prefetch</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_private_alloca</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_prod</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_profiling_tag</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_properties</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_queue_empty</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_queue_priority</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_raw_kernel_arg</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_root_group</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_srgb</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_sub_group_mask</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_uniform</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_use_pinned_host_memory_property</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_user_defined_reductions</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_usm_device_read_only</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_virtual_mem</td>
+<td>实验性</td>
+</tr>
+<tr>
+<td>sycl_ext_oneapi_weak_object</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>sycl_khr_default_context</td>
+<td>支持</td>
+</tr>
+</tbody>
+</table>
+<div class="page-marker">—— 第 737 页 ——</div>
+
+<h2 id="sycl_2">重新分发您的 SYCL* 应用程序<a class="headerlink" href="#sycl_2" title="Permanent link">&para;</a></h2>
+<p>关于重新分发库的基础知识，请参阅 Redistribute Libraries When Deploying Applications。</p>
+<h3 id="sycl_3">重新分发 SYCL 应用程序时需要包含的文件<a class="headerlink" href="#sycl_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>重新分发时，系统上至少必须提供以下两个文件：</li>
+<li>libsycl.so.8</li>
+<li>libur_loader.so.0</li>
+<li>根据您要支持的平台或后端，必须包含以下文件：</li>
+<li>对于 OpenCL™：libur_adapter_opencl.so.0</li>
+<li>对于 Intel® oneAPI Level Zero（Level Zero）（未指定后端时的默认后端）：libur_adatper_level_zero.so.0</li>
+<li>如果要对 Level Zero 进行运行时级别的调试，则需要 libze_trace_collector.so。</li>
+<li>此外，根据您的应用程序所使用的可选 SYCL 功能，还必须包含以下文件：</li>
+<li>使用 XPTI 时必须包含：<ul>
+<li>libxtpi.a</li>
+<li>libxptifw.so</li>
+</ul>
+</li>
+</ul>
+<h3 id="_1">链接<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<p>根据您在 Redistribute Libraries When Deploying Applications 页面中决定采用的应用程序分发方式，请考虑以下事项：</p>
+<ul>
+<li>静态链接：采用静态链接时，库已经包含在您的应用程序中，无需进一步重新分发。</li>
+<li>动态链接：采用动态链接时，您可以：</li>
+<li>随应用程序一起重新分发：确定所需文件后，将它们包含在安装程序中，以便与您的应用程序同时安装。将所需文件放在与可执行文件相同的位置。</li>
+<li>要求用户作为先决条件安装：Intel 提供可重新分发的软件包，其中包含上一节所述的所有可能需要的文件。<ul>
+<li>在 Linux 上：这些文件可通过常见的系统包管理器获取。</li>
+<li>在 Windows 上：这些文件可作为独立下载获取。</li>
+</ul>
+</li>
+<li>有关 Linux 和 Windows 的更多信息，请访问 Single Component Downloads and Runtime Versions。</li>
+</ul>
+<h2 id="cuda-sycl">从 CUDA<em> 迁移到 SYCL</em><a class="headerlink" href="#cuda-sycl" title="Permanent link">&para;</a></h2>
+<p>本页内容并非详尽无遗；API 将在后续版本中陆续添加。</p>
+<p>以下 API 均已提供基于 sycl::ext::intel::math:: 命名空间的等效实现。</p>
+<table>
+<thead>
+<tr>
+<th>CUDA API（SDK11.4）</th>
+<th>功能</th>
+<th>子功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cyl_bessel_i0</td>
+<td>数学函数</td>
+<td>双精度数学函数</td>
+</tr>
+<tr>
+<td>cyl_bessel_i1</td>
+<td>数学函数</td>
+<td>双精度数学函数</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "navigation.sections", "navigation.expand", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

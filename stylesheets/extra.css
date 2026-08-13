@@ -1,0 +1,27 @@
+/* 站点附加样式：鸿蒙字体优先 + 页码分隔 */
+body {
+  font-family: "HarmonyOS Sans SC", "Microsoft YaHei", "PingFang SC",
+    system-ui, -apple-system, sans-serif;
+}
+
+code,
+pre,
+kbd {
+  font-family: "HarmonyOS Sans SC", Consolas, "Courier New", monospace;
+}
+
+/* 页码分隔标记 */
+.page-marker {
+  text-align: center;
+  color: #909090;
+  font-size: 0.85em;
+  letter-spacing: 0.1em;
+  margin: 2.2em 0 1.6em 0;
+  padding-top: 1em;
+  border-top: 1px dashed #c9c9c9;
+}
+
+[data-md-color-scheme="slate"] .page-marker {
+  color: #6f6f6f;
+  border-top-color: #3a3a3a;
+}

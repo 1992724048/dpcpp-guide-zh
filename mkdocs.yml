@@ -1,0 +1,88 @@
+site_name: Intel® oneAPI DPC++/C++ 编译器开发指南 2025.2（中文版）
+site_description: Intel oneAPI DPC++/C++ Compiler Developer Guide and Reference 2025.2 中文翻译
+site_url: https://1992724048.github.io/dpcpp-guide-zh/
+
+theme:
+  name: material
+  language: zh
+  font: false
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: 切换到暗色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: 切换到亮色模式
+  features:
+    - navigation.top
+    - navigation.sections
+    - navigation.expand
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+plugins:
+  - search:
+      lang:
+        - zh
+      separator: '[\s\u200b\-、。，．？！；：（）、（）「」『』〔〕【】]+'
+
+exclude_docs: |
+  superpowers/
+
+hooks:
+  - hooks/page_marker.py
+
+markdown_extensions:
+  - tables
+  - admonition
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.details
+
+extra_css:
+  - stylesheets/extra.css
+
+nav:
+  - 首页: index.md
+  - 1. 简介: 01_introduction.md
+  - 2. 编译器设置: 02_compiler_setup.md
+  - 3. 调用约定: 03_calling_conventions.md
+  - 4. 编译器选项: 04_compiler_options.md
+  - 5. 浮点运算: 05_floating_point.md
+  - 6. 属性: 06_attributes.md
+  - 7. 内建函数: 07_intrinsics.md
+  - 8. 库: 08_libraries.md
+  - 9. 宏: 09_macros.md
+  - 10. 编译指令: 10_pragmas.md
+  - 11. 错误与诊断: 11_errors.md
+  - 12. 编译: 12_compilation.md
+  - 13. OpenMP* 支持: 13_openmp.md
+  - 14. SYCL* 支持: 14_sycl_support.md
+  - 15. 消毒器: 15_sanitizers.md
+  - 16. Level Zero: 16_level_zero.md
+  - 17. 向量化: 17_vectorization.md
+  - 18. 配置文件引导优化: 18_pgo.md
+  - 19. 高级优化: 19_high_level_opt.md
+  - 20. 过程间优化: 20_ipo.md
+  - 21. 代码大小: 21_code_size.md
+  - 22. 优化报告: 22_opt_reports.md
+  - 23. 数学库: 23_math_library.md
+  - 24. SYCL* 设备库: 24_sycl_device_library.md
+  - 25. 兼容性: 25_compatibility.md
+  - 26. 声明与免责条款: 26_notices.md
+  - 索引: 26_index.md

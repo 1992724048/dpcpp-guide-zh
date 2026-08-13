@@ -1,0 +1,135 @@
+{
+  "chapters": {
+    "01_introduction": {
+      "pages": "7-9",
+      "src_chars": 6910,
+      "status": "done"
+    },
+    "02_compiler_setup": {
+      "pages": "10-48",
+      "src_chars": 94790,
+      "status": "done"
+    },
+    "03_calling_conventions": {
+      "pages": "49-51",
+      "src_chars": 5393,
+      "status": "done"
+    },
+    "04_compiler_options": {
+      "pages": "52-389",
+      "src_chars": 472359,
+      "status": "done"
+    },
+    "05_floating_point": {
+      "pages": "390-397",
+      "src_chars": 23221,
+      "status": "done"
+    },
+    "06_attributes": {
+      "pages": "398-405",
+      "src_chars": 14463,
+      "status": "done"
+    },
+    "07_intrinsics": {
+      "pages": "406",
+      "src_chars": 2426,
+      "status": "done"
+    },
+    "08_libraries": {
+      "pages": "406-585",
+      "src_chars": 350479,
+      "status": "done"
+    },
+    "09_macros": {
+      "pages": "586-594",
+      "src_chars": 15571,
+      "status": "done"
+    },
+    "10_pragmas": {
+      "pages": "595-621",
+      "src_chars": 54631,
+      "status": "done"
+    },
+    "11_errors": {
+      "pages": "622",
+      "src_chars": 1577,
+      "status": "done"
+    },
+    "12_compilation": {
+      "pages": "622-665",
+      "src_chars": 94963,
+      "status": "done"
+    },
+    "13_openmp": {
+      "pages": "666-733",
+      "src_chars": 177979,
+      "status": "done"
+    },
+    "14_sycl_support": {
+      "pages": "734-737",
+      "src_chars": 7139,
+      "status": "done"
+    },
+    "15_sanitizers": {
+      "pages": "738-743",
+      "src_chars": 10489,
+      "status": "done"
+    },
+    "16_level_zero": {
+      "pages": "744-762",
+      "src_chars": 50102,
+      "status": "done"
+    },
+    "17_vectorization": {
+      "pages": "763-798",
+      "src_chars": 93830,
+      "status": "done"
+    },
+    "18_pgo": {
+      "pages": "799-802",
+      "src_chars": 11401,
+      "status": "done"
+    },
+    "19_high_level_opt": {
+      "pages": "803",
+      "src_chars": 2403,
+      "status": "done"
+    },
+    "20_ipo": {
+      "pages": "804-808",
+      "src_chars": 12931,
+      "status": "done"
+    },
+    "21_code_size": {
+      "pages": "809-813",
+      "src_chars": 12660,
+      "status": "done"
+    },
+    "22_opt_reports": {
+      "pages": "814-815",
+      "src_chars": 4644,
+      "status": "done"
+    },
+    "23_math_library": {
+      "pages": "816-854",
+      "src_chars": 60895,
+      "status": "done"
+    },
+    "24_sycl_device_library": {
+      "pages": "855-947",
+      "src_chars": 131935,
+      "status": "done"
+    },
+    "25_compatibility": {
+      "pages": "948-961",
+      "src_chars": 33276,
+      "status": "done"
+    },
+    "26_notices_index": {
+      "pages": "962-976",
+      "src_chars": 48679,
+      "status": "done"
+    }
+  },
+  "total_src_chars": 1795146
+}
